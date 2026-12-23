@@ -584,7 +584,7 @@
 
 **Domain 4 · Task 4.2 (disaster recovery) · skill 4.2.4**
 
-**Vì sao đúng:** Health checker của Route 53 nằm trên internet nên không kiểm tra được IP riêng. Dùng health check loại CloudWatch alarm (theo dõi `UnHealthyHostCount`/`HealthyHostCount` của NLB) gắn vào bản ghi primary: khi alarm ALARM, bản ghi primary unhealthy và Route 53 trả secondary — vẫn dựa vào data plane.
+**Vì sao đúng:** Health checker công cộng của Route 53 nằm trên internet nên không kiểm tra được IP riêng. Dùng health check loại CloudWatch alarm (theo dõi `UnHealthyHostCount`/`HealthyHostCount` của NLB) gắn vào bản ghi primary: khi alarm ALARM, bản ghi primary unhealthy và Route 53 trả secondary — vẫn dựa vào data plane. (Hiện Route 53 còn có **private endpoint health check** gửi request từ một nguồn đặt trong VPC; đề không đưa phương án này: [docs](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html).)
 
 **Vì sao các phương án còn lại sai:**
 - **A** — Mở security group không giúp: health checker không có đường mạng tới địa chỉ IP riêng trong VPC.

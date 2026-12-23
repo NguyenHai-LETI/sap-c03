@@ -93,3 +93,9 @@ M2a XONG · M1a, M1b, M2b đang chạy · gộp bằng: node .orchestration/merg
 - Kiểm 32 mục trong hai đề mà lượt soát trước chưa mở docs: không sai đáp án nào. Sửa stem hoặc phương án của 9 câu: mock-01 câu 1, 12, 14; mock-02 câu 24, 44, 50, 55, 66, 73. Một số câu khác chỉ sửa giải thích.
 - **Đợt 2 (đo độ phủ):** chuẩn hoá nhãn skill của mock-01; thêm `.orchestration/coverage.mjs` và `practice-exams/do-phu-skill.md`. Hai đề đầu phủ 114/115 skill (thiếu 1.1.11).
 - Còn chưa dứt điểm vì docs không nói rõ: role chaining với EC2 instance role (2.1); rollback theo alarm trong lúc chờ terminate của CodeDeploy (mock-01 câu 66); guardrail cấp tổ chức với `RetrieveAndGenerate`/agent (mock-02 câu 38); Guard Hook gọi HTTP API (mock-02 câu 61, suy luận từ mô tả của Guard).
+
+## 2026-12-23: đợt 3, đề thi thử 03
+- 75 câu mới (D1 19 · D2 19 · D3 11 · D4 11 · D5 15; 19 câu nhiều đáp án), 4 agent viết, 4 agent khác giải mù: khớp 75/75.
+- Sửa sau soát: câu 11 (GraphRAG giới hạn số file mỗi data source nên giảm quy mô trong đề), câu 9 (bổ sung giải thích về thời gian sống của AgentCore Runtime).
+- Bổ sung tài liệu học theo docs AWS: Route 53 private endpoint health check (1.4, 4.2, X1, X2), Lake Formation hybrid access mode (1.5), ML-DSA trong Private CA (2.2), Control Tower với account có sẵn Config và chia sẻ Parameter Store (2.3), IAM outbound identity federation (2.1), EFS Archive và Flow Logs trên Nitro (3.4), durability của ElastiCache for Valkey (4.1).
+- `audit.mjs` bỏ qua thư mục `trainer/` (dữ liệu của app dùng kiểu link riêng).

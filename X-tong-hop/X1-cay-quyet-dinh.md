@@ -212,7 +212,7 @@ Người dùng toàn cầu?
      ├─ độ trễ thấp nhất ................................... Route 53 latency
      ├─ chuyển một phần traffic sang Region mới ............ Weighted / geoproximity bias / GA traffic dial
      ├─ DR active-passive ................................... Route 53 failover + health check
-     └─ health check tài nguyên private ..................... health check theo CloudWatch alarm
+     └─ health check tài nguyên private ..................... health check theo CloudWatch alarm (hoặc private endpoint health check từ VPC)
 Trong thảm hoạ không dựa vào control plane (sửa bản ghi tay) → ARC routing control (Cây 32)
 ```
 

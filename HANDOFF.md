@@ -7,7 +7,7 @@
 - **21/21 file task**, 5 tổng quan domain, 8 file `X-tong-hop/`, `00-tong-quan-sap-c03.md`, README, SUMMARY.
 - Phủ đủ **115/115 skill** của exam guide SAP-C03, khoảng **187 câu tự luyện**. Mỗi domain đã qua một lượt soát dữ kiện bằng docs AWS; nhật ký nằm ở `.orchestration/status.md`.
 - Link và anchor: **0 gãy**, theo `node .orchestration/audit.mjs`.
-- **Đề thi thử 01 và 02** (mỗi đề 75 câu) đã ghép xong và đã soát độc lập: `practice-exams/mock-01-*`, `practice-exams/mock-02-*`.
+- **Đề thi thử 01, 02 và 03** (mỗi đề 75 câu) đã ghép xong và đã soát độc lập: `practice-exams/mock-0N-*`.
 
 ## Việc bàn giao: đã xong cả 4
 

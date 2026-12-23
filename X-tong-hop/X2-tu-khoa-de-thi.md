@@ -110,7 +110,7 @@
 | "serve EU users only from EU" | Route 53 **geolocation** + default | Data residency | [1.4 Từ khoá](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#từ-khoá-đề--đáp-án) |
 | "shift 20% of traffic to new Region" | Weighted / geoproximity bias / GA **traffic dial** | Điều chỉnh tỉ lệ | [1.4 Từ khoá](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#từ-khoá-đề--đáp-án) |
 | "lowest latency to users" | Route 53 **latency** | Dựa độ trễ mạng | [1.4 Từ khoá](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#từ-khoá-đề--đáp-án) |
-| "health check on private resource" | Health check theo **CloudWatch alarm** | Health checker ở ngoài VPC | [1.4 Từ khoá](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#từ-khoá-đề--đáp-án) |
+| "health check on private resource" | Health check theo **CloudWatch alarm** (hoặc private endpoint health check) | Health checker công cộng ở ngoài VPC | [1.4 Từ khoá](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#từ-khoá-đề--đáp-án) |
 | "tolerate the loss of an entire Direct Connect location" | **2 DX ở 2 location** | LAG/2 DX cùng location không chống mất location | [1.3 Từ khoá](../D1-thiet-ke-kien-truc/1.3-hybrid-cloud.md#từ-khoá-đề--đáp-án) |
 | "99.99% availability", "maximum resiliency" | 4 connection / 2 location, thiết bị riêng | DX Resiliency Toolkit | [1.3 Từ khoá](../D1-thiet-ke-kien-truc/1.3-hybrid-cloud.md#từ-khoá-đề--đáp-án) |
 | "dozens of VPCs / multiple Regions over one DX" | **Transit VIF + DXGW + TGW** | DXGW toàn cầu | [1.3 Từ khoá](../D1-thiet-ke-kien-truc/1.3-hybrid-cloud.md#từ-khoá-đề--đáp-án) |

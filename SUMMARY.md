@@ -6,7 +6,7 @@
 |---|---|
 | Skill exam guide được phủ | **115/115** (trong đó 37 skill mới ở C03) |
 | Câu tự luyện (tự viết) | **≈ 187** |
-| File Markdown | 42 (≈ 22,320 dòng) |
+| File Markdown | 46 (≈ 23,936 dòng) |
 | Link tương đối gãy | 0 |
 
 ## Bắt đầu
@@ -32,9 +32,9 @@ Tổng quan domain: [00-tong-quan-domain.md](D2-bao-mat-governance/00-tong-quan-
 
 | Task | File | Skill (mới) | Dòng | Câu luyện |
 |---|---|---|---|---|
-| 2.1 Design identity security architectures. | [2.1-identity-federation.md](D2-bao-mat-governance/2.1-identity-federation.md) | 5/5 (2) | 626 | 8 |
-| 2.2 Design solutions to implement encryption and key management strategies. | [2.2-ma-hoa-quan-ly-khoa.md](D2-bao-mat-governance/2.2-ma-hoa-quan-ly-khoa.md) | 4/4 (1) | 459 | 7 |
-| 2.3 Design multi-account governance and compliance solutions. | [2.3-governance-da-tai-khoan.md](D2-bao-mat-governance/2.3-governance-da-tai-khoan.md) | 6/6 (0) | 759 | 9 |
+| 2.1 Design identity security architectures. | [2.1-identity-federation.md](D2-bao-mat-governance/2.1-identity-federation.md) | 5/5 (2) | 627 | 8 |
+| 2.2 Design solutions to implement encryption and key management strategies. | [2.2-ma-hoa-quan-ly-khoa.md](D2-bao-mat-governance/2.2-ma-hoa-quan-ly-khoa.md) | 4/4 (1) | 461 | 7 |
+| 2.3 Design multi-account governance and compliance solutions. | [2.3-governance-da-tai-khoan.md](D2-bao-mat-governance/2.3-governance-da-tai-khoan.md) | 6/6 (0) | 760 | 9 |
 | 2.4 Design architectures to meet compliance requirements. | [2.4-tuan-thu-compliance.md](D2-bao-mat-governance/2.4-tuan-thu-compliance.md) | 6/6 (3) | 570 | 8 |
 | 2.5 Design security and responsible AI controls. | [2.5-bao-mat-ai-co-trach-nhiem.md](D2-bao-mat-governance/2.5-bao-mat-ai-co-trach-nhiem.md) | 3/3 (3) | 451 | 8 |
 
@@ -56,7 +56,7 @@ Tổng quan domain: [00-tong-quan-domain.md](D4-resilience-migration/00-tong-qua
 | Task | File | Skill (mới) | Dòng | Câu luyện |
 |---|---|---|---|---|
 | 4.1 Design migration strategies by using AWS frameworks. | [4.1-chien-luoc-migration.md](D4-resilience-migration/4.1-chien-luoc-migration.md) | 6/6 (0) | 664 | 9 |
-| 4.2 Design disaster recovery architectures. | [4.2-disaster-recovery.md](D4-resilience-migration/4.2-disaster-recovery.md) | 6/6 (1) | 616 | 9 |
+| 4.2 Design disaster recovery architectures. | [4.2-disaster-recovery.md](D4-resilience-migration/4.2-disaster-recovery.md) | 6/6 (1) | 617 | 9 |
 | 4.3 Design solutions to meet business continuity and resiliency requirements. | [4.3-business-continuity.md](D4-resilience-migration/4.3-business-continuity.md) | 5/5 (0) | 697 | 10 |
 
 ## Domain 5 — Operational Excellence and Automation (20%)
@@ -89,6 +89,7 @@ Tổng quan domain: [00-tong-quan-domain.md](D5-van-hanh-tu-dong-hoa/00-tong-qua
 |---|---|---|
 | [mock-01-exam.md](practice-exams/mock-01-exam.md) | 75 | [mock-01-giai-thich.md](practice-exams/mock-01-giai-thich.md) |
 | [mock-02-exam.md](practice-exams/mock-02-exam.md) | 75 | [mock-02-giai-thich.md](practice-exams/mock-02-giai-thich.md) |
+| [mock-03-exam.md](practice-exams/mock-03-exam.md) | 75 | [mock-03-giai-thich.md](practice-exams/mock-03-giai-thich.md) |
 
 ## Tài liệu dự án
 

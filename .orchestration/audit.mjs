@@ -10,7 +10,7 @@ const DIRS = { 1: 'D1-thiet-ke-kien-truc', 2: 'D2-bao-mat-governance', 3: 'D3-to
 const SECTIONS = [/cây quyết định/i, /từ khoá|từ khóa/i, /bẫy/i, /tình huống/i, /câu hỏi tự luyện/i, /checklist/i, /tham khảo/i];
 
 const read = f => fs.readFileSync(f, 'utf8');
-const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || ['raw', 'crawl', 'node_modules', '_parts'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.md') ? [path.join(d, e.name)] : []);
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name.startsWith('.') || ['raw', 'crawl', 'node_modules', '_parts', 'trainer'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.md') ? [path.join(d, e.name)] : []);
 
 // ---- shingles of sources that must not be copied
 const words = t => t.toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[`*_#>|\[\]()]/g, ' ').split(/\s+/).filter(Boolean);

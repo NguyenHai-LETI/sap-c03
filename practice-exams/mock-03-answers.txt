@@ -1,0 +1,75 @@
+1_C - DynamoDB Streams emits only committed writes and an EventBridge pipe forwards them with the same source and detail-type, which removes the dual write without custom publishing code.
+2_A - Managed Service for Apache Flink provides event-time watermarks, stream joins, sliding windows and checkpointed state without cluster management.
+3_D - ECS Managed Instances offers GPU instance types and multi-task placement while AWS provisions, patches and replaces the hosts, and ECS definitions stay in use.
+4_BE - KEDA scales the pods on queue length down to zero, and Karpenter launches and removes diverse Spot nodes directly without per-size node groups.
+5_B - A CloudFront Function with KeyValueStore runs on every viewer request at sub-millisecond latency, and data updates propagate in seconds without a code deployment.
+6_C - Heartbeats beat the 10-minute idle timeout, client reconnection handles the fixed 2-hour limit, and sequence-based replay delivers what was missed.
+7_AD - Table owners bypass RLS by default, so a non-owner user is required, and the tenant setting must be reset at each checkout because pooled connections keep session state.
+8_D - Prompt caching reuses the identical 64,000-token prefix across closely spaced questions, which cuts input cost and time to first token without dropping content.
+9_BC - AgentCore Memory extracts long-term preferences per user, and AgentCore Identity handles per-user OAuth consent with a managed token vault.
+10_A - Inference components pack several models on shared instances with reserved accelerators, a minimum copy count and independent scaling per model.
+11_B - Bedrock Knowledge Bases GraphRAG with Neptune Analytics builds and traverses entity relationships automatically, which connects facts across documents.
+12_CE - Local preference communities steer AWS-to-on-premises traffic to the primary path, and BFD on the customer routers detects silent failures in about a second.
+13_D - SFTP connectors initiate outbound connections to partner-hosted servers from static IP addresses and can both retrieve and send files without servers.
+14_C - Queueing behind API Gateway acknowledges orders at once, while capped Lambda polling protects the SOAP system and pauses during maintenance without losing orders.
+15_AD - DNS Firewall filters queries that go through the VPC Resolver, which Network Firewall cannot see, and dropping port 53 to external servers closes the direct path.
+16_A - A dualstack ALB terminates IPv6 clients and forwards to IPv4 targets, so only the public edge, DNS, security group and WAF set need IPv6.
+17_B - Hot data stays in local Redshift tables, cold data becomes one open Parquet copy that Spectrum, Athena and EMR share, and the view hides the split.
+18_C - Neptune is built for low-latency multi-hop traversals over billions of relationships, and a DMS-to-Kinesis change stream keeps it seconds behind Aurora.
+19_A - Hybrid access mode enforces Lake Formation column permissions only for opted-in audit principals while existing IAM-based principals keep working unchanged.
+20_C - Trusted identity propagation carries the user and group context from Identity Center to Redshift, so grants follow groups and logs show the person; group-level database users hide the individual, direct SAML with scripts needs per-user upkeep, and IAM conditions do not authorize database schemas.
+21_A - Verified Permissions externalizes fine-grained rules on tenant, ownership, sharing and status into reviewable Cedar policies that change without a deployment; IAM cannot evaluate Aurora rows, a group per contract does not express status or scale, and a Lambda authorizer keeps the rules in deployable code.
+22_D - ECR serves image layers from an AWS-owned S3 bucket outside the organization, so the endpoint policy needs a narrow read-only exception for that bucket; role permissions and repository policies do not override the endpoint policy, and an SCP does not stop credentials from outside accounts.
+23_BE - Inbound, the Google ID token is exchanged for temporary credentials with AssumeRoleWithWebIdentity restricted by audience and subject; outbound, STS issues a short-lived JWT that Google Cloud trusts. Roles Anywhere needs a PKI, a rotated key is still a stored long-term key, and an identity pool issues AWS credentials only.
+24_B - Auto Scaling launches with its service-linked role, which has no access to customer managed keys, so a grant to that role on the cross-account key is needed; AWS managed keys cannot be shared, service-linked role policies cannot be edited, and rotation keeps old key material usable.
+25_A - ALB mutual TLS verify mode checks the client chain, validity and CRLs against a trust store and passes the subject in a header; passthrough leaves validation to the targets, and server certificates on an NLB or ALB listener do not authenticate clients.
+26_D - CloudHSM backups are encrypted so that AWS cannot read them, are taken at least every 24 hours, and can be copied across Regions to restore a clone without paying for idle HSMs; non-extractable keys cannot be exported, a cluster does not span Regions, and custom key stores do not support multi-Region keys.
+27_B - The burned-in root is the trust anchor, so the whole signing chain must use a quantum-resistant signature such as ML-DSA; an ECDSA or RSA root can be forged regardless of leaf keys or validity, and ML-KEM protects confidentiality, not certificate authenticity.
+28_AC - Accounts with existing Config resources must be on the Support allow list, have those resources aligned to Control Tower settings, and be enrolled through OU registration or re-registration; auto-enrollment and the Enroll account workflow do not support them, and deleting recorders breaks the audit requirement.
+29_C - Security Lake natively collects the AWS sources across the organization, normalizes them to OCSF in company-owned S3, consolidates into a rollup Region and offers per-source query and data access subscribers; Security Hub CSPM handles findings, and the other designs need custom pipelines or leave S3.
+30_BD - Only advanced-tier parameters can be shared, and shared SecureString parameters need a customer managed key with its own cross-account permission; a RAM share to the OUs gives read-only access to current and future accounts. AWS managed key policies cannot be edited, secret replication is cross-Region, and account lists need upkeep.
+31_A - This is the cross-service confused deputy problem: the RCP must test aws:SourceOrgID for service principals and apply only when source context exists. Removing the exemption breaks service access, SCPs do not apply to service principals, and requiring the bucket owner's account breaks central log delivery.
+32_AE - The Inspector scan action in CodePipeline fails the pipeline on severity thresholds, and continuous ECR scanning re-evaluates images when new CVEs appear and maps them to running containers; patching nodes does not cover images, basic scanning lacks usage data, and GuardDuty detects threats rather than CVEs.
+33_C - EBS snapshots of Outpost volumes go to the parent Region by default, so local snapshots plus a policy on ec2:SourceOutpostArn and ec2:OutpostArn keep the data in the country; encryption does not change location, the Region condition blocks all snapshots, and a vault in the Region is still abroad.
+34_D - Residency follows the customer, not the user's location, so data must not replicate and each customer hostname must resolve to its home stack; encryption or hiding still stores records abroad, and fetching from the other Region processes them in the wrong jurisdiction.
+35_B - AWS Artifact supports fine-grained report access through the ReportSeries condition key and built-in email notifications for selected reports; the managed policy exposes all reports and needs custom code, quarterly copies become outdated, and Artifact has no delegated administrator.
+36_CD - IMDSv2 needs a PUT request and a token header that this SSRF cannot send, and tenant-scoped session credentials make IAM block cross-tenant reads even if the application check fails; rate limiting, encryption that the instance role can bypass, and detective alerts leave both causes in place.
+37_C - A filter that trusted backend code builds from validated token claims is applied at retrieval, so unauthorized text never reaches the model; implicit filters depend on user text, prompt rules and output guardrails act after retrieval, and a knowledge base per project is the infrastructure the firm wants to avoid.
+38_A - Model Registry has a built-in approval status that emits an EventBridge event, IAM can restrict who sets Approved, and CloudTrail records the caller; polling for forms adds custom work, a metric threshold is not a human decision, and a review after deployment comes too late.
+39_C - ARM64 Fargate for compatible services plus a Compute Savings Plan sized after migration gives the largest saving; the x86-only sidecar keeps eight services on x86-64
+40_A - A GPU-backed multi-model endpoint shares a small fleet across many same-framework models and tolerates occasional cold loads
+41_BD - S3 origin group covers GET/HEAD failover; POST is not retried by origin groups, so the API origin name must fail over through Route 53
+42_D - A headless secondary cluster keeps storage replicating without compute charges; creating instances during recovery fits the 90-minute RTO
+43_B - Replicating once moves 60 TB plus small changes across Regions instead of about 720 TB per month, and the gateway endpoint removes NAT processing
+44_AE - Tags on parent resources reach instances, volumes, and tasks only with explicit propagation, launch template tag specifications, and new launches
+45_B - Data Exports natively produces a FOCUS table for the whole organization, so no mapping logic is needed
+46_ACD - Utilization budget detects wasted commitment, coverage budget detects uncovered usage, and alert subscriptions warn before expiration
+47_D - EFS Archive requires Elastic throughput, which also suits a 3% average-to-peak ratio; leaving transition into Standard off keeps old files cold
+48_A - Upgrading to a version in standard support ends Extended Support charges; blue/green keeps endpoints and downtime short, same class keeps RIs useful
+49_C - Publishing directly to S3 in Parquet avoids CloudWatch Logs ingestion and storage while keeping one year of accepted and rejected records for Athena
+50_B - Shared services first, a low-risk pilot second, and the chatty systems with their database in one wave before the freeze; nightly billing tolerates latency
+51_D - MemoryDB keeps the Redis API and commits writes to a Multi-AZ transactional log, so acknowledged writes survive node or AZ loss
+52_BE - The outbox makes the order and event atomic with at-least-once relay; consumers deduplicate by event ID to get exactly-once effect
+53_C - Babelfish lets Aurora PostgreSQL accept TDS and T-SQL, removing SQL Server licenses with few code changes; the window allows a DMS full load
+54_A - On-premises failback uses the Failback Client, which replicates while the recovery instances keep running, so downtime is limited to the final step
+55_D - SSM documents and parameters are Regional, so they must already exist in the recovery Region and be started there
+56_A - Switchover synchronizes the target first (RPO 0) and keeps the replication topology, which is what a planned Region rotation needs
+57_C - Cell-based clusters with a fixed customer mapping and staggered rollout limit a bad change to about one tenth of customers
+58_B - A legal hold suspends deletion of selected existing recovery points for an unknown time without changing the backup policy
+59_D - About 30 s detection plus 60 s TTL is roughly 90 s, within the 3-minute RTO; the interval cannot be edited, so a new health check is needed
+60_AC - A shallow health check stops dependency failures from killing the fleet; circuit breaker, jittered retries, and cached data prevent overload and keep browsing available
+61_AD - An organization conformance pack deploys the rule and remediation to all current and future accounts, and the remediation role must already exist in each account, which an auto-deploying StackSet guarantees.
+62_B - Runtime retrieval through the caching extension keeps the key out of the configuration and picks up rotations within the 300-second default cache lifetime.
+63_C - QUEUED mode processes every execution in order, and a CodeBuild batch build with fan-out shards the existing test files over parallel environments.
+64_BE - Continuous enhanced scanning re-evaluates in-use images when new CVEs are published, and an EventBridge rule on Inspector findings starts the rebuild pipeline.
+65_A - Copying the tested digest to a release prefix and replicating only that prefix puts identical, approved images into a local production registry.
+66_D - AgentCore batch evaluation runs a ground-truth dataset against a Runtime endpoint and scores tool trajectories and session goals before release.
+67_B - EMF extracts metrics asynchronously from logs, and keeping the customer ID out of the dimensions avoids hundreds of thousands of custom metrics.
+68_D - FireLens filters and routes logs inside the Fargate task, so only ERROR records incur CloudWatch Logs ingestion.
+69_AC - Comparing captured data with the baseline gives the early signal, and joining delayed outcomes by inference ID measures real quality; Model Monitor is closed to new customers.
+70_A - RUM works without cookies, unminifies errors with source maps, exports per-browser extended metrics, and links sampled sessions to X-Ray.
+71_C - A recurring SLO exclusion window removes good and bad requests in planned maintenance from attainment and budget without touching the goal or alarms.
+72_D - Future-dated Capacity Reservations secure zonal capacity in advance, and billing starts only when they become active.
+73_B - Distributed Map natively provides a concurrency cap, failure threshold, jittered retries and redrive of only unsuccessful items.
+74_C - Scheduled actions raise the floor before the known launch time while target tracking can still grow to the higher maximum and scale in afterwards.
+75_CE - A runbook assume role delegates the elevated actions without granting them to operators, and a Change Calendar assertion enforces freeze windows as data.
