@@ -6,7 +6,7 @@
 |---|---|
 | Skill exam guide được phủ | **115/115** (trong đó 37 skill mới ở C03) |
 | Câu tự luyện (tự viết) | **≈ 187** |
-| File Markdown | 46 (≈ 23,936 dòng) |
+| File Markdown | 57 (≈ 25,614 dòng) |
 | Link tương đối gãy | 0 |
 
 ## Bắt đầu
@@ -82,6 +82,22 @@ Tổng quan domain: [00-tong-quan-domain.md](D5-van-hanh-tu-dong-hoa/00-tong-qua
 | [X6-diem-moi-c03.md](X-tong-hop/X6-diem-moi-c03.md) | 🆕 X6 — Điểm mới của SAP-C03 so với SAP-C02 | 339 |
 | [X7-thuat-ngu.md](X-tong-hop/X7-thuat-ngu.md) | 📖 X7 — Thuật ngữ và viết tắt (SAP-C03) | 394 |
 | [X8-chien-luoc-lam-bai.md](X-tong-hop/X8-chien-luoc-lam-bai.md) | 🧭 X8 — Chiến lược làm bài SAP-C03 | 454 |
+
+## Tra cứu dịch vụ (tra-cuu/)
+
+| File | Nội dung | Dòng |
+|---|---|---|
+| [README.md](tra-cuu/README.md) | 🔎 Tra cứu dịch vụ AWS cho SAP-C03 | 157 |
+| [01-compute.md](tra-cuu/01-compute.md) | 🖥️ Tra cứu 01 — Compute và container | 209 |
+| [02-luu-tru.md](tra-cuu/02-luu-tru.md) | 📦 Tra cứu 02 — Lưu trữ | 164 |
+| [03-database.md](tra-cuu/03-database.md) | 🗄️ Tra cứu 03 — Database | 170 |
+| [04-mang.md](tra-cuu/04-mang.md) | 🌐 Tra cứu 04 — Mạng và phân phối nội dung | 189 |
+| [05-bao-mat-truy-cap.md](tra-cuu/05-bao-mat-truy-cap.md) | 🔐 Tra cứu 05 — Bảo mật và truy cập | 173 |
+| [06-quan-tri-van-hanh.md](tra-cuu/06-quan-tri-van-hanh.md) | 🧭 Tra cứu 06 — Quản trị, vận hành, chi phí và công cụ dev | 143 |
+| [07-tich-hop-api.md](tra-cuu/07-tich-hop-api.md) | 🔗 Tra cứu 07 — Tích hợp ứng dụng và API | 148 |
+| [08-analytics.md](tra-cuu/08-analytics.md) | 📈 Tra cứu 08 — Analytics | 130 |
+| [09-migration.md](tra-cuu/09-migration.md) | 🚚 Tra cứu 09 — Migration và truyền dữ liệu | 96 |
+| [10-ai-ml.md](tra-cuu/10-ai-ml.md) | 🤖 Tra cứu 10 — AI/ML | 81 |
 
 ## Đề thi thử (practice-exams/)
 

@@ -35,6 +35,9 @@ for (const d of S.domains) {
 const X = fs.existsSync(path.join(ROOT, 'X-tong-hop')) ? fs.readdirSync(path.join(ROOT, 'X-tong-hop')).filter(f => f.endsWith('.md')).sort() : [];
 out += `## Tổng hợp liên domain (X-tong-hop/)\n\n| File | Nội dung | Dòng |\n|---|---|---|\n`;
 for (const f of X) out += `| ${link('X-tong-hop/' + f)} | ${title('X-tong-hop/' + f).replace(/\|/g, '/')} | ${lines('X-tong-hop/' + f)} |\n`;
+const TC = fs.existsSync(path.join(ROOT, 'tra-cuu')) ? fs.readdirSync(path.join(ROOT, 'tra-cuu')).filter(f => /^(README|\d.*)\.md$/.test(f)).sort((a, b) => (b === 'README.md') - (a === 'README.md') || a.localeCompare(b)) : [];
+if (TC.length) out += `\n## Tra cứu dịch vụ (tra-cuu/)\n\n| File | Nội dung | Dòng |\n|---|---|---|\n`;
+for (const f of TC) out += `| ${link('tra-cuu/' + f)} | ${title('tra-cuu/' + f).replace(/\|/g, '/')} | ${lines('tra-cuu/' + f)} |\n`;
 const PE = fs.existsSync(path.join(ROOT, 'practice-exams')) ? fs.readdirSync(path.join(ROOT, 'practice-exams')).filter(f => /^mock-\d+-exam\.md$/.test(f)).sort() : [];
 out += `\n## Đề thi thử (practice-exams/)\n\n| Đề | Câu | Giải thích |\n|---|---|---|\n`;
 for (const f of PE) { const id = f.match(/mock-(\d+)/)[1]; const n = (fs.readFileSync(path.join(ROOT, 'practice-exams', f), 'utf8').match(/^\*\*\d+\.\*\*/gm) || []).length; out += `| ${link('practice-exams/' + f)} | ${n} | [mock-${id}-giai-thich.md](practice-exams/mock-${id}-giai-thich.md) |\n`; }

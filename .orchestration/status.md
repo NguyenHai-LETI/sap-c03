@@ -99,3 +99,83 @@ M2a XONG · M1a, M1b, M2b đang chạy · gộp bằng: node .orchestration/merg
 - Sửa sau soát: câu 11 (GraphRAG giới hạn số file mỗi data source nên giảm quy mô trong đề), câu 9 (bổ sung giải thích về thời gian sống của AgentCore Runtime).
 - Bổ sung tài liệu học theo docs AWS: Route 53 private endpoint health check (1.4, 4.2, X1, X2), Lake Formation hybrid access mode (1.5), ML-DSA trong Private CA (2.2), Control Tower với account có sẵn Config và chia sẻ Parameter Store (2.3), IAM outbound identity federation (2.1), EFS Archive và Flow Logs trên Nitro (3.4), durability của ElastiCache for Valkey (4.1).
 - `audit.mjs` bỏ qua thư mục `trainer/` (dữ liệu của app dùng kiểu link riêng).
+
+## 2026-12-23: thư mục tra-cuu/ từ bộ ghi chú SAA cũ
+11 file: README (bảng A–Z) và 10 file theo nhóm dịch vụ. Nguồn là ghi chú SAA-C03 cá nhân của chủ repo (thư mục `aws-co3-documents`), chỉ đọc. `summary.mjs` thêm khối liệt kê tra-cuu/.
+
+### Nguồn → đích
+| File nguồn | Đích |
+|---|---|
+| 01, C; phần compute của 14, K, L, M, P, Q, R, T; Outposts trong 13 | 01-compute |
+| 02, D; phần storage của 14, Q, R, T; AWS Backup trong 13 | 02-luu-tru |
+| 03, E, F; phần database của 14, P, Q, R, T | 03-database |
+| 04; phần mạng của 14, P, Q, R, T | 04-mang |
+| 05, B, B2; phần bảo mật của K, Q, T | 05-bao-mat-truy-cap |
+| 06, 08, A; CloudWatch/CloudTrail/Config trong 05; phần quản trị của Q | 06-quan-tri-van-hanh |
+| 07, 11; phần messaging của Q, P; EventBridge Scheduler trong 13 | 07-tich-hop-api |
+| 09; phần analytics của Q, P; Lake Formation trong B2 | 08-analytics |
+| 10; DMS trong 03/E; DataSync, Storage Gateway, Snow trong 02/D; phần migration của Q, P | 09-migration |
+| 12; WorkSpaces/AppStream trong 13, Pinpoint trong 11 | 10-ai-ml (chủ yếu là phương án nhiễu) |
+| 00 | Bỏ: định dạng đề và mẹo thi của SAA |
+| K, L, M (phần từ khoá, cây chọn) | Không lặp lại: X1, X2, X4 đã phủ |
+| R (bảng benchmark), T (bước thực hành CLI), P (ví dụ hoá đơn tháng, tỉ lệ cache hit) | Bỏ: số không có nguồn hoặc thao tác cơ bản |
+| README, SUMMARY nguồn; S-practice-exam, practice-exams/, trainer/, claude-cert/, highlight/ | Bỏ: mục lục hoặc ngoài phạm vi yêu cầu |
+
+### Lỗi nguồn đã sửa (39 mục)
+| Chỗ (file nguồn) | Cũ | Mới | Nguồn |
+|---|---|---|---|
+| Lambda timeout (01) | 15 phút | 30 phút | https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html |
+| RI (01) | giảm 40–60% | tới 72% (Standard), 66% (Convertible) | https://aws.amazon.com/ec2/pricing/reserved-instances/ |
+| Lambda payload async (R) | 256 KB | 1 MB | https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html |
+| Object S3 lớn nhất (02) | 5 TB | 48,8 TiB | https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html |
+| S3 đọc mỗi prefix (02, D, Q) | 5.500/s | 11.000/s | https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html |
+| EBS gp3 (02, D, Q) | trần 16.000 IOPS, vượt thì io2 | 80.000 IOPS, 2.000 MiB/s, 64 TiB | https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html |
+| EBS io2 trong bảng (02) | 64.000 IOPS, 1.000 MB/s | 256.000 IOPS, 4.000 MiB/s | https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html |
+| EFS Max I/O (02, D, R) | khuyên dùng cho big data | thế hệ trước, AWS khuyên General Purpose | https://docs.aws.amazon.com/efs/latest/ug/performance.html |
+| EFS IOPS (Q) | 500.000 | đọc tới 900.000–2.500.000, ghi 500.000 (Elastic) | https://docs.aws.amazon.com/efs/latest/ug/performance.html |
+| FSx throughput (D, Q) | Windows 2, ONTAP 2, OpenZFS 1 GB/s | Windows 12–20, ONTAP 72–80, OpenZFS 10–21 GB/s | https://aws.amazon.com/fsx/when-to-choose-fsx/ |
+| RDS backup (03) | 1–35 ngày | 0–35 ngày (0 là tắt) | https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html |
+| Aurora storage (03, E) | 128 TB | 256 TiB với engine mới | https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html |
+| Aurora Global Database (03, E, F) | 5 Region phụ | 10 Region phụ | https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html |
+| Aurora Serverless v2 (F) | tối thiểu 0,5 ACU, không về 0; v1 mới về 0 | 0–384 ACU theo engine, tự tạm dừng được | https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html |
+| DynamoDB PITR (03) | 35 ngày cố định | chọn 1–35 ngày | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.html |
+| DocumentDB (F) | 64 TB | 128 TiB, hoặc 256 TiB từ engine 8.0 | https://docs.aws.amazon.com/documentdb/latest/developerguide/limits.html |
+| ElastiCache (03) | chỉ Redis và Memcached | thêm Valkey; có serverless | https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html |
+| Timestream (03) | lựa chọn chung cho time-series | LiveAnalytics có thông báo kết thúc hỗ trợ; dùng InfluxDB | https://aws.amazon.com/timestream/ |
+| Redshift node (03, E) | DC2, DS2 | RA3, RG | https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html |
+| DX hosted connection (04) | tối đa 10 Gbps | tối đa 25 Gbps | https://docs.aws.amazon.com/directconnect/latest/UserGuide/hosted_connection.html |
+| ALB cross-zone (Q) | luôn bật | tắt được ở target group | https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html |
+| Geoproximity (04) | bắt buộc Traffic Flow | tạo được bằng record thường | https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html |
+| CloudFront custom origin (04) | phải public | VPC origins cho private subnet | https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html |
+| KMS (Q) | FIPS 140-2 Level 2; cần Level 3 thì CloudHSM | FIPS 140-3 Level 3 | https://aws.amazon.com/kms/features/ |
+| KMS request quota (B) | 5.500–30.000/s | 10.000–100.000/s tuỳ Region | https://docs.aws.amazon.com/kms/latest/developerguide/requests-per-second.html |
+| Shield (05) | DDoS Response Team (DRT) | Shield Response Team (SRT) | https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-support.html |
+| Simple AD (05, B2) | lựa chọn AD nhỏ, rẻ | không nhận khách mới | https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html |
+| Trusted Advisor (06) | Basic/Developer 7 core checks; Business/Enterprise đủ | 56 check cho mọi gói; Business Support+ trở lên đủ 482 | https://aws.amazon.com/premiumsupport/technology/trusted-advisor/ |
+| CodeGuru (08) | công cụ review đang dùng | Reviewer không tạo liên kết mới từ 07/11/2025 | https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/welcome.html |
+| Message SQS, SNS, EventBridge (Q) | 256 KB | SQS 1 MiB; SNS 256 KiB, nâng tới 1 MiB; PutEvents 1 MB | https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevents.html |
+| SNS ordering (Q) | không có | FIFO topic có thứ tự | https://docs.aws.amazon.com/sns/latest/dg/fifo-topic-message-ordering.html |
+| EventBridge ordering (14, Q) | không có | Custom Event Bus mới có FIFO theo event group | https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-ordering.html |
+| Kinesis (Q) | exactly-once; record 1 MB | có thể trùng; record 10 MiB | https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html |
+| Firehose (Q) | trễ tối thiểu 60 giây | có zero buffering cho một số đích | https://docs.aws.amazon.com/firehose/latest/dev/create-configure-backup.html |
+| Kinesis Data Analytics (09) | SQL trên stream | bản SQL đã ngừng; dùng Managed Service for Apache Flink | https://docs.aws.amazon.com/kinesisanalytics/latest/dev/what-is.html |
+| Kibana (09) | giao diện của OpenSearch | OpenSearch Dashboards | https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html |
+| Snowball Edge (02) | đáp án cho dữ liệu lớn | không nhận khách mới, hết hỗ trợ 31/12/2026 | https://aws.amazon.com/snowball/ |
+| Amazon Forecast (12) | lựa chọn cho dự báo | không nhận khách mới | https://docs.aws.amazon.com/forecast/latest/dg/what-is-forecast.html |
+| Pinpoint (11) | dịch vụ marketing đang dùng | ngừng hỗ trợ 30/10/2026 | https://docs.aws.amazon.com/pinpoint/latest/userguide/welcome.html |
+
+### Bỏ vì không kiểm chứng được
+- Độ trễ mili giây của ALB/NLB; toàn bộ bảng benchmark, cold start, QPS trong R; phép tính credit của T3.
+- Aurora "5x MySQL/3x PostgreSQL"; Redshift và DataSync "10x"; tỉ lệ giá on-demand so với provisioned và mức giảm reserved capacity của DynamoDB.
+- Giá EFS, FSx, Athena mỗi TB, VPC peering (trang giá không hiển thị số khi tải bằng curl); "tiết kiệm 90%" của EFS.
+- Thời gian restore EBS Snapshot Archive 24–72 giờ; spread placement group 7 instance mỗi AZ.
+
+### Mâu thuẫn với file D/X (chưa sửa, chờ quyết định)
+- **Object S3 lớn nhất:** X5 §4 và 1.5 §5.2 ghi 5 TB; docs ghi 48,8 TiB. https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
+- **Aurora storage:** X5 §5 và 1.5 §3.3 ghi 128 TiB; docs ghi tới 256 TiB theo engine. https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+- **EBS chỉ nằm trong một AZ** (1.5, 4.3, X2, X3 §18, X4, X8, tổng quan D4): nay có Multi-AZ volume cho gp3 và io2; riêng 3.4 đã nhắc. https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+- **EventBridge không bảo đảm thứ tự** (1.1, X3 §10): chỉ còn đúng với bus Classic. https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-ordering.html
+- **Read replica của SQL Server/Oracle là 5** (X5 §5): docs ghi tới 15, lag có thể tăng khi vượt 5. https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.ReadReplicas.html
+- **Outposts server** (1.3 §5.1) vẫn được khuyên cho điểm nhỏ: AWS đã ngừng bán. https://docs.aws.amazon.com/outposts/latest/server-userguide/what-is-outposts.html
+- **S3 Express One Zone lưu tối thiểu 1 giờ** (3.4, X3 §19, X5, X7): bảng storage class hiện ghi "None"; trang giá không nêu. Chưa dứt điểm. https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+- **Thiếu sắc thái:** SSE-C tắt mặc định với bucket mới (2.2); Memcached serverless có snapshot (X3 §16); WAF gắn được thêm AgentCore Gateway và Amplify (1.4, X3 §5).

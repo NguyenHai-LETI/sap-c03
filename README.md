@@ -23,6 +23,7 @@ Mục lục đầy đủ, số dòng, số câu luyện và độ phủ skill c�
 | [D4-resilience-migration/](D4-resilience-migration/00-tong-quan-domain.md) | Resilience, Migration, and Business Continuity: migration, DR, business continuity | 15% |
 | [D5-van-hanh-tu-dong-hoa/](D5-van-hanh-tu-dong-hoa/00-tong-quan-domain.md) | Operational Excellence and Automation: IaC, CI/CD và DevSecOps, observability, tự động hoá vận hành | 20% |
 | [X-tong-hop/](X-tong-hop/) | X1 cây quyết định · X2 từ khoá đề · X3 so sánh dịch vụ · X4 bẫy · X5 số liệu và giới hạn · X6 điểm mới C03 · X7 thuật ngữ · X8 chiến lược làm bài | — |
+| [tra-cuu/](tra-cuu/README.md) | Tra cứu nhanh từng dịch vụ: bảng A–Z, khi nào dùng, giới hạn, bẫy, link sang phần đọc sâu; kèm bảng kiến thức SAA cũ cần sửa | — |
 | [practice-exams/](practice-exams/) | Đề thi thử 75 câu, chia theo trọng số C03, tự viết, có giải thích tiếng Việt: [mock-01](practice-exams/mock-01-exam.md) · [mock-02](practice-exams/mock-02-exam.md) · [mock-03](practice-exams/mock-03-exam.md). Độ phủ theo skill: [do-phu-skill.md](practice-exams/do-phu-skill.md) | — |
 
 ### Khuôn mỗi file task
