@@ -184,7 +184,7 @@
 **Vì sao các phương án khác sai:**
 - A: security group **chỉ có Allow**, không có Deny; muốn chặn theo CIDR phải dùng NACL/route, và cấu hình mỗi VPC không phải "enforce tập trung".
 - B: blackhole trong **một** route table áp cho mọi attachment, nên chặn luôn cả traffic hợp lệ non-prod ↔ non-prod; và phải thêm route cho mỗi VPC mới.
-- C: VPC peering không bắc cầu, không hỗ trợ on-prem qua DX gateway, mesh bùng nổ và mất vai trò hub; không đáp ứng mô hình 60 VPC.
+- C: VPC peering không bắc cầu: spoke không thể đi qua VPC shared-services để dùng kết nối Direct Connect của VPC đó, nên mất đường tới on-prem; mỗi VPC mới còn cần thêm một peering và route ở cả hai phía.
 
 **Tài liệu:** [Task 1.4 §1.3 Transit Gateway](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#13-transit-gateway-tgw) · [§3.1 Security group và NACL](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#31-security-group-và-network-acl)
 
@@ -770,9 +770,9 @@ Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới
 **Vì sao đúng:** **DataSync** chuyển NFS → S3 với **giới hạn băng thông** (400 Mbps là phần còn lại sau khi nhường 60% cho production), **chạy lặp incremental** để bắt file thay đổi, **kiểm tra toàn vẹn** (checksum), đi qua **Direct Connect + VPC endpoint** không qua Internet. Tính nhẩm: 150 TB × 8 ÷ (0,4 Gbps × 0,8) ≈ 43 ngày ≈ 6 tuần, nằm trong 8 tuần.
 
 **Vì sao sai:**
-- A: File Gateway dành cho truy cập liên tục kiểu file share có cache, không có điều tiết băng thông và kiểm tra toàn vẹn cho migration hàng loạt.
+- A: File Gateway dành cho truy cập liên tục kiểu file share có cache, không phải công cụ di cư hàng loạt. Gateway có thể giới hạn băng thông upload nhưng **mặc định không giới hạn** và phương án này không cấu hình; `rsync` chỉ kiểm tra tới file share của gateway, không xác minh object đã tới S3.
 - B: Transfer Family dành cho đối tác gửi file qua SFTP, không phải công cụ di cư hàng loạt có throttling.
-- C: Chạy qua Internet với song song tối đa bỏ qua Direct Connect, chiếm băng thông của production, và không có xác minh toàn vẹn/incremental.
+- C: Chạy qua Internet với song song tối đa bỏ qua Direct Connect, không giới hạn băng thông, và không có bước xác minh toàn bộ dữ liệu giữa nguồn và đích như DataSync (`sync` có chép lại file thay đổi, nhưng chỉ so kích thước và thời gian sửa).
 
 **Tài liệu:** [4.1 §3.5 DataSync](../D4-resilience-migration/4.1-chien-luoc-migration.md#35-datasync-và-các-cách-truyền-dữ-liệu-fileobject), [§3.6 Bảng thời gian truyền](../D4-resilience-migration/4.1-chien-luoc-migration.md#36-bảng-thời-gian-truyền-để-ước-lượng-dung-lượng-thập-phân-giả-sử-dùng-80-đường-truyền)
 

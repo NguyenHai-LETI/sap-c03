@@ -190,3 +190,10 @@ M2a XONG · M1a, M1b, M2b đang chạy · gộp bằng: node .orchestration/merg
 - File đã sửa: 1.1, 1.3, 1.4, 1.5, 2.2, 4.3, tổng quan D4, X2, X3, X4, X5, X8, tra-cuu/01.
 - Rà ba đề thi thử theo từ khoá của các điểm trên: không thấy câu nào có đáp án phụ thuộc số liệu cũ, không sửa đề.
 - Còn treo: thời gian lưu tối thiểu của S3 Express One Zone. Chưa sửa: 1.3 §5.1 ghi snapshot EBS trên Outpost đi về Region, thiếu lựa chọn local snapshot khi Outpost có S3 (https://docs.aws.amazon.com/ebs/latest/userguide/snapshots-outposts.html).
+
+## 2026-12-23: cân độ dài phương án đề 01 và 02
+- Vấn đề (phát hiện ở đợt 4): ở câu một đáp án, phương án đúng là dài nhất trong 49/55 câu (đề 01) và 39/56 câu (đề 02).
+- Đã viết lại phương án của 123 câu (đề 01: 66, đề 02: 57); không đổi stem, thứ tự phương án hay đáp án. Nay còn 12/55 và 9/56.
+- 4 agent viết, 4 agent khác giải mù các câu đã sửa: khớp 123/123.
+- Sửa dữ kiện kèm theo: đề 01 câu 13, 15, 36, 53, 70; đề 02 câu 6 (AppSync Events nhận từ EventBridge qua API destination), 11 (public DNS fallback của Route 53), 35, 37, 41 (PrivateLink không còn phí inter-AZ), 48 (AWS Backup chỉ chuyển EBS sang cold với lịch hằng tháng trở lên), 53, 59, 60.
+- 1.3 §5.1: bổ sung EBS local snapshots trên Outposts.

@@ -52,7 +52,7 @@
 ### Câu 6 — Đáp án D
 **Domain 1 · Task 1.1 · Skill 1.1.12** (WebSocket, publish-subscribe thời gian thực)
 
-- **Vì sao đúng:** nhu cầu chủ yếu là broadcast tới hàng trăm nghìn subscriber theo kênh. **AppSync Events** có channel namespace, publish qua HTTP/WebSocket, subscribe bằng WebSocket tới hàng triệu subscriber, hỗ trợ Cognito và nhận sự kiện từ EventBridge; AWS lo kết nối và scale, bỏ được bảng connection ID và vòng lặp `@connections`.
+- **Vì sao đúng:** nhu cầu chủ yếu là broadcast tới hàng trăm nghìn subscriber theo kênh. **AppSync Events** có channel namespace, publish qua HTTP/WebSocket, subscribe bằng WebSocket tới hàng triệu subscriber, hỗ trợ Cognito và nhận sự kiện từ EventBridge qua **API destination** (target AppSync trực tiếp của rule chỉ gọi được GraphQL API); AWS lo kết nối và scale, bỏ được bảng connection ID và vòng lặp `@connections`.
 - **A sai:** vẫn là mô hình fan-out từng kết nối; chỉ giảm nhẹ chứ không loại bỏ độ trễ và vận hành connection.
 - **B sai:** trình duyệt không thể là HTTPS endpoint nhận SNS; SNS là fan-out phía server.
 - **C sai:** pub/sub của ElastiCache **không bền** (subscriber offline mất tin) và phải tự quản connection, server, scale.
@@ -97,7 +97,7 @@
 ### Câu 11 — Đáp án C
 **Domain 1 · Task 1.3 · Skill 1.3.4** (DNS hybrid, split-horizon, private hosted zone)
 
-- **Vì sao đúng:** PHZ `example.com` che toàn bộ miền với VPC (tên không có trong PHZ không rơi về public zone), nên www và status bị lỗi. Resolver chọn zone **khớp cụ thể nhất**: PHZ tên `shop.example.com` chỉ áp cho tên đó, các tên còn lại tiếp tục phân giải công khai; không cần duy trì bản ghi trùng.
+- **Vì sao đúng:** PHZ `example.com` che toàn bộ miền với VPC (mặc định, tên không có trong PHZ không rơi về public zone; chỉ khác khi PHZ dùng ADVANCED tier và bật public DNS fallback, điều các phương án không nêu), nên www và status bị lỗi. Resolver chọn zone **khớp cụ thể nhất**: PHZ tên `shop.example.com` chỉ áp cho tên đó, các tên còn lại tiếp tục phân giải công khai; không cần duy trì bản ghi trùng.
 - **A sai:** hoạt động nhưng phải cập nhật hai zone mỗi khi bản ghi đổi, trái "ít vận hành nhất".
 - **B sai:** /etc/hosts trên từng instance là vận hành thủ công, dễ lệch và không phải giải pháp DNS.
 - **D sai:** outbound endpoint với rule trỏ về chính resolver VPC không sửa việc PHZ che public zone (và có nguy cơ vòng lặp), lại tốn thêm ENI.
@@ -334,7 +334,7 @@
 - **Vì sao đúng:** **Standard** workflow với `.waitForTaskToken` chờ tới 1 năm, có `TimeoutSeconds` và `Catch States.Timeout` để từ chối an toàn (fail-closed) sau 7 ngày; lịch sử execution và CloudTrail phục vụ audit. Task token phải được gửi bởi principal **cùng account** với state machine, nên API + Lambda trong account chứa state machine nhận quyết định rồi gọi `SendTaskSuccess/Failure`.
 - **A sai:** Express chỉ hỗ trợ Request-Response, không có callback.
 - **C sai:** token gửi từ principal ở account khác sẽ không hoạt động.
-- **D sai:** Wait cố định 7 ngày làm mọi yêu cầu chờ đủ 7 ngày kể cả khi đã duyệt, và không có cơ chế dừng khi nhận quyết định.
+- **D sai:** Wait cố định 7 ngày làm mọi yêu cầu chờ đủ 7 ngày kể cả khi đã duyệt, và không có cơ chế dừng khi nhận quyết định. Phương án này còn fail-open: không có quyết định nào thì khoản thanh toán vẫn chạy, trái yêu cầu tự động từ chối sau bảy ngày.
 - Xem: [Task 2.5 §3.2 — AWS Step Functions — callback pattern (`.waitForTaskToken`)](../D2-bao-mat-governance/2.5-bao-mat-ai-co-trach-nhiem.md#32-aws-step-functions--callback-pattern-waitfortasktoken) và [Task 2.5 §3.4 — Chọn cơ chế](../D2-bao-mat-governance/2.5-bao-mat-ai-co-trach-nhiem.md#34-chọn-cơ-chế)
 
 ### Câu 38 — Đáp án A, B
@@ -380,7 +380,7 @@
 
 **Vì sao các phương án còn lại sai:**
 - **B** — Dồn compute vào một AZ phá yêu cầu chịu mất một AZ, và consumer vẫn đọc từ leader nằm ở AZ khác nên không hết phí inter-AZ.
-- **C** — PrivateLink không miễn phí inter-AZ: tính thêm phí giờ theo AZ và $0,01/GB xử lý, nên thường làm đắt hơn mà không đổi đường đi dữ liệu giữa các broker và consumer.
+- **C** — Interface endpoint của PrivateLink không miễn phí: có phí giờ theo từng AZ và phí xử lý dữ liệu theo GB (khoảng $0,01/GB). Từ 04/2022 AWS bỏ phí inter-AZ cho lưu lượng qua interface endpoint, nhưng hai loại phí trên vẫn còn, và cách này không giảm traffic giữa các microservice.
 - **D** — Replication factor 1 làm mất độ bền và khả năng chịu mất AZ (yêu cầu bắt buộc); đồng thời consumer vẫn có thể đọc chéo AZ.
 
 **Đọc thêm:** [3.2-chi-phi-truyen-du-lieu-mang.md — 2.5 AZ-aware architecture (giảm inter-AZ)](../D3-toi-uu-chi-phi/3.2-chi-phi-truyen-du-lieu-mang.md#25-az-aware-architecture-giảm-inter-az)
@@ -470,9 +470,9 @@
 **Vì sao đúng:** Chỉ cần 35 điểm hằng ngày + 13 điểm hằng tháng thay vì ~400 điểm. Rule tháng chuyển cold sau 30 ngày (EBS hỗ trợ cold storage, snapshot archive rẻ hơn tới ~75%) và xoá sau 395 ngày — thoả điều kiện `DeleteAfterDays` ≥ `MoveToColdStorageAfterDays` + 90 (cold tối thiểu 90 ngày).
 
 **Vì sao các phương án còn lại sai:**
-- **A** — Xoá sau 60 ngày vi phạm điều kiện 90 ngày tối thiểu trong cold (60 < 7 + 90) và không giữ được điểm tháng trong 13 tháng.
+- **A** — Xoá sau 60 ngày vi phạm điều kiện 90 ngày tối thiểu trong cold (60 < 7 + 90) và không giữ được điểm tháng trong 13 tháng. Ngoài ra, AWS Backup chỉ chuyển snapshot EBS sang cold khi lịch backup là **hằng tháng hoặc thưa hơn**, nên rule hằng ngày không dùng được.
 - **B** — Continuous backup (PITR) không áp dụng cho EBS và tối đa chỉ 35 ngày, không đáp ứng yêu cầu 13 tháng.
-- **C** — Vẫn giữ mọi điểm hằng ngày tới 400 ngày (cold chuyển snapshot thành full snapshot) nên tốn hơn nhiều so với chỉ giữ 13 điểm tháng.
+- **C** — Rule hằng ngày không đủ điều kiện chuyển snapshot EBS sang cold (chỉ lịch hằng tháng hoặc thưa hơn). Kể cả chuyển được, giữ mọi điểm tới 400 ngày (cold biến snapshot thành full snapshot) vẫn tốn hơn nhiều so với chỉ giữ 13 điểm tháng.
 
 **Đọc thêm:** [3.4-chi-phi-luu-tru-database.md — 4.1 AWS Backup](../D3-toi-uu-chi-phi/3.4-chi-phi-luu-tru-database.md#41-aws-backup)
 
