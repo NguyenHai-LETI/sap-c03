@@ -132,7 +132,7 @@
 
 **Domain/task/skill:** D1 · 1.2.1 (Bedrock: chế độ dung lượng và giá)
 
-**Vì sao đúng:** Khối lượng lớn, không cần realtime, hạn chót 24 giờ, chạy mỗi quý, không tuỳ biến model: đúng mẫu **batch inference** (JSONL từ S3, kết quả ra S3, bất đồng bộ, thông báo qua EventBridge). Theo trang giá, với các model được hỗ trợ batch rẻ hơn on-demand khoảng 50%.
+**Vì sao đúng:** Khối lượng lớn, không cần realtime, hạn chót 24 giờ, chạy mỗi quý, không tuỳ biến model: đúng mẫu **batch inference** (JSONL từ S3, kết quả ra S3, bất đồng bộ, thông báo qua EventBridge). Mỗi job có hạn mức số record (mặc định 100.000, tăng được) nên 3 triệu hợp đồng phải chia thành nhiều job. Theo trang giá, với các model được hỗ trợ batch rẻ hơn on-demand khoảng 50%.
 
 **Vì sao các phương án khác sai:**
 - A: Provisioned Throughput tính tiền theo giờ cho model unit đến khi xoá, rất lãng phí cho một job mỗi quý.
@@ -147,7 +147,7 @@
 
 **Domain/task/skill:** D1 · 1.3.1 (hybrid connectivity có dự phòng)
 
-**Vì sao đúng:** SLA 99,99% và "chịu mất cả location" = mô hình **maximum resiliency** của Direct Connect Resiliency Toolkit: kết nối riêng trên thiết bị riêng ở **từ 2 location trở lên**. Vì có 35 VPC sau Transit Gateway, cần **transit VIF → Direct Connect gateway → TGW**. Đường dự phòng mã hoá: Site-to-Site VPN BGP vào cùng TGW quảng bá **cùng prefix**; TGW ưu tiên route từ DX, khi mọi DX mất thì route VPN tự xuất hiện, không cần thao tác tay.
+**Vì sao đúng:** SLA 99,99% và "chịu mất cả location" = mô hình **maximum resiliency** của Direct Connect Resiliency Toolkit: ít nhất **4 kết nối** trên **từ 2 location trở lên**, mỗi location ít nhất 2 kết nối trên thiết bị riêng (1 kết nối mỗi location chỉ là mức high resiliency, SLA 99,9%). Vì có 35 VPC sau Transit Gateway, cần **transit VIF → Direct Connect gateway → TGW**. Đường dự phòng mã hoá: Site-to-Site VPN BGP vào cùng TGW quảng bá **cùng prefix**; TGW ưu tiên route từ DX, khi mọi DX mất thì route VPN tự xuất hiện, không cần thao tác tay.
 
 **Vì sao các phương án khác sai:**
 - A: LAG cùng một location không chống được mất location; **private VIF không gắn trực tiếp vào TGW** (phải dùng transit VIF).
@@ -239,6 +239,8 @@
 
 **Vì sao đúng:** Cần **upsert/xoá từng dòng** (CDC, quyền được xoá) mà không viết lại toàn bộ dữ liệu và **hết việc tự chạy compaction**. **Apache Iceberg** cho `MERGE/DELETE` ACID, snapshot isolation; **S3 Tables** (table bucket) làm **bảo trì tự động** (compaction, snapshot management, xoá file mồ côi) và tích hợp Glue Data Catalog/Lake Formation, Athena và Redshift đều đọc được.
 
+**Lưu ý:** `DELETE` mới chỉ xoá về mặt logic; dữ liệu cũ còn trong snapshot. S3 Tables mặc định giữ snapshot **120 giờ** (`MaximumSnapshotAge`) rồi giữ object noncurrent thêm **10 ngày** (`NoncurrentDays`), nên muốn đáp ứng hạn 72 giờ phải rút ngắn hai thiết lập này.
+
 **Vì sao các phương án khác sai:**
 - A: versioning và lifecycle thao tác ở mức **object**, không xoá được một số dòng bên trong file Parquet.
 - B: Lake Formation **governed tables đã ngừng hỗ trợ** (hết hạn 31/12/2024); đáp án hiện đại cho ACID trên data lake là Iceberg.
@@ -253,7 +255,7 @@
 **Domain/task/skill:** D1 · 1.5.3 (chọn database theo workload)
 
 **Vì sao đúng:**
-- **A**: truy cập theo khoá đã biết, độ trễ một chữ số ms, tải đột biến 100 lần, không muốn lập kế hoạch dung lượng → **DynamoDB on-demand** (serverless, co giãn gần vô hạn theo partition).
+- **A**: truy cập theo khoá đã biết, độ trễ một chữ số ms, tải đột biến 100 lần, không muốn lập kế hoạch dung lượng → **DynamoDB on-demand** (serverless, tự co giãn). Lưu ý thực tế: on-demand đáp ứng tức thì tới **gấp đôi đỉnh trước đó**; vượt quá trong vòng 30 phút vẫn có thể bị throttle, nên trước đợt mở bán lớn có thể pre-warm bằng **warm throughput**.
 - **D**: phân tích có join, gần real-time, không ảnh hưởng store vận hành → **zero-ETL từ DynamoDB sang Redshift**: không tự dựng pipeline, đọc trên bản sao ở Redshift nên cô lập tải.
 
 **Vì sao các phương án khác sai:**
@@ -394,6 +396,8 @@
 **Domain/task/skill:** D2 · 2.2.1 (customer managed key, multi-Region keys)
 
 **Vì sao đúng:** **Multi-Region key** là tập primary + replica có **cùng key ID (`mrk-`) và cùng key material**, dùng thay thế nhau: mã hoá ở Region A, giải mã ở Region B **mà không gọi KMS xuyên Region và không mã hoá lại**. Đây là đúng trường hợp phát huy của MRK: **client-side encryption** (AWS Encryption SDK, DynamoDB Encryption Client) và DR.
+
+Lưu ý: **không thể chuyển một single-Region key đang có thành multi-Region key**. Dữ liệu cũ muốn giải mã được ở us-west-2 phải được mã hoá lại dưới MRK (đề đã tách việc này thành dự án di chuyển riêng).
 
 **Vì sao các phương án khác sai:**
 - A: rotation không đổi key ID, không tạo bản sao ở Region khác; us-west-2 vẫn phải gọi key ở us-east-1.
@@ -551,7 +555,7 @@
 
 **Domain/task/skill:** D2 · 2.5.1 (kiểm soát nội dung và tuân thủ cho GenAI, Bedrock Guardrails)
 
-**Vì sao đúng:** Yêu cầu "mọi lời gọi ở 60 account, **không đổi code**, member **không được làm yếu**, ít vận hành nhất" → **organization-level enforcement bằng Amazon Bedrock policy** của AWS Organizations. Quy trình: tạo guardrail ở **mọi Region cần ép** (không dùng Automated Reasoning), tạo **version số** bất biến, gắn **resource-based policy** cho `bedrock:ApplyGuardrail`, cấp IAM cho role gọi model, bật policy type Bedrock, rồi gắn policy tham chiếu guardrail+version vào root/OU. Kiểm tra bằng `DescribeEffectivePolicy`.
+**Vì sao đúng:** Yêu cầu "mọi lời gọi ở 60 account, **không đổi code**, member **không được làm yếu**, ít vận hành nhất" → **organization-level enforcement bằng Amazon Bedrock policy** của AWS Organizations. Quy trình: tạo guardrail ở **mọi Region cần ép** (không dùng Automated Reasoning), tạo **version số** bất biến, gắn **resource-based policy** cho `bedrock:ApplyGuardrail`, cấp IAM cho role gọi model, bật policy type Bedrock, rồi gắn vào root/OU một policy khai báo **ARN:version của guardrail cho từng Region**. Kiểm tra bằng `DescribeEffectivePolicy`.
 
 **Vì sao các phương án khác sai:**
 - A: điều kiện `bedrock:GuardrailIdentifier` chỉ **từ chối** lời gọi không nêu guardrail, buộc developer phải sửa code truyền guardrail, trái yêu cầu.
@@ -583,12 +587,12 @@
 
 **Domain/task/skill:** D2 · 2.5.1 (Guardrails: PII mask và những chỗ không được che)
 
-**Vì sao đúng:** Mask/anonymize của Guardrails chỉ áp cho nội dung **gửi tới model và trả về từ model**. **Model invocation log vẫn lưu bản gốc chưa che** (cả prompt lẫn completion). Vì phải giữ logging cho audit, hãy bảo vệ chính nơi lưu log: **CloudWatch Logs data protection policy** (phát hiện/che dữ liệu nhạy cảm), mã hoá bằng **customer managed KMS key**, kiểm soát truy cập chặt, và retention hợp lý.
+**Vì sao đúng:** Mask/anonymize của Guardrails chỉ áp cho nội dung **gửi tới model và trả về từ model**. Trong **model invocation log**, trường `input` **luôn chứa request gốc chưa che**, bất kể guardrail có can thiệp. Vì phải giữ logging cho audit, hãy bảo vệ chính nơi lưu log: **CloudWatch Logs data protection policy** (phát hiện/che dữ liệu nhạy cảm), mã hoá bằng **customer managed KMS key**, kiểm soát truy cập chặt, và retention hợp lý.
 
 **Vì sao các phương án khác sai:**
 - A: filter có thể đặt riêng cho input/output, nhưng dù che ở input, log gọi vẫn là bản gốc; vấn đề không nằm ở cấu hình filter.
 - B: guardrail chạy được với version/draft như thiết kế; không có cơ chế "version làm log được che". Triệu chứng không liên quan.
-- D: lỗi không đặc thù cho streaming; log luôn ghi nội dung gốc ở cả hai kiểu gọi.
+- D: lỗi không đặc thù cho streaming; log luôn ghi input gốc ở cả hai kiểu gọi.
 
 **Tài liệu:** [Task 2.5 §1.4 PII: block hay mask](../D2-bao-mat-governance/2.5-bao-mat-ai-co-trach-nhiem.md#14-pii-block-hay-mask-và-những-chỗ-không-được-che) · [Task 1.2 §1.6 Mạng và logging](../D1-thiet-ke-kien-truc/1.2-tich-hop-ai-ml.md#16-mạng-và-logging)
 
@@ -739,9 +743,9 @@
 ---
 
 ### Câu 49 — Đáp án D
-**Domain 3 · Task 3.4 · skill 3.4.5** (observability tiết kiệm: log class, lọc tại nguồn, retention).
+**Domain 3 · Task 3.4 · skill 3.4.5** (observability tiết kiệm: log class, retention).
 
-**Vì sao đúng:** Ingestion là khoản lớn nhất. Log DEBUG/access ít truy vấn → lớp **Essentials** (ingestion rẻ hơn, vẫn dùng được Logs Insights). Lớp log group **không đổi được sau khi tạo**, nên phải tạo log group mới. Lọc bỏ DEBUG **tại nguồn** giảm thẳng lượng ingest. Log nuôi alarm phải ở **Standard** vì Essentials không hỗ trợ metric filter/subscription filter.
+**Vì sao đúng:** Ingestion là khoản lớn nhất. Log DEBUG/access ít truy vấn → lớp **Essentials** (ingestion rẻ hơn, vẫn dùng được Logs Insights). Lớp log group **không đổi được sau khi tạo**, nên phải tạo log group mới. Không lọc bỏ DEBUG vì đội vẫn cần truy vấn chúng khi điều tra. Log nuôi alarm phải ở **Standard** vì Essentials không hỗ trợ metric filter/subscription filter.
 
 **Vì sao sai:**
 - A: Không thể đổi class của log group đang tồn tại.
@@ -762,7 +766,7 @@
 - C: Collector chỉ phát hiện VM trên vCenter, **không quét server vật lý**.
 - D: **Migration Evaluator** dùng để dựng business case/TCO (ghép server với EC2, giấy phép), không phải công cụ map dependency của ứng dụng.
 
-Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới từ 07/11/2025 (ngừng hoạt động 31/03/2027); AWS Transform là hướng khuyến nghị cho dự án mới. Khái niệm agent so với agentless vẫn là điểm đề thi cần nhớ.
+Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới từ 07/11/2025 và ngừng hoạt động 31/03/2027, vì vậy đề nêu rõ công ty đã là khách hàng đang dùng; AWS Transform là hướng khuyến nghị cho dự án mới. Khái niệm agent so với agentless vẫn là điểm đề thi cần nhớ.
 
 **Tài liệu:** [4.1 §1.4 ADS: agent, agentless collector, import file](../D4-resilience-migration/4.1-chien-luoc-migration.md#14-ads-agent-agentless-collector-import-file), [§1.3 Các công cụ discovery](../D4-resilience-migration/4.1-chien-luoc-migration.md#13-các-công-cụ-discovery-và-assessment)
 
@@ -818,7 +822,7 @@ Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới
 **Vì sao đúng:** RPO 1 phút → sao chép liên tục tầng dữ liệu (**Aurora Global Database**, lag thường dưới 1 giây). RTO 15 phút nhưng dựng tầng ứng dụng từ 0 mất 25 phút: cần tầng ứng dụng **đã chạy sẵn ở quy mô nhỏ** = **warm standby**, scale lên khi sự cố. Rẻ hơn active/active mà vẫn đạt RTO.
 
 **Vì sao sai:**
-- A: Pilot light có DB nhưng app capacity 0: thực nghiệm 25 phút > RTO 15 phút.
+- A: Pilot light có DB nhưng app capacity 0: thực nghiệm (đã dùng AMI pre-baked) vẫn mất 25 phút > RTO 15 phút.
 - B: Active/active (cả hai Region full capacity) vượt yêu cầu "không cần zero downtime" và đắt nhất.
 - D: Backup & restore có RTO nhiều giờ, RPO theo chu kỳ sao lưu, không đạt 1 phút.
 
@@ -976,7 +980,7 @@ Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới
 **Domain 5 · Task 5.2 · skill 5.2.3** (pipeline đa account: role delegation, KMS cho artifact).
 
 **Vì sao đúng:**
-- B: Khoá mặc định `aws/s3` **không dùng được cross-account**. Cần **CMK** ở cùng Region với pipeline, key policy cho phép pipeline role và role triển khai ở account đích; cấu hình artifact store dùng key đó (cross-account chỉ dùng key ID/ARN, không dùng alias).
+- B: Khoá mặc định `aws/s3` **không dùng được cross-account**. Cần **CMK** ở cùng Region với pipeline, key policy cho phép pipeline role và role triển khai ở account đích; cấu hình artifact store dùng key đó (cross-account chỉ dùng key ID/ARN, không dùng alias). Đồng thời **bucket policy của artifact bucket** phải cấp quyền cho account đích: cross-account cần quyền ở cả hai phía.
 - E: Ở account đích tạo **role cross-account** tin cậy **service role của pipeline** (role delegation), có quyền triển khai + đọc artifact bucket + `kms:Decrypt`, rồi khai `roleArn` ở action.
 
 **Vì sao sai:**
@@ -1022,7 +1026,7 @@ Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới
 **Vì sao đúng:** **OpenTelemetry** là chuẩn mở: một lớp instrumentation phát traces/metrics/logs; **ADOT Collector** (sidecar trên ECS/EKS, DaemonSet, Lambda layer) nhận OTLP và xuất ra X-Ray, CloudWatch; thêm backend bên thứ ba chỉ là **thêm exporter vào cấu hình collector**, không đổi code ứng dụng.
 
 **Vì sao sai:**
-- A: X-Ray SDK và daemon đã ở **maintenance mode** (kết thúc hỗ trợ 25/02/2027), chỉ có trace, riêng của AWS; exporter tuỳ chỉnh là tự gánh.
+- A: X-Ray SDK và daemon đã ở **maintenance mode** từ 25/02/2026 (chỉ còn vá bảo mật), chỉ có trace, riêng của AWS; exporter tuỳ chỉnh là tự gánh.
 - B: EMF phát metric, không phải trace; ghép trace bằng Logs Insights thiếu service map/trace context.
 - D: Jaeger tự quản trên EC2 tăng vận hành, mất tích hợp native, và vẫn gắn chặt client Jaeger.
 
@@ -1049,7 +1053,7 @@ Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới
 ### Câu 70 — Đáp án A
 **Domain 5 · Task 5.3 · skill 5.3.5** (giám sát workload AI/ML: Bedrock).
 
-**Vì sao đúng:** Bedrock phát metric trong namespace **`AWS/Bedrock`**: **`InvocationThrottles`** (số lần bị throttle) và **`TimeToFirstToken`** (chỉ API streaming) để làm alarm chủ động. Prompt/response chỉ được ghi khi bật **model invocation logging** (tắt mặc định); đích **S3** (mã hoá KMS, cùng account/Region) rẻ nhất cho lưu 90 ngày và tra cứu thỉnh thoảng qua Athena.
+**Vì sao đúng:** Bedrock phát metric trong namespace **`AWS/Bedrock`**: **`InvocationThrottles`** (số lần bị throttle) và **`TimeToFirstToken`** (chỉ API streaming) để làm alarm chủ động (lưu ý: request bị từ chối vì **vượt service quota** được tính vào `InvocationClientErrors`, không tính là throttle, nên thực tế nên theo dõi thêm metric này). Prompt/response chỉ được ghi khi bật **model invocation logging** (tắt mặc định); đích **S3** (mã hoá KMS, cùng account/Region) rẻ nhất cho lưu 90 ngày và tra cứu thỉnh thoảng qua Athena.
 
 **Vì sao sai:**
 - B: CloudTrail ghi lời gọi API (ai gọi, khi nào) nhưng **không chứa prompt/response** hay độ trễ token đầu.
@@ -1063,7 +1067,7 @@ Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới
 ### Câu 71 — Đáp án B
 **Domain 5 · Task 5.3 · skill 5.3.7** (SLO có chỉ báo đo được và cảnh báo burn rate).
 
-**Vì sao đúng:** Lưu lượng biến động mạnh nên dùng **request-based SLO** (tính theo từng request tốt/xấu; vài request ban đêm không quyết định cả SLO như period-based). Công thức burn rate: ngưỡng = X% × độ dài interval ÷ look-back = **2% × 720 ÷ 1 = 14,4**.
+**Vì sao đúng:** Đề yêu cầu **mỗi request có trọng số như nhau** trong error budget, nên dùng **request-based SLO** (tính theo tỉ lệ request xấu/tổng request); period-based tính theo số chu kỳ xấu nên một chu kỳ ban đêm vài request nặng bằng một chu kỳ ban ngày đông khách. Ngưỡng burn rate = độ dài interval ÷ số giờ đến khi cạn budget = **720 ÷ 50 = 14,4**, tương đương công thức X% × interval ÷ look-back = 2% × 720 ÷ 1 (với request-based, con số 2% là ước lượng theo lưu lượng trung bình). Lưu ý: ban đêm ít request, burn rate 1 giờ vẫn có thể vọt cao vì vài lỗi.
 
 **Vì sao sai:**
 - A: Period-based tính cả chu kỳ 1 phút là xấu nếu có lỗi: ban đêm với vài request, một lỗi làm cả phút "xấu", gây nhiễu.
@@ -1121,7 +1125,7 @@ Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới
 ### Câu 75 — Đáp án A
 **Domain 5 · Task 5.4 · skill 5.4.5** (runbook và vận hành tự động: vá lỗi có kiểm soát).
 
-**Vì sao đúng:** **Patch Manager** (baseline theo hệ điều hành) triển khai toàn org bằng **Quick Setup**; **Maintenance Windows** theo tag ứng dụng đặt khung giờ; **rate control** `MaxConcurrency` 10% và `MaxErrors` 5% giới hạn số lượng vá đồng thời và dừng khi lỗi nhiều; có báo cáo **compliance**. Quản lý được, ít vận hành nhất.
+**Vì sao đúng:** **Patch Manager** với baseline theo hệ điều hành; baseline và **Maintenance Windows** (theo tag ứng dụng, khai báo múi giờ địa phương) được triển khai tới mọi account/Region bằng **CloudFormation StackSets**; compliance được gom bằng **resource data sync**. (Quick Setup **patch policy** là cách khác, chạy bằng State Manager association chứ không qua maintenance window.) **rate control** `MaxConcurrency` 10% và `MaxErrors` 5% giới hạn số lượng vá đồng thời và dừng khi lỗi nhiều; có báo cáo **compliance**. Quản lý được, ít vận hành nhất.
 
 **Vì sao sai:**
 - B: **Inspector chỉ phát hiện lỗ hổng**, không tự vá.

@@ -107,7 +107,7 @@ Câu hỏi thi đa số nằm ở **các mũi tên** (chuyển giao giữa các 
 8. **Cross-account luôn là hai phía**: policy ở phía cấp quyền (trust, bucket policy, key policy) và quyền ở phía được cấp (IAM). Thiếu một phía là lỗi `AccessDenied` kinh điển; khoá AWS-managed (`aws/s3`, `aws/secretsmanager`) không chia sẻ được.
 9. **Theo dõi triệu chứng người dùng**: SLO, burn rate, canary, RUM đáng tin hơn ngưỡng CPU. Đề có "người dùng phàn nàn nhưng CPU bình thường" gần như chắc chắn hướng tới trace/SLO/RUM.
 10. **Trạng thái dịch vụ thay đổi**: đề mới ưu tiên giải pháp còn mở cho khách hàng mới. Với quản lý sự cố nghĩ tới OpsCenter + Automation + công cụ on-call đối tác; với trace nghĩ tới OpenTelemetry; với drift ML nghĩ tới giải pháp CloudWatch/Evidently khi đề nhấn mạnh "mới" (xem mục 6).
-11. **Số liệu nên thuộc** (đã đối chiếu docs): rollback trigger CloudFormation giám sát tối đa 180 phút; Hook timeout 30 giây; Secrets Manager 64 KB, Parameter Store 4 KB (standard)/8 KB (advanced); ECR managed signing tối đa 10 rule/registry; subscription filter tối đa 5/log group và chỉ log class Standard; centralization: bản sao đầu miễn phí, bản thêm $0,05/GB; X-Ray SDK/daemon maintenance 25/02/2026, hết hỗ trợ 25/02/2027; Lambda concurrency mặc định 1.000/Region; EventBridge retry 24 giờ/185 lần; metric CloudWatch giữ 3 giờ (<60 giây), 15 ngày (1 phút), 63 ngày (5 phút), 455 ngày (1 giờ).
+11. **Số liệu nên thuộc** (đã đối chiếu docs): rollback trigger CloudFormation giám sát tối đa 180 phút; Hook timeout 30 giây; Secrets Manager 64 KB, Parameter Store 4 KB (standard)/8 KB (advanced); ECR managed signing tối đa 10 rule/registry; subscription filter tối đa 5/log group và chỉ log class Standard; centralization: bản sao đầu miễn phí, bản thêm $0,05/GB; X-Ray SDK/daemon maintenance từ 25/02/2026; Lambda concurrency mặc định 1.000/Region; EventBridge retry 24 giờ/185 lần; metric CloudWatch giữ 3 giờ (<60 giây), 15 ngày (1 phút), 63 ngày (5 phút), 455 ngày (1 giờ).
 
 ## 6. Dịch vụ đổi trạng thái (đã kiểm tra docs, tháng 12/2026)
 
@@ -117,7 +117,7 @@ Câu hỏi thi đa số nằm ở **các mũi tên** (chuyển giao giữa các 
 | Systems Manager Change Manager | Đóng cho khách hàng mới từ 07/11/2025 | Gợi ý của AWS: giải pháp đối tác ITSM |
 | Systems Manager Application Manager | Maintenance mode; từ 30/07/2026 account chưa dùng không truy cập được | Hiếm xuất hiện |
 | Amazon SageMaker Model Monitor | Không nhận khách hàng mới, không thêm tính năng | Khái niệm drift (data/model quality, bias, attribution) vẫn đúng; đề "mới" nghiêng về CloudWatch + Evidently/MLflow |
-| X-Ray SDK và daemon | Maintenance từ 25/02/2026, hết hỗ trợ 25/02/2027; **dịch vụ X-Ray vẫn sống** | OpenTelemetry + ADOT/CloudWatch agent |
+| X-Ray SDK và daemon | Maintenance từ 25/02/2026 (chỉ vá bảo mật); **dịch vụ X-Ray vẫn sống** | OpenTelemetry + ADOT/CloudWatch agent |
 | AWS CodeCommit | Mở lại GA ngày 24/11/2025 | Vẫn là nguồn Git hợp lệ; GitHub/GitLab qua CodeConnections |
 | CloudWatch Logs class "Infrequent Access" | Đã đổi tên **Essentials** (API trả `ESSENTIALS` từ 12/2026) | Cùng chức năng: không subscription/metric filter, không đổi class sau khi tạo |
 | AWS Chatbot | Nay gọi Amazon Q Developer in chat applications | Kênh ChatOps cho alarm |

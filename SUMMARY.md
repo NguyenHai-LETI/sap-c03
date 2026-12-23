@@ -6,7 +6,7 @@
 |---|---|
 | Skill exam guide được phủ | **115/115** (trong đó 37 skill mới ở C03) |
 | Câu tự luyện (tự viết) | **≈ 187** |
-| File Markdown | 40 (≈ 20,991 dòng) |
+| File Markdown | 42 (≈ 22,320 dòng) |
 | Link tương đối gãy | 0 |
 
 ## Bắt đầu
@@ -88,6 +88,7 @@ Tổng quan domain: [00-tong-quan-domain.md](D5-van-hanh-tu-dong-hoa/00-tong-qua
 | Đề | Câu | Giải thích |
 |---|---|---|
 | [mock-01-exam.md](practice-exams/mock-01-exam.md) | 75 | [mock-01-giai-thich.md](practice-exams/mock-01-giai-thich.md) |
+| [mock-02-exam.md](practice-exams/mock-02-exam.md) | 75 | [mock-02-giai-thich.md](practice-exams/mock-02-giai-thich.md) |
 
 ## Tài liệu dự án
 

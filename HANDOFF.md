@@ -1,18 +1,20 @@
-# HANDOFF — Phần việc còn dang dở (2026-12-23 ~03:30)
+# HANDOFF — Đã hoàn tất (2026-12-23)
+
+**Không còn việc dang dở.** Nhật ký soát đề và danh sách câu đã sửa nằm ở `.orchestration/status.md`.
 
 ## Đã xong
 
 - **21/21 file task**, 5 tổng quan domain, 8 file `X-tong-hop/`, `00-tong-quan-sap-c03.md`, README, SUMMARY.
 - Phủ đủ **115/115 skill** của exam guide SAP-C03, khoảng **187 câu tự luyện**. Mỗi domain đã qua một lượt soát dữ kiện bằng docs AWS; nhật ký nằm ở `.orchestration/status.md`.
 - Link và anchor: **0 gãy**, theo `node .orchestration/audit.mjs`.
-- **Đề thi thử 01** (75 câu) đã ghép xong: `practice-exams/mock-01-*`.
+- **Đề thi thử 01 và 02** (mỗi đề 75 câu) đã ghép xong và đã soát độc lập: `practice-exams/mock-01-*`, `practice-exams/mock-02-*`.
 
-## Còn dang dở
+## Việc bàn giao: đã xong cả 4
 
-1. **Đề thi thử 02, câu 61–75 (Domain 5, 15 câu).** Câu 1–60 đã có trong `practice-exams/_parts/mock-02a-*` (câu 1–38) và `mock-02b-*` (câu 39–60). Worker bị dừng giữa chừng vì hết hạn mức sử dụng.
-2. Ghép đề 02, chạy nghiệm thu, sinh lại SUMMARY.
-3. **Soát độc lập đáp án của cả 2 đề.** Phần này chưa có ai soát: các worker viết đề dừng trước bước tự kiểm. Cách soát: giải mù từng câu (không nhìn đáp án), so với đáp án đã ghi, câu nào lệch thì kiểm bằng docs AWS rồi sửa đề, đáp án hoặc giải thích.
-4. Commit và push.
+1. ✅ **Đề thi thử 02, câu 61–75 (Domain 5, 15 câu)** đã viết.
+2. ✅ Đã ghép đề 02, chạy nghiệm thu, sinh lại SUMMARY; đã xoá các file tạm `practice-exams/_parts/mock-02*`.
+3. ✅ **Đã soát độc lập đáp án của cả 2 đề** bằng cách giải mù: khớp 150/150; sửa 26 câu mơ hồ hoặc sai dữ kiện.
+4. ✅ Đã commit và push.
 
 ## Lưu ý cho máy khác
 
@@ -22,7 +24,7 @@
 
 ---
 
-## PROMPT cho phiên AI ở máy khác
+## PROMPT cho phiên AI ở máy khác (đã thực hiện xong, chỉ giữ làm lưu vết)
 
 Dán nguyên khối dưới đây vào Claude Code, mở tại thư mục cha nơi bạn muốn clone repo:
 

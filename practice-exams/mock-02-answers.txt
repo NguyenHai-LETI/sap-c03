@@ -20,8 +20,8 @@
 20_CE - An identity pool exchanges the user pool token for scoped temporary credentials with a sub-based prefix, and client credentials with resource-server scopes handle machine-to-machine API access; implicit grant, IAM users and guest access are insecure or wrong.
 21_AE - Analyzers are Regional so one per Region with an organization zone of trust detects external access, and custom policy checks in the pipeline stop new external access before deployment; a single-Region analyzer misses Regions, unused-access findings are unrelated, and the blanket SCP blocks legitimate changes.
 22_A - Roles Anywhere with a trust anchor on the internal CA, a scoped profile and role, and a CRL gives temporary credentials and revocation; Roles Anywhere supports CRLs only (no OCSP), SSM credentials are not for application S3 access, and rotated access keys are still long-term keys.
-23_B - Role chaining is capped at one hour, so the job must assume each migration role directly from the instance role to use a 4-hour session; raising hub duration, GetSessionToken (IAM users only) and session policies (which only restrict) cannot extend a chained session.
-24_C - Private CA short-lived certificate mode issues certificates up to 7 days with no revocation infrastructure at a much lower monthly CA cost; general-purpose mode needs CRL/OCSP and costs more, ACM exportable certificates last 198 days, and imported certificates do not auto-renew.
+23_B - Role-chained sessions are capped at one hour, so an SDK assume-role credential provider must refresh the migration role session during the 4-hour job; a longer hub session, GetSessionToken (not callable with role credentials) and session policies (which only restrict) cannot extend the chained session.
+24_C - Private CA short-lived certificate mode issues certificates up to 7 days with no revocation infrastructure at a much lower monthly CA cost; option B uses a costlier general-purpose CA and adds CRL infrastructure, ACM exportable certificates last 198 days, and imported certificates do not auto-renew.
 25_CD - ML-DSA KMS keys give quantum-resistant signatures for long-lived firmware and PQ ALB policies give hybrid ML-KEM key exchange on TLS 1.3 with classical fallback; AES-256 needs no change, asymmetric keys cannot be used for S3 SSE-KMS, and TLS 1.2-only removes PQ protection.
 26_D - A CloudHSM cluster with HSMs in two AZs behind a KMS custom key store gives dedicated HSM key control, S3 and EBS integration, and CloudTrail audit with AZ resilience; imported keys stay in multi-tenant KMS, one HSM is a single point of failure, and XKS puts keys outside AWS without any such requirement.
 27_A - An organization trail managed from the management or delegated administrator account cannot be changed by members, and integrity validation, Object Lock in a Log Archive account and Athena meet the immutability and SQL needs; per-account trails can be altered and Event history or Config does not record all API activity.
@@ -33,6 +33,43 @@
 33_C - Geographic cross-Region inference stays within the EU but routes to several EU Regions, so the SCP must allow all of its destination Regions; the global profile breaks the EU rule, SCPs do apply, and the model is only reachable through the profile.
 34_BE - Object Lock with versioning and KMS signing address tampering, and an organization trail with integrity validation to a locked Log Archive bucket addresses repudiation; Shield and WAF address DoS, MFA addresses spoofing, and GuardDuty only detects.
 35_D - Invocation logging must be in the same account and Region as the model calls, then replicated with Object Lock; CloudTrail has no prompt text but records the principal and inferenceRegion in the source Region, whereas a cross-account destination is unsupported and CloudWatch Logs alone is not immutable.
-36_A - A Runtime JWT authorizer for Okta plus AgentCore Identity outbound 3LO with the token vault keeps user consent and tokens out of agent code; the user-ID header is unverified, a shared service account ignores consent, and DynamoDB tokens expose secrets to code.
+36_A - A Runtime JWT authorizer for Okta plus AgentCore Identity outbound 3LO keeps refresh tokens in the token vault and the client secret out of agent code; the user-ID header is unverified, a shared service account ignores consent, and DynamoDB storage makes agent code and the application handle refresh tokens.
 37_B - A Standard workflow with .waitForTaskToken, a timeout and a Catch for States.Timeout supports multi-day approval and fail-closed rejection, and the task token must be sent from the same account; Express lacks callbacks, cross-account SendTaskSuccess fails, and a fixed Wait delays everything.
 38_AB - A numbered guardrail version in the management account with an organization resource policy plus a Bedrock policy attached to the root enforces the guardrail for all invocation paths; the SCP condition breaks RetrieveAndGenerate and agent calls, Automated Reasoning is unsupported in enforcement, and PutEnforcedGuardrailConfiguration covers one account.
+39_B - Standard keeps the 3-day callback and audit history while a nested synchronous Express workflow replaces 12 billed transitions with one; Express alone caps at 5 minutes.
+40_C - Asynchronous inference accepts large payloads with minutes of processing and can scale to zero when idle; serverless has 4 MB/60 s limits and hourly batches miss the 10-minute target.
+41_A - Follower fetching and same-zone routing keep read and service-to-service traffic inside one AZ without giving up multi-AZ placement.
+42_AD - Centralizing low-volume egress removes ~120 NAT gateways' hourly cost, and free gateway endpoints take the 80 TB of S3/DynamoDB traffic off NAT processing charges.
+43_D - PrivateLink works with overlapping CIDRs, is one-directional and private, and costs less than 12 TGW attachments plus data processing for 1 TB per month.
+44_A - Amortized cost (available in CUR 2.0) spreads upfront commitment fees across the term and attributes the benefit to the accounts that use it.
+45_C - Split cost allocation data for ECS divides instance cost per task by consumed CPU and memory so tags on services can drive showback on a shared cluster.
+46_BE - Tagged application inference profiles give per-team billed dollars; invocation logs with request metadata give token counts per feature, which the bill does not provide.
+47_B - st1 is the lowest-cost HDD tier whose baseline (40 MiB/s per TiB, 400 MiB/s at 10 TiB) covers 300 MiB/s sequential throughput; sc1 baseline is too low.
+48_D - A separate monthly rule keeps only 13 points, cold storage is valid because 395 >= 30 + 90, and daily points expire after 35 days.
+49_AB - Per-OU policies cut non-production retention to 14 days and the copy action's own lifecycle trims the second Region to 7 days; RDS/Aurora have no cold tier and PITR maxes at 35 days.
+50_A - AWS Transform for VMware adds discovery, wave planning and NSX-to-VPC network translation on top of MGN replication, producing native EC2 with minimal manual work.
+51_C - Amazon MQ for RabbitMQ keeps the AMQP protocol and is managed (patching, cluster HA), so the clients only change endpoints.
+52_B - AWS Transform for .NET ports .NET Framework code to cross-platform .NET that runs on Linux, removing Windows licenses with automated porting.
+53_AB - Private IP data routing keeps replication on Direct Connect, and post-launch actions automate SSM agent installation and documents; agentless is end-of-support and finalize stops billing resources.
+54_D - Elastic Disaster Recovery can launch from an earlier PIT snapshot; the default policy retains hourly points for 24 hours, while the latest state already contains replicated encrypted blocks.
+55_A - ARC Region switch orchestrates multi-service, multi-account Region failover and failback with parallel/sequential blocks, alarm triggers and reports, running from data planes in each Region.
+56_CE - Pod Identity associations are per cluster and ACM certificates are Regional, so each cluster needs its own association and certificate.
+57_C - Route 53 health checkers sit outside the VPC and cannot probe private IPs; a CloudWatch alarm-based health check reflects internal state and drives failover.
+58_B - Compliance-mode snapshot lock with a cooling-off period becomes irreversible, so not even root can delete or unlock the snapshot until expiry.
+59_D - FIS gives a repeatable, guarded fault injection and a synthetic business transaction measures recovery as customers experience it.
+60_A - Closing an account deletes the contents of its vaults after 90 days even with Vault Lock, so recovery points must also exist in a different account.
+61_C - Only a Lambda Hook can call an external API proactively for every CloudFormation operation, and WARN then FAIL gives the staged enforcement.
+62_BD - Retaining stacks on account removal preserves resources, and the management account needs its own deployment because service-managed StackSets never deploy to it.
+63_B - Stack refactoring moves existing resources between stacks without recreating them and provides a preview before execution.
+64_AD - Signer with an Enforce code signing configuration rejects untrusted packages, and an SCP on lambda:CodeSigningConfigArn stops developers from bypassing it.
+65_D - Bedrock RAG evaluation accepts your own inference responses and retrieved passages, so an external RAG stack can be scored without moving it.
+66_A - AppConfig feature flags provide gradual rollout, alarm-based rollback and runtime toggling without redeploying.
+67_C - A cross-Region action needs a per-Region artifact store, and CodePipeline copies the same artifact there.
+68_D - The account setting only affects new clusters, so existing clusters must also be updated to enhanced observability.
+69_B - A composite OR alarm pages once, and an actions suppressor alarm silences it during deployments without disabling the underlying alarms.
+70_BE - A private VPC canary needs a CloudWatch monitoring interface endpoint and an S3 gateway endpoint to publish metrics and artifacts.
+71_A - The AMP agentless managed collector removes scraper and storage operations while keeping PromQL rules and Grafana dashboards, including for Fargate pods.
+72_C - Anomaly detection follows seasonality and trend, and treating missing data as breaching catches a silent publisher.
+73_D - Maximum concurrency on the SQS event source mapping stops pollers from over-invoking, so messages wait in the queue instead of being throttled.
+74_AC - Partial batch responses avoid reprocessing successful records, while bisect, retry limits and an S3 on-failure destination isolate and keep the bad records.
+75_B - A launch-before-terminate instance maintenance policy adds capacity only during replacements, for both health-check replacement and instance refresh.

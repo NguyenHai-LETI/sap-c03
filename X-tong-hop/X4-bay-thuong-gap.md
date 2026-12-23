@@ -198,7 +198,7 @@ Các bẫy dưới đây xuất hiện ở từ hai file task trở lên, nên x
 | 133 | 🆕 "**Bedrock Evaluations** thay Guardrails; human evaluation cho mọi build" | Evaluations đo chất lượng trước/trong phát hành, Guardrails chặn lúc chạy; human chậm → LLM-judge/programmatic cho CI | [5.2 Bẫy](../D5-van-hanh-tu-dong-hoa/5.2-cicd-devsecops.md#bẫy-thường-gặp) |
 | 134 | "**OAM** để lưu log tập trung cho kiểm toán; centralization rule chuyển cả log cũ" | OAM không sao chép dữ liệu; rule chỉ log **mới**; export task là batch (tới ~12 giờ) | [5.3 Bẫy](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#bẫy-thường-gặp) |
 | 135 | "Subscription filter trên log class **IA**; cross-Region destination" | Không hỗ trợ (cả metric filter); log group và destination phải cùng Region | [5.3 Bẫy](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#bẫy-thường-gặp) |
-| 136 | 🆕 "**X-Ray SDK** cho workload mới" | SDK/daemon maintenance, hết hỗ trợ 25/02/2027 → OpenTelemetry/ADOT | [5.3 Bẫy](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#bẫy-thường-gặp) |
+| 136 | 🆕 "**X-Ray SDK** cho workload mới" | SDK/daemon maintenance từ 25/02/2026 → OpenTelemetry/ADOT | [5.3 Bẫy](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#bẫy-thường-gặp) |
 | 137 | "**RUM** thay canary khi không có người dùng; SLO 100%; SLO period-based cho tải biến động" | RUM cần người dùng thật; SLO 100% = error budget 0; request-based phản ánh đúng hơn | [5.3 Bẫy](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#bẫy-thường-gặp) |
 | 138 | "Alarm tạo xong chắc có người nhận" | CloudWatch không kiểm tra action; SNS topic bị xoá/thiếu quyền KMS → cảnh báo mất | [5.3 Bẫy](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#bẫy-thường-gặp) |
 | 139 | "ASG giữ nguyên IP/ID khi host lỗi; ASG tự thay instance treo" | ASG thay bằng instance **mới** (→ EC2 auto recovery); phải bật health check loại **ELB** | [5.4 Bẫy](../D5-van-hanh-tu-dong-hoa/5.4-tu-dong-hoa-van-hanh.md#bẫy-thường-gặp) |
@@ -223,7 +223,7 @@ Danh sách "tên quen nhưng đáp án sai cho thiết kế mới" (trạng thá
 | DMS Fleet Advisor | Ngừng hỗ trợ 20/05/2026 | Migration Evaluator | [4.1 §1.3](../D4-resilience-migration/4.1-chien-luoc-migration.md#13-các-công-cụ-discovery-và-assessment) |
 | ARC readiness check | Đóng khách mới 30/04/2026 | ARC Region switch | [4.2 §4.4](../D4-resilience-migration/4.2-disaster-recovery.md#44-amazon-application-recovery-controller-arc) |
 | MGN agentless replication (vCenter Client) | Hết hỗ trợ 15/12/2027, không dùng cho triển khai mới | Agent-based, AWS Transform for VMware | [4.1 §2.3](../D4-resilience-migration/4.1-chien-luoc-migration.md#23-điểm-cần-nhớ-cho-đề-thi) |
-| X-Ray SDK/daemon | Maintenance, hết hỗ trợ 25/02/2027 | OpenTelemetry/ADOT | [5.3 §1.3](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#13-distributed-tracing-x-ray-và-việc-chuyển-sang-opentelemetry) |
+| X-Ray SDK/daemon | Maintenance từ 25/02/2026 (chỉ vá bảo mật) | OpenTelemetry/ADOT | [5.3 §1.3](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#13-distributed-tracing-x-ray-và-việc-chuyển-sang-opentelemetry) |
 | Systems Manager Incident Manager | Đóng khách mới từ 07/11/2025 | OpsCenter + Automation, công cụ on-call đối tác | [5.3 §4.3](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#43-tình-trạng-incident-manager-và-các-công-cụ-quản-lý-sự-cố-đã-kiểm-tra-docs) |
 | Snow Family, Macie, IoT, WorkSpaces... | Ngoài phạm vi C03 | Chỉ xuất hiện làm phương án nhiễu | [4.1 Bẫy](../D4-resilience-migration/4.1-chien-luoc-migration.md#bẫy-thường-gặp) · [2.4 Bẫy](../D2-bao-mat-governance/2.4-tuan-thu-compliance.md#bẫy-thường-gặp) |
 

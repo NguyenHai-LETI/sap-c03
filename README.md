@@ -23,7 +23,7 @@ Mục lục đầy đủ, số dòng, số câu luyện và độ phủ skill c�
 | [D4-resilience-migration/](D4-resilience-migration/00-tong-quan-domain.md) | Resilience, Migration, and Business Continuity: migration, DR, business continuity | 15% |
 | [D5-van-hanh-tu-dong-hoa/](D5-van-hanh-tu-dong-hoa/00-tong-quan-domain.md) | Operational Excellence and Automation: IaC, CI/CD và DevSecOps, observability, tự động hoá vận hành | 20% |
 | [X-tong-hop/](X-tong-hop/) | X1 cây quyết định · X2 từ khoá đề · X3 so sánh dịch vụ · X4 bẫy · X5 số liệu và giới hạn · X6 điểm mới C03 · X7 thuật ngữ · X8 chiến lược làm bài | — |
-| [practice-exams/](practice-exams/) | Đề thi thử 75 câu, chia theo trọng số C03, tự viết, có giải thích tiếng Việt: [mock-01](practice-exams/mock-01-exam.md). Mock-02 đang viết dở, xem [HANDOFF.md](HANDOFF.md) | — |
+| [practice-exams/](practice-exams/) | Đề thi thử 75 câu, chia theo trọng số C03, tự viết, có giải thích tiếng Việt: [mock-01](practice-exams/mock-01-exam.md) · [mock-02](practice-exams/mock-02-exam.md) | — |
 
 ### Khuôn mỗi file task
 
@@ -54,7 +54,7 @@ PHẦN II — Ôn thi: cây quyết định · từ khoá → đáp án · bẫy
 - Kiểm tra độ phủ, link gãy và đoạn chép: `node .orchestration/audit.mjs`
 - Quy ước viết: [STYLE.md](STYLE.md) · Kế hoạch và phân công: [PLAN.md](PLAN.md)
 - Ghép đề thi thử từ `practice-exams/_parts/`: `node .orchestration/merge-mocks.mjs` · Sinh lại mục lục: `node .orchestration/summary.mjs`
-- Việc còn dang dở và prompt tiếp quản: [HANDOFF.md](HANDOFF.md)
+- Trạng thái bàn giao: [HANDOFF.md](HANDOFF.md)
 
 ---
 *Cập nhật: 2026-12-23 · Theo exam guide SAP-C03 (truy xuất 2026-12-22)*

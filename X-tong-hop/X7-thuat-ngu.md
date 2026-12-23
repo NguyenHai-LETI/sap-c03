@@ -353,7 +353,7 @@
 
 | Thuật ngữ | Viết đầy đủ / tiếng Anh | Giải thích ngắn | Xem ở |
 |---|---|---|---|
-| **X-Ray** | AWS X-Ray | Dịch vụ tracing; SDK/daemon bảo trì từ 25/02/2026 và hết hỗ trợ 25/02/2027. | [5.3 §1.3](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#13-distributed-tracing-x-ray-và-việc-chuyển-sang-opentelemetry) |
+| **X-Ray** | AWS X-Ray | Dịch vụ tracing; SDK/daemon ở maintenance mode từ 25/02/2026 (chỉ vá bảo mật). | [5.3 §1.3](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#13-distributed-tracing-x-ray-và-việc-chuyển-sang-opentelemetry) |
 | **XKS** | KMS External Key Store | KMS gọi proxy tới key manager ngoài AWS; double encryption, chỉ AES-256. | [2.2 §1.7](../D2-bao-mat-governance/2.2-ma-hoa-quan-ly-khoa.md#17-key-material-import-custom-key-store-external-key-store) |
 
 ## Z

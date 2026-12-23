@@ -295,7 +295,7 @@
 | CloudFormation | Drift-aware change set | `--deployment-mode REVERT_DRIFT` | Mới 11/2025; so sánh 3 bên | [5.1 §2.4](../D5-van-hanh-tu-dong-hoa/5.1-infrastructure-as-code.md#24-drift-detection-và-remediate) |
 | CodeDeploy (Lambda) | Canary | `Canary10Percent5/10/15/30Minutes` | | [5.2 §5.2](../D5-van-hanh-tu-dong-hoa/5.2-cicd-devsecops.md#52-codedeploy-cấu-hình-triển-khai-và-hook) |
 | CodeDeploy (Lambda) | Linear | `Linear10PercentEvery1/2/3/10Minutes` | | [5.2 §5.2](../D5-van-hanh-tu-dong-hoa/5.2-cicd-devsecops.md#52-codedeploy-cấu-hình-triển-khai-và-hook) |
-| CloudWatch | Dữ liệu X-Ray SDK/daemon | maintenance mode **25/02/2026**; end of support **25/02/2027** | Dịch vụ X-Ray không bị khai tử; chuyển OTel/ADOT | [5.3 §1.3](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#13-distributed-tracing-x-ray-và-việc-chuyển-sang-opentelemetry) |
+| CloudWatch | Dữ liệu X-Ray SDK/daemon | maintenance mode từ **25/02/2026** (chỉ vá bảo mật) | Dịch vụ X-Ray không bị khai tử; chuyển OTel/ADOT | [5.3 §1.3](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#13-distributed-tracing-x-ray-và-việc-chuyển-sang-opentelemetry) |
 | CloudWatch Synthetics / RUM | Artifact canary | giữ **30 ngày** | RUM retention 30 ngày | [5.3 §6](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#6-monitor-trải-nghiệm-người-dùng-skill-536) |
 | CloudWatch OTel Container Insights | Label/metric | tới **150** | PromQL | [5.3 §2.2](../D5-van-hanh-tu-dong-hoa/5.3-observability.md#22-ba-biến-thể-bạn-cần-phân-biệt) |
 | CloudWatch Logs | Log group mặc định | **không hết hạn** | Phải đặt `retentionInDays` | [3.4 §5.3](../D3-toi-uu-chi-phi/3.4-chi-phi-luu-tru-database.md#53-giảm-ingestion-và-retention) |
@@ -374,7 +374,7 @@
 | AWS Security Hub (bản mới) · Landing zone 4.0 | — | GA **12/2025** · **17/11/2025** | [2.3 §6.3](../D2-bao-mat-governance/2.3-governance-da-tai-khoan.md#63-security-hub-cspm-và-aws-security-hub-mới-tên-gọi-và-phạm-vi) |
 | Đóng khách mới (07/11/2025) | Application Discovery Service, Migration Hub, Refactor Spaces, Incident Manager, Change Manager | — | [4.1 §1.3](../D4-resilience-migration/4.1-chien-luoc-migration.md#13-các-công-cụ-discovery-và-assessment) |
 | ARC readiness check · CloudTrail Lake | — | đóng khách mới **30/04/2026** · **31/05/2026** | [4.2 §4.4](../D4-resilience-migration/4.2-disaster-recovery.md#44-amazon-application-recovery-controller-arc) |
-| App Mesh · X-Ray SDK/daemon | — | hết hỗ trợ **30/09/2026** · **25/02/2027** | [1.1 §7.1](../D1-thiet-ke-kien-truc/1.1-kien-truc-cloud-native.md#71-ba-công-cụ-ba-phạm-vi) |
+| App Mesh · X-Ray SDK/daemon | — | hết hỗ trợ **30/09/2026** · maintenance từ **25/02/2026** | [1.1 §7.1](../D1-thiet-ke-kien-truc/1.1-kien-truc-cloud-native.md#71-ba-công-cụ-ba-phạm-vi) |
 | S3 Object Lock variable retention | — | **09/2026** | [4.3 §4.2](../D4-resilience-migration/4.3-business-continuity.md#42-bốn-cơ-chế-khoá-cần-phân-biệt-tuyệt-đối) |
 | Bedrock Knowledge Bases connector (Confluence/SharePoint/Salesforce/Web Crawler) | tạo mới được | không tạo mới từ **30/09/2026** | [1.2 §4.1](../D1-thiet-ke-kien-truc/1.2-tich-hop-ai-ml.md#41-hai-loại-knowledge-base) |
 
