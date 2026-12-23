@@ -1,4 +1,4 @@
-1_C - FIFO with wallet-ID message groups gives per-wallet ordering and parallelism, and a DynamoDB conditional write covers retries that arrive after the 5-minute FIFO deduplication window.
+1_C - FIFO with wallet-ID message groups gives per-wallet ordering and parallelism, and a conditional write of the key in the same DynamoDB transaction as the balance updates covers retries that arrive after the 5-minute FIFO deduplication window.
 2_A - Firehose converts to Parquet and partitions without code or clusters, so Athena scans far less data.
 3_BE - A bus policy on aws:PrincipalOrgID plus a direct rule per account and Region targeting the central bus (hub-and-spoke) avoids account lists and multi-hop forwarding.
 4_D - VPC Lattice works across compute types and accounts with overlapping CIDRs, shares through RAM, and adds IAM auth policies without sidecars.

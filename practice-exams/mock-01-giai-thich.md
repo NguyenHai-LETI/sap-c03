@@ -7,7 +7,7 @@
 ### Câu 1 — Đáp án C
 
 **Domain 1 · Task 1.1 · skill 1.1.1** (event-driven, idempotency, ordering, delivery guarantee)
-**Vì sao đúng:** Hai yêu cầu "thứ tự theo ví" và "song song giữa các ví" khớp đúng với `MessageGroupId` của SQS FIFO: thứ tự chỉ được đảm bảo trong từng message group, các group khác nhau chạy song song, nên dùng wallet ID (rất nhiều giá trị khác nhau) làm group ID. 8.000 msg/s vượt mức mặc định của FIFO (300 TPS/API/partition, 3.000 msg/s khi batch), vì vậy cần **high throughput mode**. Điểm bẫy là **cửa sổ dedup của FIFO chỉ 5 phút**, trong khi client retry tới 20 phút, nên consumer vẫn phải idempotent: ghi có điều kiện idempotency key vào DynamoDB (`attribute_not_exists`) trước khi áp dụng giao dịch.
+**Vì sao đúng:** Hai yêu cầu "thứ tự theo ví" và "song song giữa các ví" khớp đúng với `MessageGroupId` của SQS FIFO: thứ tự chỉ được đảm bảo trong từng message group, các group khác nhau chạy song song, nên dùng wallet ID (rất nhiều giá trị khác nhau) làm group ID. 8.000 msg/s vượt mức mặc định của FIFO (300 TPS/API/partition, 3.000 msg/s khi batch), vì vậy cần **high throughput mode**. Điểm bẫy là **cửa sổ dedup của FIFO chỉ 5 phút**, trong khi client retry tới 20 phút, nên consumer vẫn phải idempotent: ghi có điều kiện idempotency key (`attribute_not_exists`) **trong cùng một transaction DynamoDB** với việc cập nhật số dư. Nếu ghi key riêng rồi mới áp dụng giao dịch, worker chết giữa hai bước sẽ khiến lần xử lý lại bị coi là trùng và giao dịch bị mất.
 
 **Vì sao các phương án khác sai:**
 - A: standard queue chỉ at-least-once và best-effort ordering; content-based dedup không tồn tại ở standard queue, nên vừa mất thứ tự vừa có thể trùng.
@@ -21,7 +21,7 @@
 ### Câu 2 — Đáp án A
 
 **Domain 1 · Task 1.1 · skill 1.1.3** (pipeline xử lý dữ liệu serverless)
-**Vì sao đúng:** Athena tính tiền theo dữ liệu quét, nên giải pháp là chuyển sang định dạng cột (Parquet) và phân vùng. Amazon Data Firehose làm đúng việc này **không cần code và không có cụm**: đọc trực tiếp từ Kinesis Data Streams, chuyển định dạng Parquet dựa trên bảng Glue Data Catalog, **dynamic partitioning** theo ngày/tựa game, ghi vào S3. Độ trễ vài phút (buffer) chấp nhận được theo đề.
+**Vì sao đúng:** Athena tính tiền theo dữ liệu quét, nên giải pháp là chuyển sang định dạng cột (Parquet) và phân vùng. Amazon Data Firehose làm đúng việc này **không cần code và không có cụm**: đọc trực tiếp từ Kinesis Data Streams, chuyển định dạng Parquet dựa trên bảng Glue Data Catalog, **dynamic partitioning** theo ngày/tựa game, ghi vào S3. Hai tính năng này dùng chung được trên một Firehose stream; lưu ý dynamic partitioning phải bật ngay khi tạo stream. Độ trễ vài phút (buffer) chấp nhận được theo đề.
 
 **Vì sao các phương án khác sai:**
 - B: gzip JSON vẫn là định dạng hàng, Athena phải đọc cả bản ghi; batch nhỏ liên tục sinh nhiều file nhỏ (small files problem) và crawler chạy mỗi 5 phút vừa tốn vừa chậm. Lại phải viết và vận hành code Lambda.
@@ -40,7 +40,7 @@
 - **E**: mỗi account gửi tạo **rule có target là bus trung tâm** (kèm IAM role cho `events:PutEvents`), ở cả hai Region; đây là mô hình **hub-and-spoke**, mọi account gửi thẳng vào hub. Cross-Region được hỗ trợ bằng rule với target bus ở Region khác.
 
 **Vì sao các phương án khác sai:**
-- A: EventBridge **không bắc cầu nhiều chặng**: sự kiện đã được chuyển vào một bus bằng rule sẽ không được rule của bus đó chuyển tiếp tiếp (lỗi `THIRD_ACCOUNT_HOP_DETECTED`/hop thứ ba). Phải gửi thẳng vào hub.
+- A: EventBridge **không hỗ trợ chuỗi bus nhiều chặng**: theo docs, sự kiện nhận từ account khác không được chuyển tiếp sang account thứ ba, và chuỗi ba bus trong cùng một account cũng không chuyển được tới bus thứ ba. (Docs có liệt kê mã lỗi DLQ `THIRD_ACCOUNT_HOP_DETECTED` nhưng không giải thích chi tiết, và không nói riêng về chuỗi hai bus cùng account rồi sang account khác như ở đây.) Cách chắc chắn là gửi thẳng vào hub.
 - C: EventBridge là dịch vụ gửi sự kiện (push) theo rule và resource policy; interface endpoint/TGW không phải cơ chế chia sẻ sự kiện giữa account, thêm hạ tầng vô ích.
 - D: EventBridge không có cơ chế "kéo" sự kiện từ default bus của account khác; tự viết Lambda polling là phi chuẩn, tốn vận hành và mất tính thời gian thực.
 
@@ -95,7 +95,7 @@
 ### Câu 7 — Đáp án A
 
 **Domain 1 · Task 1.2 · skill 1.2.1** (generative AI, multi-account/Region, Bedrock)
-**Vì sao đúng:** Với **geographic inference profile** (ví dụ EU), request có thể được xử lý ở bất kỳ Region đích nào trong profile. Nếu **một** Region đích bị SCP chặn thì request thất bại dù các Region khác được phép. Cách đúng: dùng `GetInferenceProfile` để biết các Region đích, rồi cho phép đúng các Region EU đó trong SCP, vẫn chặn Region ngoài EU. Xử lý vẫn nằm trong EU, vẫn trả theo token on-demand.
+**Vì sao đúng:** Với **geographic inference profile** (ví dụ EU), request có thể được xử lý ở bất kỳ Region đích nào trong profile. Nếu **một** Region đích bị SCP chặn thì request thất bại dù các Region khác được phép. Cách đúng: dùng `GetInferenceProfile` để biết các Region đích, rồi cho phép đúng các Region EU đó trong SCP, vẫn chặn Region ngoài EU. Xử lý vẫn nằm trong EU, vẫn trả theo token on-demand. Lưu ý: danh sách Region đích phụ thuộc model và Region nguồn. Với các model đã kiểm tra, gọi từ eu-central-1 chỉ tới các Region thuộc EU, còn gọi từ Zurich (eu-central-2) thì có cả Zurich, không thuộc EU.
 
 **Vì sao các phương án khác sai:**
 - B: global profile có thể định tuyến ra ngoài EU, vi phạm yêu cầu residency (và còn đòi SCP cho `aws:RequestedRegion = unspecified`).
@@ -165,7 +165,7 @@
 ### Câu 12 — Đáp án C
 
 **Domain 1 · Task 1.3 · skill 1.3.5** (hybrid compute: Outposts, Local Zones, EKS/ECS Anywhere)
-**Vì sao đúng:** Các từ khoá: **AWS giao/lắp/vận hành phần cứng**, **dữ liệu và volume không được rời nhà máy**, **API EC2/EKS như trong Region**, **vẫn chạy khi mất đường WAN**. Đó là **Outposts rack**: EC2, EKS node, EBS nằm tại site, AWS vận hành phần cứng, control plane ở Region qua **service link**; khi mất service link, workload đang chạy vẫn chạy (chỉ không tạo/chỉnh tài nguyên mới).
+**Vì sao đúng:** Các từ khoá: **AWS giao/lắp/vận hành phần cứng**, **dữ liệu và volume không được rời nhà máy**, **API EC2/EKS như trong Region**, **vẫn chạy khi mất đường WAN**. Đó là **Outposts rack**: EC2, EKS node, EBS nằm tại site, AWS vận hành phần cứng, control plane ở Region qua **service link**; khi mất service link, EC2 instance và EBS volume đang chạy vẫn chạy, còn lệnh launch/start/stop/terminate chỉ có hiệu lực sau khi kết nối phục hồi. Nếu dùng EKS, chọn **local cluster** (control plane nằm trên Outpost), vì extended cluster có control plane ở Region nên ứng dụng có thể gián đoạn. Outposts vẫn cần kết nối về Region, không dành cho môi trường ngắt kết nối lâu dài.
 
 **Vì sao các phương án khác sai:**
 - A: Local Zone là cơ sở của AWS trong metro, dữ liệu **ra khỏi nhà máy** và không đảm bảo độ trễ 8 ms; Local Zones không giải quyết "dữ liệu phải ở trong cơ sở của tôi".
@@ -193,7 +193,7 @@
 ### Câu 14 — Đáp án B
 
 **Domain 1 · Task 1.4 · skill 1.4.3** (kiểm tra và lọc lưu lượng mạng)
-**Vì sao đúng:** Yêu cầu: firewall **stateful**, lọc theo **domain (TLS SNI)**, **IPS**, **không tự quản appliance hay inspection VPC**, chính sách tập trung. **AWS Network Firewall** có stateful domain-list rule group và managed rule group; từ 2025 có **network function attachment** nối thẳng vào TGW: AWS dựng tài nguyên, **tự bật appliance mode**, không cần VPC inspection. TGW phải được chia sẻ qua RAM nếu firewall ở account khác. Đây là mô hình ít vận hành nhất cho cả egress và east-west.
+**Vì sao đúng:** Yêu cầu: firewall **stateful**, lọc theo **domain (TLS SNI)**, **IPS**, **không tự quản appliance hay inspection VPC**, chính sách tập trung. **AWS Network Firewall** có stateful domain-list rule group và managed rule group; từ 2025 có **network function attachment** nối thẳng vào TGW: AWS dựng tài nguyên, **tự bật appliance mode**, không cần VPC inspection. TGW phải được chia sẻ qua RAM nếu firewall ở account khác. Đây là mô hình ít vận hành nhất cho cả egress và east-west. Firewall chỉ kiểm tra lưu lượng; đường ra internet vẫn đi qua NAT gateway ở egress VPC có sẵn. Domain-list rule group phải đặt `HOME_NET` theo CIDR của các spoke VPC.
 
 **Vì sao các phương án khác sai:**
 - A: GWLB + appliance bên thứ ba là lựa chọn khi **bắt buộc** dùng thiết bị của vendor; đề cấm tự xây/patch/scale appliance và inspection VPC.
@@ -211,7 +211,7 @@
 
 **Vì sao các phương án khác sai:**
 - B: Route 53 trả IP của ALB (không cố định) và failover phụ thuộc TTL và cache của resolver/client, không đảm bảo trong một phút.
-- C: CloudFront phù hợp nội dung cacheable; dải IP của nó lớn và thay đổi, không phù hợp allowlist, lại không giải quyết traffic động/WebSocket tốt bằng GA.
+- C: dải IP công bố của CloudFront lớn và thay đổi, không phù hợp allowlist. CloudFront có hỗ trợ WebSocket và có Anycast static IP, nhưng phương án này không dùng Anycast static IP; ngoài ra origin failover chỉ áp dụng cho `GET`/`HEAD`/`OPTIONS`, không cho `POST`/`PUT` của REST API.
 - D: EIP trên NLB mỗi Region cho IP cố định nhưng là **hai bộ IP khác nhau** (mỗi Region một bộ) và failover vẫn dựa DNS (TTL/cache).
 
 **Tài liệu:** [Task 1.4 §5.3 Global Accelerator](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#53-aws-global-accelerator-ga) · [§5.4 Chọn công cụ](../D1-thiet-ke-kien-truc/1.4-kien-truc-mang.md#54-mẫu-multi-region-và-chọn-công-cụ)
@@ -256,9 +256,9 @@
 **Vì sao đúng:** HPC/render, nhiều trăm node đọc song song thông lượng rất cao, độ trễ dưới ms, dữ liệu gốc ở S3, dùng tạm vài tuần → **FSx for Lustre**. Chế độ **scratch** (không nhân bản, rẻ nhất) là hợp lý vì S3 là nguồn sự thật; liên kết S3 (data repository association) tải file khi cần (lazy) và xuất kết quả về S3.
 
 **Vì sao các phương án khác sai:**
-- A: EFS có độ trễ cao hơn và thông lượng không đạt mức HPC song song; phải đồng bộ DataSync trước mỗi job, thêm chi phí và thời gian.
+- A: EFS có độ trễ đọc khoảng 1 ms và ghi khoảng 2,7 ms (theo docs), không đạt yêu cầu dưới ms; phải đồng bộ DataSync trước mỗi job, thêm chi phí và thời gian.
 - B: FSx for ONTAP Multi-AZ trả tiền cho độ bền/HA và tính năng đa giao thức mà workload không cần; đắt hơn.
-- D: EBS Multi-Attach chỉ trong cùng AZ, giới hạn số instance gắn đồng thời (nhỏ hơn 400), chỉ dùng cho io1/io2 với ứng dụng nhận biết cluster, không phải file system chia sẻ.
+- D: EBS Multi-Attach chỉ trong cùng AZ, tối đa 16 instance gắn đồng thời (đề cần 400), chỉ dùng cho io1/io2 với ứng dụng nhận biết cluster, không phải file system chia sẻ.
 
 **Tài liệu:** [Task 1.5 §5.5 FSx: bốn biến thể](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#55-fsx--bốn-biến-thể) · [§5.1 Chọn loại lưu trữ](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#51-chọn-loại-lưu-trữ)
 
@@ -355,7 +355,7 @@
 ### Câu 25 — Đáp án B
 
 **Domain 2 · Task 2.2 · skill 2.2.3** (HSM chuyên dụng, CloudHSM)
-**Vì sao đúng:** "**Single-tenant**, FIPS 140-2/3 Level 3, **chỉ nhân sự công ty quản lý khoá và user HSM**, JCE" → **AWS CloudHSM** (hỗ trợ PKCS#11, JCE, OpenSSL, CNG; user HSM nằm ngoài IAM, AWS không nhìn thấy khoá). Chịu lỗi AZ → cluster có **từ 2 HSM trở lên ở các AZ khác nhau** (khoá tự đồng bộ giữa các HSM).
+**Vì sao đúng:** "**Single-tenant**, FIPS 140-2/3 Level 3, **chỉ nhân sự công ty quản lý khoá và user HSM**, JCE" → **AWS CloudHSM** (hỗ trợ PKCS#11, JCE, OpenSSL, CNG; user HSM nằm ngoài IAM, AWS không nhìn thấy khoá). Chịu lỗi AZ → cluster có **từ 2 HSM trở lên ở các AZ khác nhau** (khoá tự đồng bộ giữa các HSM). AWS khuyến nghị ít nhất 3 HSM ở các AZ khác nhau nếu cần độ bền cho khoá mới tạo.
 
 **Vì sao các phương án khác sai:**
 - A: KMS là multi-tenant do AWS quản lý, không đáp ứng "HSM dành riêng, công ty quản lý user"; multi-Region key chỉ là sao chép khoá giữa Region.
@@ -621,7 +621,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 ### Câu 43 — Đáp án D
 **Domain 3 · Task 3.2 · skill 3.2.5** (chi phí truyền dữ liệu cho AI/ML: cross-Region inference).
 
-**Vì sao đúng:** **Geographic cross-Region inference profile** (ví dụ EU) định tuyến request giữa các Region trong cùng địa lý, tăng throughput on-demand mà không phải quản lý triển khai thứ hai, **giá chuẩn và không phụ phí định tuyến**, giữ dữ liệu trong địa lý (đáp ứng GDPR). SCP/IAM phải cho phép gọi model ở **mọi Region đích** của profile.
+**Vì sao đúng:** **Geographic cross-Region inference profile** (ví dụ EU) định tuyến request giữa các Region trong cùng địa lý, tăng throughput on-demand mà không phải quản lý triển khai thứ hai, **giá chuẩn và không phụ phí định tuyến**, giữ dữ liệu trong địa lý (với các model đã kiểm tra, gọi từ eu-central-1 chỉ tới các Region thuộc EU). SCP/IAM phải cho phép gọi model ở **mọi Region đích** của profile.
 
 **Vì sao sai:**
 - A: Global profile rẻ hơn (~10%) nhưng có thể định tuyến ra **ngoài EU**, vi phạm yêu cầu cư trú dữ liệu.
@@ -665,7 +665,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 ### Câu 46 — Đáp án C
 **Domain 3 · Task 3.3 · skill 3.3.5** (Budgets và Cost Anomaly Detection).
 
-**Vì sao đúng:** Yêu cầu (1) là bất thường **chưa biết trước** theo tag, kèm nguyên nhân (service, account): **Cost Anomaly Detection** (monitor theo cost allocation tag, subscription SNS). Yêu cầu (2) là cảnh báo **dự báo** + hành động tự động: **Budgets** loại cost với ngưỡng forecasted 90% và **budget action** dừng EC2. Budget action dừng EC2/RDS phải được tạo **trong chính account chứa instance**.
+**Vì sao đúng:** Yêu cầu (1) là bất thường **chưa biết trước** theo tag, kèm nguyên nhân (service, account): **Cost Anomaly Detection** (monitor theo cost allocation tag, subscription SNS; loại monitor này chỉ tạo được ở management account). Yêu cầu (2) là cảnh báo **dự báo** + hành động tự động: **Budgets** loại cost với ngưỡng forecasted 90% và **budget action** dừng EC2. Budget action dừng EC2/RDS phải được tạo **trong chính account chứa instance**.
 
 **Vì sao sai:**
 - A: Budgets ngưỡng cố định không phát hiện lệch mẫu chi tiêu bất thường, không có root cause, và không tự dừng instance.
@@ -957,7 +957,7 @@ Lưu ý thời điểm: theo tài liệu, ADS đã đóng cho khách hàng mới
 ### Câu 66 — Đáp án D
 **Domain 5 · Task 5.2 · skill 5.2.5** (chiến lược triển khai có rollback: blue/green).
 
-**Vì sao đúng:** **CodeDeploy blue/green cho EC2 Auto Scaling group** dựng nhóm mới song song (không mất dung lượng), có hook **`BeforeAllowTraffic`** để kiểm thử trước khi nhận traffic, **rollback tự động khi alarm** và rollback = chuyển traffic về môi trường cũ (nhanh). `terminationWaitTime` 60 phút giữ instance cũ để quay lại trong 1 giờ.
+**Vì sao đúng:** **CodeDeploy blue/green cho EC2 Auto Scaling group** dựng nhóm mới song song (không mất dung lượng), có hook **`BeforeAllowTraffic`** để kiểm thử trước khi nhận traffic, **rollback tự động khi alarm** và rollback = chuyển traffic về môi trường cũ (nhanh). `terminationWaitTimeInMinutes` = 60 giữ instance cũ để chuyển traffic quay lại trong 1 giờ. Docs xác nhận chuyển lại được khi instance cũ chưa bị terminate, nhưng không nói rõ rollback tự động theo alarm có còn hoạt động trong thời gian chờ này hay không.
 
 **Vì sao sai:**
 - A: In-place giảm dung lượng theo lô; rollback = **triển khai lại** bản cũ (chậm); không có giai đoạn kiểm thử trước khi nhận traffic.

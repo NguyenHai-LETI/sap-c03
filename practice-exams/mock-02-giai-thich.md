@@ -214,7 +214,7 @@
 ### Câu 24 — Đáp án C
 **Domain 2 · Task 2.2 · Skill 2.2.2** (mã hoá in transit, quản lý chứng chỉ, Private CA)
 
-- **Vì sao đúng:** **Private CA short-lived certificate mode** cấp chứng chỉ tối đa 7 ngày (ở đây 3 ngày), không cần CRL/OCSP và rẻ hơn nhiều so với general-purpose (khoảng 50 USD so với 400 USD mỗi CA mỗi tháng theo trang giá).
+- **Vì sao đúng:** **Private CA short-lived certificate mode** cấp chứng chỉ tối đa 7 ngày (ở đây 3 ngày), không cần CRL/OCSP và rẻ hơn nhiều so với general-purpose (50 USD so với 400 USD mỗi CA mỗi tháng theo trang giá). Tính cả phí cấp (0,058 USD mỗi chứng chỉ short-lived), khoảng 30.000 chứng chỉ/tháng tốn chừng 1.790 USD so với 4.320 USD ở general-purpose. Nếu vượt khoảng 74.000 chứng chỉ/tháng thì general-purpose lại rẻ hơn, nên hãy để ý số lượng trong đề.
 - **A sai:** ACM exportable public certificate hiệu lực khoảng 198 ngày, vượt giới hạn 3 ngày, và là chứng chỉ công cộng cho tên miền công cộng.
 - **B sai:** general-purpose mode đắt hơn, và phương án này còn dựng CRL trên S3, đúng loại hạ tầng thu hồi mà đề muốn tránh.
 - **D sai:** chứng chỉ import không tự gia hạn, thời hạn do CA thương mại quy định, không hợp vòng đời 3 ngày.
@@ -340,7 +340,7 @@
 ### Câu 38 — Đáp án A, B
 **Domain 2 · Task 2.5 · Skill 2.5.1** (guardrails và ép buộc tuân thủ cho GenAI)
 
-- **Vì sao đúng:** ép guardrail toàn tổ chức bằng **chính sách Amazon Bedrock** của Organizations: A chuẩn bị guardrail ở management account (mọi Region cần ép), tạo **version số** bất biến và resource-based policy cấp `bedrock:ApplyGuardrail` cho organization; B bật policy type Bedrock và gắn policy tham chiếu ARN + version vào root. Áp dụng cho mọi lời gọi model, không cần sửa code.
+- **Vì sao đúng:** ép guardrail toàn tổ chức bằng **chính sách Amazon Bedrock** của Organizations: A chuẩn bị guardrail ở management account (mọi Region cần ép), tạo **version số** bất biến và resource-based policy cấp `bedrock:ApplyGuardrail` cho organization; B bật policy type Bedrock và gắn policy tham chiếu ARN + version vào root. Docs nêu chính sách áp dụng cho mọi lời gọi model tới Amazon Bedrock, không cần sửa code; docs không nhắc đích danh `RetrieveAndGenerate` hay agent, nên cần kiểm thử hai đường này khi triển khai.
 - **C sai:** SCP với `bedrock:GuardrailIdentifier` chỉ hỗ trợ bốn API gọi model và gây AccessDenied với `RetrieveAndGenerate`/`InvokeAgent`; lại buộc code phải truyền guardrail.
 - **D sai:** Automated Reasoning không được hỗ trợ trong enforcement (làm effective policy không hợp lệ).
 - **E sai:** `PutEnforcedGuardrailConfiguration` chỉ ép cho một account và một Region mỗi lần gọi.
@@ -415,7 +415,7 @@
 
 **Domain 3 · Task 3.3 (phân bổ chi phí) · skill 3.3.2**
 
-**Vì sao đúng:** Unblended cost phản ánh tiền ở thời điểm thanh toán nên khoản trả trước dồn vào account mua. Amortized cost phân bổ phí SP/RI đều theo giờ trong kỳ hạn và gắn lợi ích cho account dùng; CUR 2.0 (Data Exports) từ management account + Athena cho truy vấn SQL theo account và cost category. Dùng net amortized nếu có giảm giá riêng.
+**Vì sao đúng:** Unblended cost phản ánh tiền ở thời điểm thanh toán nên khoản trả trước dồn vào account mua. Amortized cost phân bổ phí SP/RI theo kỳ hạn và gắn cho account dùng. Trong CUR 2.0, cột tương ứng là `savings_plan_savings_plan_effective_cost` (phần cam kết, gồm trả trước và định kỳ, phân cho từng dòng usage), không có cột nào tên "amortized cost"; CUR 2.0 (Data Exports) từ management account + Athena cho truy vấn SQL theo account và cost category. Dùng cột net (`savings_plan_net_savings_plan_effective_cost`) nếu có giảm giá riêng.
 
 **Vì sao các phương án còn lại sai:**
 - **B** — Unblended vẫn dồn phí trả trước vào tháng mua; tự phân bổ bằng bảng tính là thủ công, dễ sai và không truy vấn SQL được.
@@ -493,7 +493,7 @@
 
 **Domain 4 · Task 4.1 (chiến lược migration) · skill 4.1.2**
 
-**Vì sao đúng:** Yêu cầu gồm nhiều lớp: nhóm ứng dụng/wave, dịch cấu hình NSX sang VPC và rehost sang EC2 bản địa. AWS Transform for VMware (agentic) làm discovery, planning, chuyển đổi network và điều phối rehost dùng MGN (replication, test, cutover). Đây là cách ít việc thủ công nhất cho 900 VM.
+**Vì sao đúng:** Yêu cầu gồm nhiều lớp: nhóm ứng dụng/wave, dịch cấu hình NSX sang VPC và rehost sang EC2 bản địa. AWS Transform for VMware (agentic) làm discovery, planning, chuyển đổi network và điều phối rehost dùng MGN (replication, test, cutover). Lưu ý: chỉ có RVTools thì Transform chỉ sinh cấu hình VPC; cần thêm file export của NSX để sinh security group, và Transform không tạo tài nguyên firewall. Đây là cách ít việc thủ công nhất cho 900 VM.
 
 **Vì sao các phương án còn lại sai:**
 - **B** — MGN chỉ lo replication/cutover; không lập wave, không dịch NSX sang VPC, nên phải làm tay phần khó nhất và chậm.
@@ -558,7 +558,7 @@
 
 **Domain 4 · Task 4.2 (disaster recovery) · skill 4.2.4**
 
-**Vì sao đúng:** Region switch cho phép thiết kế plan (workflow → step → execution block, tuần tự/song song), kích hoạt thủ công hoặc bằng CloudWatch alarm, đa tài khoản, active/passive cho cả failover lẫn failback, plan chạy qua data plane ở mỗi Region nên không phụ thuộc Region đang lỗi, có dashboard và báo cáo thực thi.
+**Vì sao đúng:** Region switch cho phép thiết kế plan (workflow → step → execution block, tuần tự/song song), kích hoạt thủ công hoặc bằng CloudWatch alarm, đa tài khoản, active/passive cho cả failover lẫn failback, plan chạy qua data plane ở mỗi Region nên không phụ thuộc Region đang lỗi, có dashboard và báo cáo thực thi. Block EKS scale pod và dựa vào node auto-scaler của bạn để thêm node. Alarm kích hoạt nên đặt ở Region khác với Region bị ngừng.
 
 **Vì sao các phương án còn lại sai:**
 - **B** — Route 53 chỉ chuyển DNS; không promote Aurora, không scale EKS, không có plan/báo cáo, và phụ thuộc TTL.
@@ -701,7 +701,7 @@
 
 **Domain 5 · Task 5.2 (CI/CD và DevSecOps) · skill 5.2.5**
 
-**Vì sao đúng:** **AWS AppConfig feature flags** tách release khỏi deploy: deployment strategy tăng dần theo thời gian, tự rollback khi CloudWatch alarm chuyển ALARM trong lúc triển khai, và tắt flag bất kỳ lúc nào mà không đụng task definition. Agent sidecar lo cache/poll nên gần như không phải viết mã.
+**Vì sao đúng:** **AWS AppConfig feature flags** tách release khỏi deploy: deployment strategy tăng dần theo thời gian, tự rollback khi CloudWatch alarm chuyển sang `ALARM` hoặc `INSUFFICIENT_DATA` trong lúc triển khai, và tắt flag bất kỳ lúc nào mà không đụng task definition. Agent sidecar lo cache/poll nên gần như không phải viết mã.
 
 **Vì sao các phương án còn lại sai:**
 - **B** — Đáp ứng được nhưng phải tự xây logic tăng dần và rollback; nhiều mã hơn AppConfig.
@@ -740,7 +740,7 @@
 
 **Domain 5 · Task 5.3 (observability và monitoring) · skill 5.3.4**
 
-**Vì sao đúng:** **Composite alarm** gộp nhiều alarm, chỉ gắn action ở mức tổng nên một sự cố chỉ page một lần; **actions suppressor** (một alarm dựa trên metric deployment) tạm chặn action của composite alarm trong lúc deploy. Các alarm con vẫn đánh giá và hiển thị bình thường.
+**Vì sao đúng:** **Composite alarm** gộp nhiều alarm, chỉ gắn action ở mức tổng nên một sự cố chỉ page một lần; **actions suppressor** (một alarm dựa trên metric deployment) tạm chặn action của composite alarm trong lúc deploy; đặt `WaitPeriod`/`ExtensionPeriod` (khuyến nghị 60 giây) để bù độ trễ khi suppressor đổi trạng thái. Các alarm con vẫn đánh giá và hiển thị bình thường.
 
 **Vì sao các phương án còn lại sai:**
 - **A** — Không giải quyết nhiều page cho một sự cố; nếu pipeline lỗi giữa chừng, alarm bị tắt action vô thời hạn.

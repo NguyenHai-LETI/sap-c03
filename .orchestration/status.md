@@ -87,3 +87,9 @@ M2a XONG · M1a, M1b, M2b đang chạy · gộp bằng: node .orchestration/merg
 
 ### Chưa xác minh dứt điểm
 - 2.1 §3.2 (mẹo "assume trực tiếp role đích để có phiên dài hơn 1 giờ"): với principal là EC2 instance role, docs IAM nói trần 1 giờ không áp dụng nhưng nhiều nguồn ngoài nói ngược lại. Câu 23 mock-02 đã viết lại để không phụ thuộc điểm này.
+
+## 2026-12-23: plan tiếp theo, đợt 1 và 2
+- **Đợt 1 (dọn điểm treo):** đối chiếu docs AWS cho mọi chỗ "kiểm lại" trong 1.5, 2.1, 3.1–3.4, 4.2, 4.3, 5.2, X6, X7; bổ sung 1.3 (Outposts mất service link), 1.4 (CloudFront và WebSocket), 2.2 (chi phí short-lived CA).
+- Kiểm 32 mục trong hai đề mà lượt soát trước chưa mở docs: không sai đáp án nào. Sửa stem hoặc phương án của 9 câu: mock-01 câu 1, 12, 14; mock-02 câu 24, 44, 50, 55, 66, 73. Một số câu khác chỉ sửa giải thích.
+- **Đợt 2 (đo độ phủ):** chuẩn hoá nhãn skill của mock-01; thêm `.orchestration/coverage.mjs` và `practice-exams/do-phu-skill.md`. Hai đề đầu phủ 114/115 skill (thiếu 1.1.11).
+- Còn chưa dứt điểm vì docs không nói rõ: role chaining với EC2 instance role (2.1); rollback theo alarm trong lúc chờ terminate của CodeDeploy (mock-01 câu 66); guardrail cấp tổ chức với `RetrieveAndGenerate`/agent (mock-02 câu 38); Guard Hook gọi HTTP API (mock-02 câu 61, suy luận từ mô tả của Guard).
