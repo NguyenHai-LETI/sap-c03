@@ -146,7 +146,7 @@ Task role (quyền của ứng dụng) khác task execution role (kéo image ECR
 | Buffer đỉnh tải, tách producer/consumer | SQS standard (at-least-once, thứ tự best-effort) | Cần thứ tự nghiêm ngặt |
 | Thứ tự theo khoá + không trùng | SQS FIFO (message group, dedup 5 phút, 300 TPS/API/partition; high throughput mode cao hơn) | Throughput cực lớn một khoá |
 | Một sự kiện tới nhiều consumer, lọc đơn giản | SNS (+ SQS) | Định tuyến theo nội dung phức tạp, SaaS |
-| Định tuyến theo nội dung, SaaS/AWS, cross-account, archive/replay | EventBridge | Cần thứ tự hoặc throughput rất cao một luồng |
+| Định tuyến theo nội dung, SaaS/AWS, cross-account, archive/replay | EventBridge | Cần thứ tự (bus default/Classic không bảo đảm; Custom Event Bus mới có subscriber FIFO) hoặc throughput rất cao một luồng |
 | Luồng liên tục, nhiều consumer đọc lại, thứ tự theo shard | Kinesis Data Streams | Chỉ cần queue đơn giản |
 | Kafka API/ecosystem | MSK | Muốn serverless đơn giản (Kinesis) |
 | JMS/AMQP/MQTT giữ nguyên code | Amazon MQ | Dự án mới không ràng buộc giao thức |
@@ -232,7 +232,7 @@ Nguồn: [1.5 §2.1](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#21
 | Vai trò | **Cache** phía trước DB khác | **Database chính** bền | Cache **chỉ DynamoDB** |
 | Độ bền | Replica bất đồng bộ, có thể mất ghi gần nhất | Transaction log Multi-AZ | Nguồn ở DynamoDB |
 | Đổi code | Tự cài logic cache | Dùng như Valkey/Redis DB | Chỉ đổi client |
-| Lưu ý | Memcached: không replication/backup | | Chỉ eventually consistent read; ghi qua global tables bỏ qua DAX |
+| Lưu ý | Memcached: không replication; chỉ bản Serverless có snapshot | | Chỉ eventually consistent read; ghi qua global tables bỏ qua DAX |
 
 Nguồn: [1.5 §6.5](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#65-elasticache-hay-memorydb-hay-dax)
 
@@ -255,7 +255,7 @@ Nguồn: [1.5 §7.4](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#74
 | Nhu cầu | Chọn | Lý do |
 |---|---|---|
 | Object, data lake, backup | S3 | Bền, co giãn vô hạn |
-| Block cho một EC2 | EBS (một AZ) | Độ trễ thấp |
+| Block cho một EC2 | EBS (mặc định một AZ; gp3/io2 có Multi-AZ volume) | Độ trễ thấp |
 | File POSIX/NFS nhiều instance, nhiều AZ | EFS | Co giãn tự động |
 | SMB + AD | FSx for Windows File Server | Kerberos/AD, DFS |
 | HPC/ML throughput cao | FSx for Lustre | Song song, nối S3 |

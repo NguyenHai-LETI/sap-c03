@@ -137,7 +137,7 @@ Mỗi task file còn có danh sách bẫy riêng: [4.1](4.1-chien-luoc-migration
 | 12 | Governance mode cho "không ai, kể cả root"; Recycle Bin cho chống xoá có chủ đích. Sai: governance gỡ được bằng quyền IAM; Recycle Bin chỉ khôi phục. Cần Compliance (Vault Lock, Object Lock, snapshot lock). Chú ý grace time tối thiểu 3 ngày của Vault Lock và cooling-off 1 đến 72 giờ của snapshot lock. | [4.3 §4.2](4.3-business-continuity.md#42-bốn-cơ-chế-khoá-cần-phân-biệt-tuyệt-đối) |
 | 13 | Backup cross-account dùng khoá `aws/backup` hoặc `aws/ebs`; backup chung tài khoản với dữ liệu; backup policy chọn từng ARN. Sai: khoá AWS managed không chia sẻ được (cần CMK); mất tài khoản là mất backup; policy chỉ chọn theo loại hoặc tag. | [4.3 mục 1](4.3-business-continuity.md#1-aws-backup-quản-trị-sao-lưu-tập-trung-và-cross-account-skill-431) |
 | 14 | Multi-party approval là cơ chế duyệt mọi thao tác nhạy cảm của Backup. Sai: MPA chỉ dành cho logically air-gapped vault, để phê duyệt việc tạo restore access vault trong tài khoản recovery. | [4.3 §1.4](4.3-business-continuity.md#14-logically-air-gapped-vault-vault-cách-ly-logic) |
-| 15 | Chạy FIS ở production không có stop condition; EBS coi là chịu lỗi AZ; EC2 auto recovery cho lỗi ứng dụng. Sai: stop condition (CloudWatch alarm) là guardrail bắt buộc; EBS nằm trong một AZ; auto recovery chỉ xử lý lỗi system status check (host), lỗi OS/ứng dụng cần reboot hoặc ASG. | [4.3 mục 5](4.3-business-continuity.md#5-chaos-engineering-với-aws-fault-injection-service-skill-435), [mục 3](4.3-business-continuity.md#3-kiến-trúc-chịu-lỗi-kỹ-thuật-dư-thừa-fault-tolerance-self-healing-skill-433) |
+| 15 | Chạy FIS ở production không có stop condition; EBS coi là chịu lỗi AZ; EC2 auto recovery cho lỗi ứng dụng. Sai: stop condition (CloudWatch alarm) là guardrail bắt buộc; EBS mặc định nằm trong một AZ (trừ khi tạo Multi-AZ volume gp3/io2); auto recovery chỉ xử lý lỗi system status check (host), lỗi OS/ứng dụng cần reboot hoặc ASG. | [4.3 mục 5](4.3-business-continuity.md#5-chaos-engineering-với-aws-fault-injection-service-skill-435), [mục 3](4.3-business-continuity.md#3-kiến-trúc-chịu-lỗi-kỹ-thuật-dư-thừa-fault-tolerance-self-healing-skill-433) |
 
 ## 🧩 10 tình huống tổng hợp xuyên task
 
@@ -218,7 +218,7 @@ Mỗi tình huống ghép nhiều task; thử tự giải trước khi đọc ph
 - [ ] DMS: full load, CDC, yêu cầu logging nguồn; homogeneous (native) so với heterogeneous (Schema Conversion).
 - [ ] AWS Backup: Organizations backup policy (tag/loại, không ARN), delegated admin, vault + IAM role ở mỗi tài khoản, CMK cho cross-account, restore testing, Backup Audit Manager.
 - [ ] Governance và Compliance: Vault Lock (grace tối thiểu 3 ngày), Object Lock (versioning, variable retention, legal hold), snapshot lock (cooling-off 1 đến 72 giờ, 1 đến 36.500 ngày), Recycle Bin (không ngăn xoá), logically air-gapped vault + RAM + MPA.
-- [ ] Redundancy, HA, fault tolerance, self-healing, static stability; EBS một AZ; EC2 auto recovery cho lỗi host.
+- [ ] Redundancy, HA, fault tolerance, self-healing, static stability; EBS mặc định một AZ; EC2 auto recovery cho lỗi host.
 - [ ] FIS: experiment template (actions, targets, stop conditions), scenario library (AZ Availability: Power Interruption, Cross-Region: Connectivity...), steady-state hypothesis, blast radius nhỏ.
 
 ## 🔗 Tham khảo

@@ -150,7 +150,7 @@
 | Dịch vụ | Thông số | Giá trị | Ghi chú | Mục gốc |
 |---|---|---|---|---|
 | S3 | Request rate mỗi partitioned prefix | **3.500** PUT/COPY/POST/DELETE · **11.000** GET/HEAD mỗi giây | Đã kiểm chứng; tài liệu cũ ghi 5.500 GET | [1.5 §5.2](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#52-s3--thiết-kế-theo-mẫu-truy-cập) |
-| S3 | Object · multipart | tối đa **5 TB**; multipart khuyến nghị từ ~100 MB, bắt buộc > **5 GB** | | [1.5 §5.2](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#52-s3--thiết-kế-theo-mẫu-truy-cập) |
+| S3 | Object · multipart | tối đa **48,8 TiB** (tài liệu cũ: 5 TB); multipart khuyến nghị từ ~100 MB, bắt buộc > **5 GB** | | [1.5 §5.2](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#52-s3--thiết-kế-theo-mẫu-truy-cập) |
 | S3 | Thời gian lưu tối thiểu | Express One Zone **1 giờ** · Standard-IA, One Zone-IA **30 ngày** · Glacier Instant/Flexible **90 ngày** · Deep Archive **180 ngày** | Xoá/chuyển sớm vẫn tính phí phần còn lại | [3.4 §1.1](../D3-toi-uu-chi-phi/3.4-chi-phi-luu-tru-database.md#11-các-storage-class-của-s3-thời-gian-lưu-tối-thiểu-và-phí-truy-xuất-theo-trang-storage-classes) |
 | S3 | Retrieval Glacier | Flexible: phút–giờ (Bulk ~5–12 giờ, miễn phí) · Deep Archive ~**12–48 giờ** | Instant Retrieval: ms | [3.4 §1.1](../D3-toi-uu-chi-phi/3.4-chi-phi-luu-tru-database.md#11-các-storage-class-của-s3-thời-gian-lưu-tối-thiểu-và-phí-truy-xuất-theo-trang-storage-classes) |
 | S3 Lifecycle | Object nhỏ | **< 128 KB** mặc định không chuyển class (từ 9/2024) | Dùng `ObjectSizeGreaterThan/LessThan` | [3.4 §1.3](../D3-toi-uu-chi-phi/3.4-chi-phi-luu-tru-database.md#13-s3-lifecycle-các-ràng-buộc-hay-ra-đề) |
@@ -175,8 +175,8 @@
 
 | Dịch vụ | Thông số | Giá trị | Ghi chú | Mục gốc |
 |---|---|---|---|---|
-| Aurora | Storage | **6 bản/3 AZ**, tự tăng tới **128 TiB** | | [1.5 §3.3](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#33-rds-và-aurora-khác-biệt-đủ-để-quyết-định) |
-| Aurora | Reader tối đa | **15** Aurora Replica | RDS MySQL/MariaDB/PostgreSQL read replica tới 15; Oracle/SQL Server **5** | [1.5 §3.3](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#33-rds-và-aurora-khác-biệt-đủ-để-quyết-định) |
+| Aurora | Storage | **6 bản/3 AZ**, tự tăng tới **256 TiB** | Aurora PostgreSQL 15.13+/16.9+/17.5+, Aurora MySQL 3.10+; bản cũ hơn 128 TiB | [1.5 §3.3](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#33-rds-và-aurora-khác-biệt-đủ-để-quyết-định) |
+| Aurora | Reader tối đa | **15** Aurora Replica | RDS read replica tới 15, kể cả Oracle/SQL Server (AWS lưu ý trễ khi vượt 5) | [1.5 §3.3](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#33-rds-và-aurora-khác-biệt-đủ-để-quyết-định) |
 | Aurora Global Database | Region phụ | tối đa **10** secondary (1 primary + 10) | Đã kiểm chứng; tài liệu cũ ghi 5; secondary tới **16** reader | [1.5 §4.2](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#42-aurora-global-database) |
 | Aurora Global Database | Replication · RPO · RTO | độ trễ thường **< 1 giây**; RPO giây; RTO phút | Bất đồng bộ; **switchover** RPO = 0, **failover** RPO > 0 | [1.5 §4.2](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#42-aurora-global-database) |
 | Aurora Global Database | Switchover | ngưng ngắn, thường **< 30 giây** | | [1.5 §4.2](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#42-aurora-global-database) |
@@ -367,6 +367,13 @@
 | S3 request rate | 5.500 GET/HEAD mỗi prefix | **11.000** GET/HEAD (3.500 ghi) | https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html |
 | EBS gp3 | 16.000 IOPS · 1.000 MiB/s · 16 TiB | **80.000** IOPS · **2.000 MiB/s** · **64 TiB** | https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html |
 | SQS message | 256 KB | **1 MiB** | [1.1 §1.2](../D1-thiet-ke-kien-truc/1.1-kien-truc-cloud-native.md#12-sqs-standard-và-fifo) |
+| Object S3 lớn nhất | 5 TB | **48,8 TiB** | https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html |
+| Aurora storage | 128 TiB | **256 TiB** (Aurora PostgreSQL 15.13+/16.9+/17.5+, Aurora MySQL 3.10+) | https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html |
+| RDS Oracle/SQL Server read replica | 5 | **15** (dễ trễ khi vượt 5) | https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html |
+| EBS và AZ | luôn trong một AZ | gp3/io2 có **Multi-AZ volume** (một AZ dự phòng, RPO 0) | https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html |
+| EventBridge và thứ tự | không bảo đảm | Custom Event Bus mới có subscriber **FIFO** theo event group | https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-ordering.html |
+| Outposts server | lựa chọn cho điểm nhỏ | **đã ngừng bán** | https://docs.aws.amazon.com/outposts/latest/server-userguide/what-is-outposts.html |
+| S3 SSE-C | dùng được ngay | **tắt mặc định** với bucket mới từ 04/2026 | https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html |
 | API Gateway REST timeout | cứng 29 giây | Regional/private nâng quá 29 giây được (edge-optimized thì không) | [1.1 §10.1](../D1-thiet-ke-kien-truc/1.1-kien-truc-cloud-native.md#101-chọn-cửa-vào-theo-mẫu-sử-dụng) |
 | Lambda@Edge viewer timeout | 5 giây | 30 giây (bảng quota hiện hành) | https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html |
 | Kinesis record | 1 MiB | tới **10 MiB** | [1.1 §1.5](../D1-thiet-ke-kien-truc/1.1-kien-truc-cloud-native.md#15-kinesis-data-streams-log-có-thứ-tự-theo-shard) |

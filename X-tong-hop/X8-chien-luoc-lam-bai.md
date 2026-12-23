@@ -131,7 +131,7 @@ Mỗi câu thường có 1–2 phương án **không thể hoạt động** vì 
 | Security group chỉ có luật **allow**; NACL **stateless** | "Dùng security group để chặn IP X" |
 | Gateway endpoint của S3 không dùng được từ on-premises qua Direct Connect (cần interface endpoint) | Phương án gateway endpoint cho truy cập từ on-premises |
 | Direct Connect **không mã hoá** mặc định | "DX đủ để mã hoá in transit" (cần VPN trên DX, MACsec nếu phù hợp, hoặc TLS ứng dụng) |
-| EBS volume gắn trong **một AZ** | "Gắn volume sang instance ở AZ khác" |
+| EBS volume mặc định gắn trong **một AZ** | "Gắn volume sang instance ở AZ khác" |
 | Kinesis Data Streams chỉ bảo đảm thứ tự **trong một shard** | "Bảo đảm thứ tự toàn cục qua nhiều shard" |
 | RDS Multi-AZ (instance deployment) standby **không đọc được** | "Chuyển tải đọc sang standby" (trừ Multi-AZ DB cluster) |
 | Aurora Global Database: Region phụ **chỉ đọc** | "Ghi vào cả hai Region" (khác DynamoDB global tables, nhiều Region cùng ghi) |

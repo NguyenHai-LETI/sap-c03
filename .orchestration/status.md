@@ -170,7 +170,7 @@ M2a XONG · M1a, M1b, M2b đang chạy · gộp bằng: node .orchestration/merg
 - Giá EFS, FSx, Athena mỗi TB, VPC peering (trang giá không hiển thị số khi tải bằng curl); "tiết kiệm 90%" của EFS.
 - Thời gian restore EBS Snapshot Archive 24–72 giờ; spread placement group 7 instance mỗi AZ.
 
-### Mâu thuẫn với file D/X (chưa sửa, chờ quyết định)
+### Mâu thuẫn với file D/X (đã xử lý, xem mục "sửa D/X theo docs AWS" bên dưới; riêng S3 Express One Zone còn treo)
 - **Object S3 lớn nhất:** X5 §4 và 1.5 §5.2 ghi 5 TB; docs ghi 48,8 TiB. https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html
 - **Aurora storage:** X5 §5 và 1.5 §3.3 ghi 128 TiB; docs ghi tới 256 TiB theo engine. https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
 - **EBS chỉ nằm trong một AZ** (1.5, 4.3, X2, X3 §18, X4, X8, tổng quan D4): nay có Multi-AZ volume cho gp3 và io2; riêng 3.4 đã nhắc. https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
@@ -184,3 +184,9 @@ M2a XONG · M1a, M1b, M2b đang chạy · gộp bằng: node .orchestration/merg
 - `trainer/`: clone từ trainer SAA, đổi sang SAP-C03 (5 domain, 21 task, 75 câu/180 phút), bỏ toàn bộ ngân hàng câu SAA. 225 câu nạp từ `practice-exams/mock-0N-*` bằng `npm run import`.
 - Kiểm tra: typecheck sạch, unit test 446 đạt / 0 lỗi / 1 bỏ qua; agent báo thêm e2e 216 đạt / 0 lỗi / 2 bỏ qua và 39/39 bước trên Chromium. Chưa thử Safari, Firefox hay điện thoại qua LAN.
 - **Phát hiện, chưa sửa:** ở câu một đáp án, phương án đúng là phương án dài nhất trong 49/55 câu của đề 01 và 39/56 câu của đề 02 (đề 03: 22/56), nên có thể đoán đáp án theo độ dài.
+
+## 2026-12-23: sửa D/X theo docs AWS
+- Đã mở trang docs cho từng điểm rồi sửa: object S3 48,8 TiB; Aurora 256 TiB; EBS Multi-AZ volume; EventBridge Custom Event Bus có FIFO; read replica Oracle/SQL Server 15; Outposts server ngừng bán; SSE-C tắt mặc định; Memcached Serverless có snapshot; WAF gắn được Amplify Hosting và AgentCore Gateway. URL ở X5 §13 và ở mục mâu thuẫn phía trên.
+- File đã sửa: 1.1, 1.3, 1.4, 1.5, 2.2, 4.3, tổng quan D4, X2, X3, X4, X5, X8, tra-cuu/01.
+- Rà ba đề thi thử theo từ khoá của các điểm trên: không thấy câu nào có đáp án phụ thuộc số liệu cũ, không sửa đề.
+- Còn treo: thời gian lưu tối thiểu của S3 Express One Zone. Chưa sửa: 1.3 §5.1 ghi snapshot EBS trên Outpost đi về Region, thiếu lựa chọn local snapshot khi Outpost có S3 (https://docs.aws.amazon.com/ebs/latest/userguide/snapshots-outposts.html).

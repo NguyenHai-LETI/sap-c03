@@ -156,7 +156,7 @@ Kho image riêng: quét lỗ hổng, lifecycle policy, replication chéo Region 
 | **AWS Local Zones** | Compute và storage gần khu dân cư lớn, thuộc một Region mẹ | Trong phạm vi C03 |
 | **AWS Wavelength** | Compute trong mạng 5G của nhà mạng | *Ngoài phạm vi C03* |
 
-**Đọc sâu:** [1.3 §5.1](../D1-thiet-ke-kien-truc/1.3-hybrid-cloud.md#51-aws-outposts-rack-vs-server-thế-hệ-2) (đoạn chọn Outposts server ở đó cần đọc kèm trạng thái ngừng bán nêu trên).
+**Đọc sâu:** [1.3 §5.1](../D1-thiet-ke-kien-truc/1.3-hybrid-cloud.md#51-aws-outposts-rack-vs-server-thế-hệ-2).
 
 ## 10. Chỉ gặp như phương án nhiễu (ngoài phạm vi C03)
 

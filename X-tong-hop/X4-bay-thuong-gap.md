@@ -105,11 +105,11 @@ Các bẫy dưới đây xuất hiện ở từ hai file task trở lên, nên x
 | 60 | "**Read replica** để HA" | Bất đồng bộ, promote thủ công; HA tự động → Multi-AZ; standby Multi-AZ instance không đọc được (Multi-AZ DB cluster thì có) | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
 | 61 | "Global tables luôn cho **strong read** đa Region" | Mặc định MREC (eventual, last-writer-wins); strong cần **MRSC** (đúng 3 Region, không TTL/LSI/transactions) | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
 | 62 | "**DAX** cho strongly consistent read" | DAX chỉ tăng tốc eventually consistent read; strong read bỏ qua cache; ghi qua global tables bỏ qua DAX | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
-| 63 | "**Memcached** cho cache cần HA/persistence; ElastiCache thay DB chính" | Memcached không replication/backup; ElastiCache có thể mất ghi gần nhất → MemoryDB | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
+| 63 | "**Memcached** cho cache cần HA/persistence; ElastiCache thay DB chính" | Memcached không replication, bản node-based không backup; ElastiCache có thể mất ghi gần nhất → MemoryDB | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
 | 64 | "Chia sẻ cột/hàng bằng **bucket policy**; grant từng bảng cho từng account" | Cần Lake Formation (RAM + **LF-Tags**) và resource link ở account nhận | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
 | 65 | 🆕 "**Governed tables** cho ACID trên data lake" | Đã ngừng → Apache Iceberg (S3 Tables) | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
 | 66 | "Kinesis on-demand **vô hạn tức thì**; MSK Serverless với ACL/mTLS" | Chỉ ~2× đỉnh 30 ngày (hot key vẫn quá tải shard); MSK Serverless chỉ IAM auth | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
-| 67 | "S3 eventual consistency / phải random prefix; EBS dùng xuyên AZ" | Đã lỗi thời (strong consistency); EBS thuộc một AZ → EFS/FSx Multi-AZ hoặc replication tầng ứng dụng | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
+| 67 | "S3 eventual consistency / phải random prefix; EBS dùng xuyên AZ" | Đã lỗi thời (strong consistency); EBS mặc định thuộc một AZ, Multi-AZ volume chỉ là bản dự phòng → dùng chung nhiều AZ thì EFS/FSx Multi-AZ | [1.5 Bẫy](../D1-thiet-ke-kien-truc/1.5-du-lieu-luu-tru-database.md#bẫy-thường-gặp) |
 
 # 3. Domain 2 — Bảo mật và governance
 
