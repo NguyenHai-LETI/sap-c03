@@ -1,4 +1,4 @@
-// Ghép practice-exams/_parts/mock-0N{a,b}-* thành đề hoàn chỉnh + kiểm tra số câu / đáp án / phân bố.
+// Ghép practice-exams/_parts/mock-0N{a,b,c…}-* thành đề hoàn chỉnh + kiểm tra số câu / đáp án / phân bố.
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -8,13 +8,18 @@ const P = path.join(ROOT, 'practice-exams'), PARTS = path.join(P, '_parts');
 const rd = f => fs.readFileSync(path.join(PARTS, f), 'utf8').replace(/\r\n/g, '\n').trim();
 const DOM = n => n <= 19 ? 'D1' : n <= 38 ? 'D2' : n <= 49 ? 'D3' : n <= 60 ? 'D4' : 'D5';
 
-for (const id of ['01', '02']) {
-  const need = ['a', 'b'].flatMap(h => ['exam.md', 'answers.txt', 'giai-thich.md'].map(s => `mock-${id}${h}-${s}`));
+const partFiles = fs.existsSync(PARTS) ? fs.readdirSync(PARTS) : [];
+const ids = [...new Set(partFiles.map(f => f.match(/^mock-(\d+)[a-z]-/)?.[1]).filter(Boolean))].sort();
+if (!ids.length) console.log('Không có phần nào để ghép trong practice-exams/_parts/');
+for (const id of ids) {
+  const letters_ = [...new Set(partFiles.map(f => f.match(new RegExp(`^mock-${id}([a-z])-`))?.[1]).filter(Boolean))].sort();
+  const joinParts = (s, sep) => letters_.map(h => rd(`mock-${id}${h}-${s}`)).join(sep);
+  const need = letters_.flatMap(h => ['exam.md', 'answers.txt', 'giai-thich.md'].map(s => `mock-${id}${h}-${s}`));
   const missing = need.filter(f => !fs.existsSync(path.join(PARTS, f)));
   if (missing.length) { console.log(`mock-${id}: thiếu ${missing.join(', ')}`); continue; }
 
-  const exam = rd(`mock-${id}a-exam.md`) + '\n\n' + rd(`mock-${id}b-exam.md`);
-  const answers = (rd(`mock-${id}a-answers.txt`) + '\n' + rd(`mock-${id}b-answers.txt`)).split('\n').filter(l => l.trim());
+  const exam = joinParts('exam.md', '\n\n');
+  const answers = joinParts('answers.txt', '\n').split('\n').filter(l => l.trim());
   const qNums = [...exam.matchAll(/^\*\*(\d+)\.\*\*/gm)].map(m => +m[1]);
   const aMap = Object.fromEntries(answers.map(l => { const m = l.match(/^(\d+)_([A-F]+)/); return m ? [+m[1], m[2]] : [null, null]; }).filter(([k]) => k));
   const problems = [];
@@ -28,7 +33,7 @@ for (const id of ['01', '02']) {
   fs.writeFileSync(path.join(P, `mock-${id}-exam.md`), head + exam + '\n');
   fs.writeFileSync(path.join(P, `mock-${id}-answers.txt`), answers.join('\n') + '\n');
   const gHead = `# 📝 Giải thích — SAP-C03 Mock Exam ${id}\n\nĐề: [mock-${id}-exam.md](mock-${id}-exam.md). Mỗi câu ghi domain · task · skill được kiểm tra, vì sao đúng, vì sao từng phương án nhiễu sai, và link tới mục học tương ứng.\n\n---\n\n`;
-  fs.writeFileSync(path.join(P, `mock-${id}-giai-thich.md`), gHead + rd(`mock-${id}a-giai-thich.md`) + '\n\n' + rd(`mock-${id}b-giai-thich.md`) + '\n');
+  fs.writeFileSync(path.join(P, `mock-${id}-giai-thich.md`), gHead + joinParts('giai-thich.md', '\n\n') + '\n');
   const perDom = {}; qNums.forEach(n => perDom[DOM(n)] = (perDom[DOM(n)] || 0) + 1);
   console.log(`mock-${id}: ${qNums.length} câu · multi ${multi} · chữ cái ${JSON.stringify(letters)} · domain ${JSON.stringify(perDom)}${problems.length ? ' · VẤN ĐỀ: ' + problems.join('; ') : ' · OK'}`);
 }

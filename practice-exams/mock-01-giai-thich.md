@@ -6,8 +6,7 @@
 
 ### Câu 1 — Đáp án C
 
-**Domain/task/skill:** D1 · 1.1.1 (event-driven, idempotency, ordering, delivery guarantee)
-
+**Domain 1 · Task 1.1 · skill 1.1.1** (event-driven, idempotency, ordering, delivery guarantee)
 **Vì sao đúng:** Hai yêu cầu "thứ tự theo ví" và "song song giữa các ví" khớp đúng với `MessageGroupId` của SQS FIFO: thứ tự chỉ được đảm bảo trong từng message group, các group khác nhau chạy song song, nên dùng wallet ID (rất nhiều giá trị khác nhau) làm group ID. 8.000 msg/s vượt mức mặc định của FIFO (300 TPS/API/partition, 3.000 msg/s khi batch), vì vậy cần **high throughput mode**. Điểm bẫy là **cửa sổ dedup của FIFO chỉ 5 phút**, trong khi client retry tới 20 phút, nên consumer vẫn phải idempotent: ghi có điều kiện idempotency key vào DynamoDB (`attribute_not_exists`) trước khi áp dụng giao dịch.
 
 **Vì sao các phương án khác sai:**
@@ -21,8 +20,7 @@
 
 ### Câu 2 — Đáp án A
 
-**Domain/task/skill:** D1 · 1.1.3 (pipeline xử lý dữ liệu serverless)
-
+**Domain 1 · Task 1.1 · skill 1.1.3** (pipeline xử lý dữ liệu serverless)
 **Vì sao đúng:** Athena tính tiền theo dữ liệu quét, nên giải pháp là chuyển sang định dạng cột (Parquet) và phân vùng. Amazon Data Firehose làm đúng việc này **không cần code và không có cụm**: đọc trực tiếp từ Kinesis Data Streams, chuyển định dạng Parquet dựa trên bảng Glue Data Catalog, **dynamic partitioning** theo ngày/tựa game, ghi vào S3. Độ trễ vài phút (buffer) chấp nhận được theo đề.
 
 **Vì sao các phương án khác sai:**
@@ -36,8 +34,7 @@
 
 ### Câu 3 — Đáp án B, E
 
-**Domain/task/skill:** D1 · 1.1.5 (định tuyến sự kiện cross-account và cross-Region)
-
+**Domain 1 · Task 1.1 · skill 1.1.5** (định tuyến sự kiện cross-account và cross-Region)
 **Vì sao đúng:**
 - **B**: account nhận (Security) sửa **resource-based policy của event bus** để cho phép cả organization bằng điều kiện `aws:PrincipalOrgID`; không cần liệt kê account, account mới tự được phép.
 - **E**: mỗi account gửi tạo **rule có target là bus trung tâm** (kèm IAM role cho `events:PutEvents`), ở cả hai Region; đây là mô hình **hub-and-spoke**, mọi account gửi thẳng vào hub. Cross-Region được hỗ trợ bằng rule với target bus ở Region khác.
@@ -53,8 +50,7 @@
 
 ### Câu 4 — Đáp án D
 
-**Domain/task/skill:** D1 · 1.1.7 (service mesh, application networking)
-
+**Domain 1 · Task 1.1 · skill 1.1.7** (service mesh, application networking)
 **Vì sao đúng:** Yêu cầu then chốt: **đa compute** (Fargate, Lambda, EKS), **đa account**, **CIDR chồng lấn**, **auth theo IAM role**, **không sidecar**. Chỉ **Amazon VPC Lattice** thoả đồng thời: lớp application networking managed ở mặt phẳng mạng, hỗ trợ CIDR chồng lấn, chia sẻ service network qua **RAM**, auth policy IAM (SigV4) ở service network và từng service, log/metric tập trung.
 
 **Vì sao các phương án khác sai:**
@@ -68,8 +64,7 @@
 
 ### Câu 5 — Đáp án B
 
-**Domain/task/skill:** D1 · 1.1.9 (auto scaling cho serverless)
-
+**Domain 1 · Task 1.1 · skill 1.1.9** (auto scaling cho serverless)
 **Vì sao đúng:** **`MaximumConcurrency` trên event source mapping của SQS** (từ 2 đến 1.000) giới hạn số invocation đồng thời của riêng queue đó; message vượt giới hạn **ở lại trong queue** chứ không bị throttle rồi quay vòng. Đặt 40 là đúng con số database chịu được, không mất message, không cần thêm thành phần.
 
 **Vì sao các phương án khác sai:**
@@ -83,8 +78,7 @@
 
 ### Câu 6 — Đáp án A, C
 
-**Domain/task/skill:** D1 · 1.1.13 (multi-tenant, tenant isolation)
-
+**Domain 1 · Task 1.1 · skill 1.1.13** (multi-tenant, tenant isolation)
 **Vì sao đúng:** Đề đòi một lớp cô lập hoạt động **kể cả khi mã ứng dụng lọc sai**. "Xác thực/uỷ quyền không đồng nghĩa với cô lập", nên cần hai mắt xích:
 - **A**: tenant context phải đến từ nguồn tin cậy: trigger *pre token generation* đưa claim `tenant_id` vào token từ registry; backend chỉ tin token đã xác minh, không tin tham số client.
 - **C**: **IAM động**: sau khi biết tenant, `AssumeRole` với session tag/session policy để credential tạm chỉ được truy cập khoá có tiền tố của tenant (`dynamodb:LeadingKeys`). Dù code lỗi, IAM vẫn chặn truy cập chéo tenant.
@@ -100,8 +94,7 @@
 
 ### Câu 7 — Đáp án A
 
-**Domain/task/skill:** D1 · 1.2.1 (generative AI, multi-account/Region, Bedrock)
-
+**Domain 1 · Task 1.2 · skill 1.2.1** (generative AI, multi-account/Region, Bedrock)
 **Vì sao đúng:** Với **geographic inference profile** (ví dụ EU), request có thể được xử lý ở bất kỳ Region đích nào trong profile. Nếu **một** Region đích bị SCP chặn thì request thất bại dù các Region khác được phép. Cách đúng: dùng `GetInferenceProfile` để biết các Region đích, rồi cho phép đúng các Region EU đó trong SCP, vẫn chặn Region ngoài EU. Xử lý vẫn nằm trong EU, vẫn trả theo token on-demand.
 
 **Vì sao các phương án khác sai:**
@@ -115,8 +108,7 @@
 
 ### Câu 8 — Đáp án D
 
-**Domain/task/skill:** D1 · 1.2.3 (ML inference trên SageMaker AI)
-
+**Domain 1 · Task 1.2 · skill 1.2.3** (ML inference trên SageMaker AI)
 **Vì sao đúng:** **Asynchronous Inference** hợp cả bốn dữ kiện: payload lớn (tới 1 GB), thời gian xử lý dài (tới 1 giờ), chạy trên instance có GPU, và có thể **scale về 0** khi không có yêu cầu; kết quả ghi ra S3 và thông báo qua SNS. Trả tiền GPU chỉ khi có việc.
 
 **Vì sao các phương án khác sai:**
@@ -130,8 +122,7 @@
 
 ### Câu 9 — Đáp án C
 
-**Domain/task/skill:** D1 · 1.2.1 (Bedrock: chế độ dung lượng và giá)
-
+**Domain 1 · Task 1.2 · skill 1.2.1** (Bedrock: chế độ dung lượng và giá)
 **Vì sao đúng:** Khối lượng lớn, không cần realtime, hạn chót 24 giờ, chạy mỗi quý, không tuỳ biến model: đúng mẫu **batch inference** (JSONL từ S3, kết quả ra S3, bất đồng bộ, thông báo qua EventBridge). Mỗi job có hạn mức số record (mặc định 100.000, tăng được) nên 3 triệu hợp đồng phải chia thành nhiều job. Theo trang giá, với các model được hỗ trợ batch rẻ hơn on-demand khoảng 50%.
 
 **Vì sao các phương án khác sai:**
@@ -145,8 +136,7 @@
 
 ### Câu 10 — Đáp án B
 
-**Domain/task/skill:** D1 · 1.3.1 (hybrid connectivity có dự phòng)
-
+**Domain 1 · Task 1.3 · skill 1.3.1** (hybrid connectivity có dự phòng)
 **Vì sao đúng:** SLA 99,99% và "chịu mất cả location" = mô hình **maximum resiliency** của Direct Connect Resiliency Toolkit: ít nhất **4 kết nối** trên **từ 2 location trở lên**, mỗi location ít nhất 2 kết nối trên thiết bị riêng (1 kết nối mỗi location chỉ là mức high resiliency, SLA 99,9%). Vì có 35 VPC sau Transit Gateway, cần **transit VIF → Direct Connect gateway → TGW**. Đường dự phòng mã hoá: Site-to-Site VPN BGP vào cùng TGW quảng bá **cùng prefix**; TGW ưu tiên route từ DX, khi mọi DX mất thì route VPN tự xuất hiện, không cần thao tác tay.
 
 **Vì sao các phương án khác sai:**
@@ -160,8 +150,7 @@
 
 ### Câu 11 — Đáp án A
 
-**Domain/task/skill:** D1 · 1.3.3 (hiện đại hoá hệ thống legacy, Amazon MQ)
-
+**Domain 1 · Task 1.3 · skill 1.3.3** (hiện đại hoá hệ thống legacy, Amazon MQ)
 **Vì sao đúng:** Ràng buộc quyết định là **không đổi client library và định dạng message** với giao thức OpenWire/AMQP. **Amazon MQ for ActiveMQ** là broker managed giữ nguyên các giao thức chuẩn (JMS, AMQP, OpenWire…), có chế độ **active/standby đa AZ**. Trong giai đoạn chuyển tiếp, **network of brokers** nối broker on-prem với broker trên AWS qua DX/VPN để hai phía trao đổi message liên tục, rồi chuyển từng wave producer/consumer.
 
 **Vì sao các phương án khác sai:**
@@ -175,8 +164,7 @@
 
 ### Câu 12 — Đáp án C
 
-**Domain/task/skill:** D1 · 1.3.5 (hybrid compute: Outposts, Local Zones, EKS/ECS Anywhere)
-
+**Domain 1 · Task 1.3 · skill 1.3.5** (hybrid compute: Outposts, Local Zones, EKS/ECS Anywhere)
 **Vì sao đúng:** Các từ khoá: **AWS giao/lắp/vận hành phần cứng**, **dữ liệu và volume không được rời nhà máy**, **API EC2/EKS như trong Region**, **vẫn chạy khi mất đường WAN**. Đó là **Outposts rack**: EC2, EKS node, EBS nằm tại site, AWS vận hành phần cứng, control plane ở Region qua **service link**; khi mất service link, workload đang chạy vẫn chạy (chỉ không tạo/chỉnh tài nguyên mới).
 
 **Vì sao các phương án khác sai:**
@@ -190,8 +178,7 @@
 
 ### Câu 13 — Đáp án D
 
-**Domain/task/skill:** D1 · 1.4.1 (multi-VPC, TGW, phân đoạn)
-
+**Domain 1 · Task 1.4 · skill 1.4.1** (multi-VPC, TGW, phân đoạn)
 **Vì sao đúng:** **Route table của TGW là công cụ phân đoạn**: mỗi attachment *associate* với đúng một route table (quyết định nó nhìn thấy đích nào) và *propagate* route vào nhiều route table (quyết định ai học được route của nó). Tắt default association/propagation, tạo RT-Prod, RT-NonProd, RT-Shared. Spoke prod/non-prod chỉ thấy shared và on-prem (do shared và DX gateway propagate vào RT của chúng), không thấy nhau. VPC mới chỉ cần associate với RT môi trường và propagate vào RT-Shared nên ít thay đổi nhất.
 
 **Vì sao các phương án khác sai:**
@@ -205,8 +192,7 @@
 
 ### Câu 14 — Đáp án B
 
-**Domain/task/skill:** D1 · 1.4.3 (kiểm tra và lọc lưu lượng mạng)
-
+**Domain 1 · Task 1.4 · skill 1.4.3** (kiểm tra và lọc lưu lượng mạng)
 **Vì sao đúng:** Yêu cầu: firewall **stateful**, lọc theo **domain (TLS SNI)**, **IPS**, **không tự quản appliance hay inspection VPC**, chính sách tập trung. **AWS Network Firewall** có stateful domain-list rule group và managed rule group; từ 2025 có **network function attachment** nối thẳng vào TGW: AWS dựng tài nguyên, **tự bật appliance mode**, không cần VPC inspection. TGW phải được chia sẻ qua RAM nếu firewall ở account khác. Đây là mô hình ít vận hành nhất cho cả egress và east-west.
 
 **Vì sao các phương án khác sai:**
@@ -220,8 +206,7 @@
 
 ### Câu 15 — Đáp án A
 
-**Domain/task/skill:** D1 · 1.4.5 (định tuyến lưu lượng toàn cầu multi-Region)
-
+**Domain 1 · Task 1.4 · skill 1.4.5** (định tuyến lưu lượng toàn cầu multi-Region)
 **Vì sao đúng:** Ba ràng buộc loại trừ lẫn nhau: **IP tĩnh duy nhất cho allowlist**, **failover ≤ 1 phút không phụ thuộc DNS cache**, **nội dung động (không cache)**, giao thức TCP (REST + WebSocket). **Global Accelerator** cấp 2 địa chỉ anycast tĩnh, health check loại endpoint lỗi mà không qua DNS, đưa traffic vào edge gần nhất rồi đi trên backbone AWS tới ALB khoẻ mạnh; endpoint group theo Region.
 
 **Vì sao các phương án khác sai:**
@@ -235,8 +220,7 @@
 
 ### Câu 16 — Đáp án D
 
-**Domain/task/skill:** D1 · 1.5.1 (data lake và lakehouse, Iceberg)
-
+**Domain 1 · Task 1.5 · skill 1.5.1** (data lake và lakehouse, Iceberg)
 **Vì sao đúng:** Cần **upsert/xoá từng dòng** (CDC, quyền được xoá) mà không viết lại toàn bộ dữ liệu và **hết việc tự chạy compaction**. **Apache Iceberg** cho `MERGE/DELETE` ACID, snapshot isolation; **S3 Tables** (table bucket) làm **bảo trì tự động** (compaction, snapshot management, xoá file mồ côi) và tích hợp Glue Data Catalog/Lake Formation, Athena và Redshift đều đọc được.
 
 **Lưu ý:** `DELETE` mới chỉ xoá về mặt logic; dữ liệu cũ còn trong snapshot. S3 Tables mặc định giữ snapshot **120 giờ** (`MaximumSnapshotAge`) rồi giữ object noncurrent thêm **10 ngày** (`NoncurrentDays`), nên muốn đáp ứng hạn 72 giờ phải rút ngắn hai thiết lập này.
@@ -252,8 +236,7 @@
 
 ### Câu 17 — Đáp án A, D
 
-**Domain/task/skill:** D1 · 1.5.3 (chọn database theo workload)
-
+**Domain 1 · Task 1.5 · skill 1.5.3** (chọn database theo workload)
 **Vì sao đúng:**
 - **A**: truy cập theo khoá đã biết, độ trễ một chữ số ms, tải đột biến 100 lần, không muốn lập kế hoạch dung lượng → **DynamoDB on-demand** (serverless, tự co giãn). Lưu ý thực tế: on-demand đáp ứng tức thì tới **gấp đôi đỉnh trước đó**; vượt quá trong vòng 30 phút vẫn có thể bị throttle, nên trước đợt mở bán lớn có thể pre-warm bằng **warm throughput**.
 - **D**: phân tích có join, gần real-time, không ảnh hưởng store vận hành → **zero-ETL từ DynamoDB sang Redshift**: không tự dựng pipeline, đọc trên bản sao ở Redshift nên cô lập tải.
@@ -269,8 +252,7 @@
 
 ### Câu 18 — Đáp án C
 
-**Domain/task/skill:** D1 · 1.5.5 (kiến trúc lưu trữ theo mẫu truy cập)
-
+**Domain 1 · Task 1.5 · skill 1.5.5** (kiến trúc lưu trữ theo mẫu truy cập)
 **Vì sao đúng:** HPC/render, nhiều trăm node đọc song song thông lượng rất cao, độ trễ dưới ms, dữ liệu gốc ở S3, dùng tạm vài tuần → **FSx for Lustre**. Chế độ **scratch** (không nhân bản, rẻ nhất) là hợp lý vì S3 là nguồn sự thật; liên kết S3 (data repository association) tải file khi cần (lazy) và xuất kết quả về S3.
 
 **Vì sao các phương án khác sai:**
@@ -284,8 +266,7 @@
 
 ### Câu 19 — Đáp án C, E
 
-**Domain/task/skill:** D1 · 1.5.7 (data catalog và chia sẻ dữ liệu xuyên account)
-
+**Domain 1 · Task 1.5 · skill 1.5.7** (data catalog và chia sẻ dữ liệu xuyên account)
 **Vì sao đúng:**
 - **C**: **Lake Formation + LF-Tags (LF-TBAC)**: đăng ký S3 location, gắn thẻ `classification` lên database/bảng/cột (cột kế thừa từ bảng, ghi đè được), cấp quyền theo biểu thức thẻ cho account hoặc OU qua **RAM**. Quyền theo phân loại thay vì từng bảng, ẩn cột PII khác nhau mỗi bảng, **không copy dữ liệu**.
 - **E**: engine tích hợp (Athena) cần **resource link** trong catalog của account nhận; **data lake admin của account nhận** cấp lại quyền cho principal nội bộ, nên mỗi business unit tự quyết định ai được dùng.
@@ -301,8 +282,7 @@
 
 ### Câu 20 — Đáp án B
 
-**Domain/task/skill:** D2 · 2.1.1 (federation, IAM Identity Center, SCIM)
-
+**Domain 2 · Task 2.1 · skill 2.1.1** (federation, IAM Identity Center, SCIM)
 **Vì sao đúng:** Triệu chứng: user cũ vẫn đăng nhập được (SAML còn hoạt động) nhưng user/group mới và thay đổi **không được đồng bộ**, và sự cố xảy ra đúng **một năm** sau khi cấu hình. **Access token SCIM của Identity Center có hiệu lực 1 năm**; hết hạn thì provisioning dừng (AWS có nhắc từ 90 ngày trước). Cách xử lý: tạo token mới ở Identity Center và cập nhật trong cấu hình provisioning của Okta.
 
 **Vì sao các phương án khác sai:**
@@ -316,8 +296,7 @@
 
 ### Câu 21 — Đáp án C
 
-**Domain/task/skill:** D2 · 2.1.3 (least privilege, permissions boundary)
-
+**Domain 2 · Task 2.1 · skill 2.1.3** (least privilege, permissions boundary)
 **Vì sao đúng:** **Permissions boundary** là trần quyền của một role: quyền hiệu lực là giao của identity policy và boundary, nên dù gắn `AdministratorAccess` role vẫn không vượt baseline. Mẫu uỷ quyền an toàn: cho dev `iam:CreateRole`, `AttachRolePolicy`, `PutRolePolicy` **chỉ khi** điều kiện `iam:PermissionsBoundary` bằng ARN boundary đã duyệt, cộng **Deny** xoá boundary khỏi role và sửa chính boundary policy.
 
 **Vì sao các phương án khác sai:**
@@ -331,8 +310,7 @@
 
 ### Câu 22 — Đáp án B, D
 
-**Domain/task/skill:** D2 · 2.1.5 (workload identity hybrid, IAM Roles Anywhere)
-
+**Domain 2 · Task 2.1 · skill 2.1.5** (workload identity hybrid, IAM Roles Anywhere)
 **Vì sao đúng:** Server on-prem đã có chứng chỉ X.509 từ CA nội bộ, nên dùng **IAM Roles Anywhere**:
 - **B**: **trust anchor** tham chiếu chứng chỉ CA nội bộ; **profile** chọn role (kèm session policy nếu cần); trust policy của role tin `rolesanywhere.amazonaws.com` và nên thêm điều kiện theo thuộc tính chứng chỉ (CN/SAN thành principal tag).
 - **D**: trên server, `aws_signing_helper` làm `credential_process` cho SDK: ký request bằng private key, nhận credential tạm; source identity lấy từ CN nên CloudTrail biết từng server.
@@ -348,8 +326,7 @@
 
 ### Câu 23 — Đáp án A
 
-**Domain/task/skill:** D2 · 2.1.3 (ABAC, session tag)
-
+**Domain 2 · Task 2.1 · skill 2.1.3** (ABAC, session tag)
 **Vì sao đúng:** **ABAC**: Identity Center có **attributes for access control**, chuyển thuộc tính `Project` từ IdP thành session tag (`aws:PrincipalTag/Project`). Một permission set duy nhất dùng điều kiện `aws:ResourceTag/Project = ${aws:PrincipalTag/Project}`. Vì ABAC chỉ an toàn nếu chỉ người được phép mới đổi tag, thêm **Deny** hành động sửa tag `Project` (đặc biệt `TagResource`/`CreateTags`) để chặn tự leo thang.
 
 **Vì sao các phương án khác sai:**
@@ -363,8 +340,7 @@
 
 ### Câu 24 — Đáp án D
 
-**Domain/task/skill:** D2 · 2.2.1 (mã hoá at rest với customer managed key, cross-account)
-
+**Domain 2 · Task 2.2 · skill 2.2.1** (mã hoá at rest với customer managed key, cross-account)
 **Vì sao đúng:** Dùng CMK ở account khác cần **cả hai phía**: (1) **key policy** ở Account A cho phép principal/Account B; (2) **IAM policy** ở Account B cho phép action KMS trên **ARN đầy đủ** của key. Cấp cho đúng **role Glue** thay vì cả account root là cách giữ least privilege. Bucket policy chỉ lo quyền S3, không cấp quyền KMS.
 
 **Vì sao các phương án khác sai:**
@@ -378,8 +354,7 @@
 
 ### Câu 25 — Đáp án B
 
-**Domain/task/skill:** D2 · 2.2.3 (HSM chuyên dụng, CloudHSM)
-
+**Domain 2 · Task 2.2 · skill 2.2.3** (HSM chuyên dụng, CloudHSM)
 **Vì sao đúng:** "**Single-tenant**, FIPS 140-2/3 Level 3, **chỉ nhân sự công ty quản lý khoá và user HSM**, JCE" → **AWS CloudHSM** (hỗ trợ PKCS#11, JCE, OpenSSL, CNG; user HSM nằm ngoài IAM, AWS không nhìn thấy khoá). Chịu lỗi AZ → cluster có **từ 2 HSM trở lên ở các AZ khác nhau** (khoá tự đồng bộ giữa các HSM).
 
 **Vì sao các phương án khác sai:**
@@ -393,8 +368,7 @@
 
 ### Câu 26 — Đáp án C
 
-**Domain/task/skill:** D2 · 2.2.1 (customer managed key, multi-Region keys)
-
+**Domain 2 · Task 2.2 · skill 2.2.1** (customer managed key, multi-Region keys)
 **Vì sao đúng:** **Multi-Region key** là tập primary + replica có **cùng key ID (`mrk-`) và cùng key material**, dùng thay thế nhau: mã hoá ở Region A, giải mã ở Region B **mà không gọi KMS xuyên Region và không mã hoá lại**. Đây là đúng trường hợp phát huy của MRK: **client-side encryption** (AWS Encryption SDK, DynamoDB Encryption Client) và DR.
 
 Lưu ý: **không thể chuyển một single-Region key đang có thành multi-Region key**. Dữ liệu cũ muốn giải mã được ở us-west-2 phải được mã hoá lại dưới MRK (đề đã tách việc này thành dự án di chuyển riêng).
@@ -410,8 +384,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 27 — Đáp án A
 
-**Domain/task/skill:** D2 · 2.3.1 (cấu trúc tổ chức, landing zone, Account Factory)
-
+**Domain 2 · Task 2.3 · skill 2.3.1** (cấu trúc tổ chức, landing zone, Account Factory)
 **Vì sao đúng:** "Có sẵn organization 45 account", "guardrail + tự động hoá cấp account", "ít vận hành nhất", "không xây từ đầu" → **AWS Control Tower** (đăng ký OU và enroll account hiện có). "Yêu cầu **Terraform + Git + PR**, tuỳ biến sau khi tạo" → **Account Factory for Terraform (AFT)**: account request là file Terraform, `git push` kích hoạt tạo/tuỳ biến; AFT cần một AFT management account riêng.
 
 **Vì sao các phương án khác sai:**
@@ -425,8 +398,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 28 — Đáp án C, E
 
-**Domain/task/skill:** D2 · 2.3.3 (chia sẻ tài nguyên xuyên account, RAM, Transit Gateway)
-
+**Domain 2 · Task 2.3 · skill 2.3.3** (chia sẻ tài nguyên xuyên account, RAM, Transit Gateway)
 **Vì sao đúng:**
 - **C**: chỉ bật trusted access trong Organizations (`enable-aws-service-access`) là **chưa đủ**: management account phải chạy **`ram enable-sharing-with-aws-organization`** (tạo SLR `AWSServiceRoleForResourceAccessManager`). Chưa làm bước này thì RAM không cho chọn organization/OU làm principal.
 - **E**: sau đó, tạo resource share ở network account với principal là **ARN của OU hoặc organization** và tài nguyên là TGW. Trong cùng organization **không có invitation**, account mới vào OU tự có quyền.
@@ -442,8 +414,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 29 — Đáp án D
 
-**Domain/task/skill:** D2 · 2.3.5 (giám sát tuân thủ tự động: Config, conformance pack)
-
+**Domain 2 · Task 2.3 · skill 2.3.5** (giám sát tuân thủ tự động: Config, conformance pack)
 **Vì sao đúng:** **Phân biệt aggregator (xem) và organization conformance pack/rule (triển khai).** Ủy quyền Config cho account Security (delegated administrator) để tránh dùng management account; `PutOrganizationConformancePack` triển khai rule S3 (mã hoá, public access) kèm **remediation qua SSM Automation** cho mọi account (account mới vào tổ chức tự nhận), và **organization aggregator** cho góc nhìn tập trung. Ít vận hành nhất vì là cơ chế native.
 
 **Vì sao các phương án khác sai:**
@@ -457,8 +428,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 30 — Đáp án B, D
 
-**Domain/task/skill:** D2 · 2.3.1 (guardrails của Control Tower: preventive, detective, proactive)
-
+**Domain 2 · Task 2.3 · skill 2.3.1** (guardrails của Control Tower: preventive, detective, proactive)
 **Vì sao đúng:** Ba kiểu control theo **thời điểm tác động**:
 - **B**: **proactive control** (dựa trên **CloudFormation Hooks**) kiểm template **trước khi** tạo tài nguyên; vi phạm thì không provision: đúng yêu cầu (1).
 - **D**: **detective control** (AWS Config rule) đánh giá tài nguyên **đã tồn tại** và hiện kết quả non-compliant trên dashboard: đúng yêu cầu (2).
@@ -474,8 +444,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 31 — Đáp án B
 
-**Domain/task/skill:** D2 · 2.3.5 (Security Hub CSPM, quản trị tập trung)
-
+**Domain 2 · Task 2.3 · skill 2.3.5** (Security Hub CSPM, quản trị tập trung)
 **Vì sao đúng:** Chuẩn hiện hành: **delegated administrator** cho Security Hub CSPM, **cross-Region aggregation** gom finding/điểm bảo mật về home Region, và dùng **Security Hub CSPM policy (declarative policy) của Organizations** để bật dịch vụ, tiêu chuẩn (CIS), control cho cả tổ chức, kể cả account tạo sau. Config recording đã bật (CSPM cần Config vì phần lớn control chạy trên Config service-linked rule). Ít vận hành nhất.
 
 **Vì sao các phương án khác sai:**
@@ -489,8 +458,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 32 — Đáp án A, C, E
 
-**Domain/task/skill:** D2 · 2.4.1 (bảo vệ dữ liệu: mã hoá, kiểm soát truy cập, audit log)
-
+**Domain 2 · Task 2.4 · skill 2.4.1** (bảo vệ dữ liệu: mã hoá, kiểm soát truy cập, audit log)
 **Vì sao đúng:** Ba yêu cầu ứng với "ba chân" của data protection:
 - **A (encryption)**: **SSE-KMS với customer managed key** cho phép thấy từng lần dùng khoá trong CloudTrail và disable key ngay; key policy tách key administrator và key user.
 - **C (access control)**: **RCP** là trần quyền cho **tài nguyên**, áp cho mọi principal kể cả ngoài organization; mẫu Deny với `aws:PrincipalOrgID` (loại trừ service principal bằng `aws:PrincipalIsAWSService`) giữ vững ngay cả khi developer cấu hình sai bucket policy.
@@ -506,8 +474,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 33 — Đáp án C
 
-**Domain/task/skill:** D2 · 2.4.3 (audit trail cho workload chịu quy định, kể cả AI)
-
+**Domain 2 · Task 2.4 · skill 2.4.3** (audit trail cho workload chịu quy định, kể cả AI)
 **Vì sao đúng:** **Model invocation logging** là nguồn duy nhất chứa **prompt/response** và `identity.arn`, nhưng đích (S3 và/hoặc CloudWatch Logs) phải **cùng account và cùng Region** với cấu hình log. Mẫu chuẩn: bật log ở từng account/Region với đích S3 cùng account (SSE-KMS), rồi **S3 replication cùng Region** về bucket Log Archive có **Object Lock** (bất biến), lifecycle theo retention 7 năm. Gần như không cần code.
 
 **Vì sao các phương án khác sai:**
@@ -521,8 +488,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 34 — Đáp án A, C
 
-**Domain/task/skill:** D2 · 2.4.5 (thu thập bằng chứng tuân thủ và báo cáo)
-
+**Domain 2 · Task 2.4 · skill 2.4.5** (thu thập bằng chứng tuân thủ và báo cáo)
 **Vì sao đúng:** Bằng chứng có **hai nửa**:
 - **Phía AWS** (security *of* the cloud): **AWS Artifact**: tải báo cáo SOC 2; **BAA** được chấp nhận **cho cả organization từ management account**, phủ mọi account hiện tại và tương lai → **A**.
 - **Phía khách hàng** (security *in* the cloud): **organization conformance pack** dựa trên mẫu HIPAA + **Security Hub CSPM standards** cho bằng chứng cấu hình liên tục → **C**.
@@ -538,8 +504,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 35 — Đáp án A
 
-**Domain/task/skill:** D2 · 2.4.1 (bảo vệ dữ liệu: bất biến, mã hoá, kiểm soát truy cập)
-
+**Domain 2 · Task 2.4 · skill 2.4.1** (bảo vệ dữ liệu: bất biến, mã hoá, kiểm soát truy cập)
 **Vì sao đúng:** "Không ai, **kể cả root**, được sửa/xoá trong 7 năm" = **S3 Object Lock chế độ compliance** (cần versioning), không ai xoá được tới hết retention. "Customer managed key để audit" = **SSE-KMS với CMK**. "Chỉ truy cập từ VPC qua gateway endpoint" = bucket policy **Deny** khi request không đi qua endpoint (`aws:SourceVpce`/`aws:SourceVpc`) kết hợp endpoint policy; cần cẩn thận để không tự khoá mình.
 
 **Vì sao các phương án khác sai:**
@@ -553,8 +518,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 36 — Đáp án D
 
-**Domain/task/skill:** D2 · 2.5.1 (kiểm soát nội dung và tuân thủ cho GenAI, Bedrock Guardrails)
-
+**Domain 2 · Task 2.5 · skill 2.5.1** (kiểm soát nội dung và tuân thủ cho GenAI, Bedrock Guardrails)
 **Vì sao đúng:** Yêu cầu "mọi lời gọi ở 60 account, **không đổi code**, member **không được làm yếu**, ít vận hành nhất" → **organization-level enforcement bằng Amazon Bedrock policy** của AWS Organizations. Quy trình: tạo guardrail ở **mọi Region cần ép** (không dùng Automated Reasoning), tạo **version số** bất biến, gắn **resource-based policy** cho `bedrock:ApplyGuardrail`, cấp IAM cho role gọi model, bật policy type Bedrock, rồi gắn vào root/OU một policy khai báo **ARN:version của guardrail cho từng Region**. Kiểm tra bằng `DescribeEffectivePolicy`.
 
 **Vì sao các phương án khác sai:**
@@ -568,8 +532,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 37 — Đáp án B, E
 
-**Domain/task/skill:** D2 · 2.5.3 (giám sát của con người, quy trình phê duyệt)
-
+**Domain 2 · Task 2.5 · skill 2.5.3** (giám sát của con người, quy trình phê duyệt)
 **Vì sao đúng:**
 - **B**: **Step Functions Standard + `.waitForTaskToken`** tạm dừng bền vững tới 1 năm, không tốn compute lúc chờ; **HeartbeatSeconds/TimeoutSeconds** và `Catch States.Timeout` để *fail-closed* (từ chối chuyển tiền sau 72 giờ); lịch sử execution làm audit trail.
 - **E**: link phê duyệt phải **xác thực người duyệt** (IdP/Cognito) rồi gọi API/Lambda **trong cùng account với state machine** (task token chỉ gửi được từ cùng account) để `SendTaskSuccess/Failure`.
@@ -585,8 +548,7 @@ Lưu ý: **không thể chuyển một single-Region key đang có thành multi-
 
 ### Câu 38 — Đáp án C
 
-**Domain/task/skill:** D2 · 2.5.1 (Guardrails: PII mask và những chỗ không được che)
-
+**Domain 2 · Task 2.5 · skill 2.5.1** (Guardrails: PII mask và những chỗ không được che)
 **Vì sao đúng:** Mask/anonymize của Guardrails chỉ áp cho nội dung **gửi tới model và trả về từ model**. Trong **model invocation log**, trường `input` **luôn chứa request gốc chưa che**, bất kể guardrail có can thiệp. Vì phải giữ logging cho audit, hãy bảo vệ chính nơi lưu log: **CloudWatch Logs data protection policy** (phát hiện/che dữ liệu nhạy cảm), mã hoá bằng **customer managed KMS key**, kiểm soát truy cập chặt, và retention hợp lý.
 
 **Vì sao các phương án khác sai:**
