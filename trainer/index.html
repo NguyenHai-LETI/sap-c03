@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAP-C03 Trainer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      // dark by default; only an explicit "light" (sidebar button) switches — same rule as useTheme() in web/App.tsx
+      var t = 'dark';
+      try {
+        if (localStorage.getItem('trainer.theme') === 'light') t = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/web/main.tsx"></script>
+  </body>
+</html>

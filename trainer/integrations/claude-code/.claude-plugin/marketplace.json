@@ -1,0 +1,11 @@
+{
+  "name": "sap-trainer",
+  "owner": { "name": "SAP-C03 Trainer" },
+  "plugins": [
+    {
+      "name": "sap-trainer-micro",
+      "source": "./mod",
+      "description": "Câu hỏi nhanh SAP-C03 phía trên ô nhập khi Claude đang làm việc"
+    }
+  ]
+}

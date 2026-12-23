@@ -1,0 +1,380 @@
+# Sinh bởi "npm run import" từ raw/exam-guide/sap-c03-structure.json — không sửa tay.
+exam: SAP-C03
+title: AWS Certified Solutions Architect - Professional (SAP-C03)
+fetched: 2026-12-22
+sources:
+  - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html
+  - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html
+  - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html
+  - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html
+  - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html
+  - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-in-scope-services.html
+  - https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html
+response_types:
+  - "Multiple choice: one correct response and three incorrect responses (distractors)"
+  - "Multiple response: two or more correct responses out of five or more response options; all correct responses must be selected for credit"
+domains:
+  - id: design
+    title: "Content Domain 1: Architecture Design and Implementation Built for the Cloud"
+    weight: 25
+    tasks:
+      - id: "1.1"
+        title: Design architectures built for the cloud.
+        knowledge: []
+        skills:
+          - Design event-driven architectures that use appropriate messaging patterns such as idempotency, ordering, and delivery guarantees (for example, by using Amazon EventBridge, Amazon SQS FIFO queues and standard queues, Amazon SNS, Amazon Kinesis with partition keys).
+          - Design stateless applications that use externalized state management (for example, by using Amazon DynamoDB, Amazon S3, Amazon ElastiCache).
+          - Design serverless data processing and analysis pipelines (for example, by using Amazon Kinesis Data Streams, AWS Glue, Amazon Athena, AWS Lambda).
+          - Design multi-step workflows that have durable execution patterns (for example, by using AWS Step Functions, durable Lambda functions).
+          - Implement cross-account and cross-Region event routing patterns that use event buses and event forwarding.
+          - Design container orchestration for microservices by using managed services (for example, Amazon EKS, Amazon ECS, AWS Fargate).
+          - Design service mesh architectures that facilitate microservice communication and observability (for example, by using Amazon VPC Lattice, Amazon ECS Service Connect).
+          - Manage container images by configuring security scans and lifecycle policies (for example, by using Amazon ECR).
+          - Design auto scaling patterns for serverless and containerized workloads (for example, by using Lambda concurrency, Horizontal Pod Autoscaler, Cluster Autoscaler, Amazon ECS service auto scaling, AWS Application Auto Scaling).
+          - Design ingress patterns and optimize resources for specific usage patterns (for example, Application Load Balancer, Network Load Balancer, AWS Load Balancer Controller, Amazon API Gateway).
+          - Design edge architectures to meet latency requirements (for example, by using Amazon CloudFront Functions, Lambda@Edge).
+          - Design architectures that support real-time data processing by using WebSocket and publish-subscribe patterns (for example, by using API Gateway WebSocket APIs).
+          - Design multi-tenant architectures that use tenant isolation patterns (for example, siloed or pooled resources, Amazon Cognito tenant context, row-level security, tenant-specific encryption).
+      - id: "1.2"
+        title: Integrate AI and ML services into architectures.
+        knowledge: []
+        skills:
+          - Design generative AI integrations for applications, including for multi-account deployment patterns (for example, by using Amazon Bedrock).
+          - Design AI agent architectures that integrate with tools (for example, by using Amazon Bedrock AgentCore, Amazon Bedrock Knowledge Bases).
+          - Design ML inference architectures (for example, Amazon SageMaker AI endpoints).
+          - Design RAG architectures, including ingestion and retrieval strategies (for example, Amazon Bedrock knowledge bases that use vector stores).
+      - id: "1.3"
+        title: Design hybrid cloud integration patterns.
+        knowledge: []
+        skills:
+          - Design hybrid connectivity that provides redundancy and failover capabilities (for example, by using AWS Direct Connect, AWS VPN, AWS Transit Gateway).
+          - Design data synchronization strategies for hybrid workloads (for example, by using AWS DataSync, AWS Storage Gateway, AWS Transfer Family).
+          - Design integration patterns to modernize legacy systems by using data transformations (for example, by using API Gateway, Lambda, Amazon MQ).
+          - Design DNS solutions for hybrid environments (for example, by using Amazon Route 53 Resolver endpoints, Route 53 private hosted zones, split-horizon DNS, conditional forwarding).
+          - Design hybrid compute patterns (for example, by using Amazon EKS Anywhere, Amazon ECS Anywhere, AWS Outposts, AWS Local Zones).
+      - id: "1.4"
+        title: Design network architectures.
+        knowledge: []
+        skills:
+          - Design multi-VPC architectures that provide hybrid and multi-account connectivity (for example, VPC peering, AWS PrivateLink).
+          - Design VPC architectures by using subnet strategies, IP address management, and network segmentation (for example, by using Amazon VPC IP Address Manager [IPAM], public and private subnets).
+          - Design network security architectures that include traffic inspection, traffic filtering, and application layer protection (for example, by using AWS Network Firewall, AWS WAF, Gateway Load Balancers, security groups, network ACLs, VPC Flow Logs).
+          - Design IPv6 adoption and dual-stack migration strategies.
+          - Design global traffic routing strategies for multi-Region applications (for example, by using Route 53 routing policies, AWS Global Accelerator).
+      - id: "1.5"
+        title: Design data, storage, and database architectures.
+        knowledge: []
+        skills:
+          - Design data lake and lakehouse architectures (for example, by using Amazon S3, AWS Lake Formation, Amazon Redshift Spectrum, Apache Iceberg).
+          - Design real-time and batch analytics pipelines (for example, by using Amazon EMR, Amazon Redshift, Amazon Managed Streaming for Apache Kafka [Amazon MSK], Amazon AppFlow).
+          - Select appropriate database services based on workload requirements such as access patterns, consistency needs, and scalability (for example, Amazon RDS, Amazon Aurora, Amazon DynamoDB, Amazon Redshift).
+          - Design database scaling solutions to provide high availability (for example, by using read replicas, Amazon Aurora Global Database, Amazon DynamoDB global tables, Amazon RDS Multi-AZ deployments).
+          - Design storage architectures based on access patterns and performance requirements (for example, by using Amazon S3, Amazon EBS, Amazon EFS, Amazon FSx).
+          - Design data caching strategies to optimize performance (for example, by using ElastiCache, DynamoDB Accelerator [DAX]).
+          - Design data cataloging and cross-account data sharing patterns (for example, AWS Glue Data Catalog, Lake Formation, AWS Clean Rooms).
+  - id: secure
+    title: "Content Domain 2: Security, Compliance, and Governance"
+    weight: 25
+    tasks:
+      - id: "2.1"
+        title: Design identity security architectures.
+        knowledge: []
+        skills:
+          - Implement identity federation by using standard protocols (for example, AWS IAM Identity Center, SAML 2.0, OpenID Connect, System for Cross-domain Identity Management [SCIM]).
+          - Design application authentication and authorization solutions (for example, by using Amazon Cognito user pools, identity pools, OAuth 2.0, Amazon EKS Pod Identity).
+          - Design least-privilege access controls such as cross-account access and temporary credentials (for example, by using IAM roles, IAM policies, permissions boundaries, external IDs, session policies, attribute-based access control [ABAC]).
+          - Design data perimeter controls and external access validation solutions (for example, by using AWS Identity and Access Management Access Analyzer, VPC endpoint policies, AWS Verified Access).
+          - Design workload identities for hybrid and multi-cloud environments (for example, by using IAM Roles Anywhere).
+      - id: "2.2"
+        title: Design solutions to implement encryption and key management strategies.
+        knowledge: []
+        skills:
+          - Implement encryption at rest by using customer managed keys and automatic key rotation (for example, by using AWS KMS).
+          - Implement encryption in transit by using certificate management (for example, TLS 1.3, AWS Certificate Manager [ACM], AWS Private CA).
+          - Implement dedicated hardware security modules to comply with regulations (for example, AWS CloudHSM).
+          - Design post-quantum cryptography strategies (for example, by using AWS KMS with Module-Lattice Digital Signature Algorithm [ML-DSA], Module-Lattice-Based Key-Encapsulation Mechanism [ML-KEM]).
+      - id: "2.3"
+        title: Design multi-account governance and compliance solutions.
+        knowledge: []
+        skills:
+          - Design organizational structures that include features such as guardrails, landing zones, and automated account provisioning (for example, by using AWS Organizations, OUs, AWS Control Tower, AWS Control Tower Account Factory).
+          - Implement centralized logging and configuration management solutions, including solutions for AI model invocations and responses (for example, by using AWS CloudTrail organization trails, AWS Config aggregation, AWS GuardDuty, Amazon Security Lake, AWS Security Hub, Amazon CloudWatch Logs).
+          - Configure cross-account resource sharing (for example, AWS Resource Access Manager [AWS RAM], AWS Transit Gateway).
+          - Design policy enforcement by using SCPs and RCPs.
+          - Implement automated compliance monitoring (for example, by using AWS Config rules, AWS Security Hub CSPM).
+          - Configure automated vulnerability scanning and patch management (for example, by using Amazon Inspector, AWS Systems Manager Patch Manager).
+      - id: "2.4"
+        title: Design architectures to meet compliance requirements.
+        knowledge: []
+        skills:
+          - Design architectures to meet data protection requirements (for example, by implementing encryption, access controls, audit logging).
+          - Design solutions to meet regulatory requirements such as data sovereignty controls.
+          - Implement audit trail management for regulated workloads, including for AI services.
+          - Design data residency controls such as AWS Region-specific deployments and transfer restrictions.
+          - Implement compliance evidence collection and reporting solutions (for example, by using AWS Artifact).
+          - Implement risk assessment solutions for cloud architectures such as threat modeling and mitigation strategies.
+      - id: "2.5"
+        title: Design security and responsible AI controls.
+        knowledge: []
+        skills:
+          - Implement content filtering and compliance controls for generative AI services (for example, by using Amazon Bedrock Guardrails).
+          - Implement access controls for generative and agentic AI applications (for example, by using Amazon Bedrock AgentCore Identity).
+          - Design human oversight workflows that include approval mechanisms for AI operations (for example, by using AWS Step Functions).
+  - id: cost
+    title: "Content Domain 3: Cost-Optimized Architecture Design"
+    weight: 15
+    tasks:
+      - id: "3.1"
+        title: Design architectures based on AWS pricing models.
+        knowledge: []
+        skills:
+          - Select appropriate purchase options based on usage patterns, including commitment-based and capacity-based options (for example, provisioned capacity, Reserved Instances, AWS Savings Plans, Spot Instances, On-Demand Instances).
+          - Design cost-optimized architectures to meet workload requirements (for example, by using Graviton-based instances, AWS Step Functions Standard Workflows or Express Workflows, AWS Lambda functions).
+          - Implement rightsizing and scaling strategies based on performance metrics (for example, by using AWS Compute Optimizer, scheduled scaling, target tracking policies, AWS Fargate Spot).
+          - Optimize costs for AI/ML workloads by selecting the appropriate service tier, implementing batching strategies, and designing caching patterns (for example, by using Amazon Bedrock, Amazon SageMaker AI).
+      - id: "3.2"
+        title: Optimize data transfer and network costs.
+        knowledge: []
+        skills:
+          - Design content delivery architectures, origin selection strategies, caching strategies, and failover patterns (for example, by using Amazon CloudFront, Amazon CloudFront Origin Shield).
+          - Optimize data transfer costs by using strategies such as private connectivity, Regional traffic patterns, and inter-Availability Zone/inter-Region strategies (for example, by using VPC endpoints, NAT gateways, Availability Zone-aware architectures).
+          - Configure cost-aware, multi-Region data replication (for example, by using Amazon S3 Cross-Region Replication, Amazon DynamoDB global tables).
+          - Design cost-effective network architectures (for example, by using AWS Transit Gateway data processing charges, AWS PrivateLink pricing models).
+          - Optimize data transfer costs for AI/ML workloads by using strategies such as cross-Region inference routing.
+      - id: "3.3"
+        title: Design cost allocation and visibility solutions.
+        knowledge: []
+        skills:
+          - Design tagging strategies for cost allocation (for example, by using tags for business units, projects, and environments).
+          - Configure cost reporting and analytics solutions that use detailed billing data (for example, by using AWS Cost Explorer, AWS Cost and Usage Reports).
+          - Implement policy-based tagging enforcement for cost allocation (for example, by using SCPs, AWS Config rules, tag policies).
+          - Implement chargeback and showback capabilities for cost allocation (for example, by using cost categories, split cost allocation, token usage monitoring for Amazon Bedrock).
+          - Configure cost monitoring and alerting solutions that include budget thresholds and anomaly detection (for example, by using AWS Budgets, AWS Cost Anomaly Detection).
+      - id: "3.4"
+        title: Optimize storage and database costs.
+        knowledge: []
+        skills:
+          - Implement intelligent storage tiering and lifecycle policies (for example, by using Amazon S3 Intelligent-Tiering, S3 Lifecycle policies, S3 Glacier storage classes, Amazon EFS lifecycle policies).
+          - Optimize block storage costs by selecting appropriate volume types and provisioning appropriate input/output operations per second (IOPS) (for example, Amazon EBS gp3 volumes, EBS gp2 volumes, Provisioned IOPS).
+          - Optimize database costs by selecting appropriate capacity modes and reserved capacity (for example, DynamoDB capacity modes, Amazon RDS reserved DB instances, Amazon Aurora serverless, Aurora I/O-Optimized, Database Savings Plans).
+          - Implement backup and disaster recovery mechanisms that use cost-optimized retention policies (for example, by using AWS Backup, Amazon Data Lifecycle Manager).
+          - Design cost-effective observability solutions that include features such as log filtering, metric aggregation, and retention optimization.
+  - id: resilient
+    title: "Content Domain 4: Resilience, Migration, and Business Continuity"
+    weight: 15
+    tasks:
+      - id: "4.1"
+        title: Design migration strategies by using AWS frameworks.
+        knowledge: []
+        skills:
+          - Design discovery and portfolio assessment solutions to map dependencies and plan migration waves.
+          - Implement rehosting strategies (for example, by using AWS Transform MGN [previously known as AWS Application Migration Service], AWS Transform).
+          - Design database and data migration strategies (for example, by using AWS Database Migration Service, AWS DataSync).
+          - Design replatforming strategies that use managed services to reduce operational overhead (for example, Amazon RDS, Amazon Aurora, Amazon ECS, AWS Lambda).
+          - Implement refactor strategies such as microservices decomposition, serverless adoption, and incremental modernization patterns (for example, strangler fig pattern).
+          - Modernize legacy workloads, including mainframes, applications, and databases.
+      - id: "4.2"
+        title: Design disaster recovery architectures.
+        knowledge: []
+        skills:
+          - Design disaster recovery solutions to meet business requirements (for example, RTO, RPO, costs).
+          - Configure continuous replication to recover quickly from incidents (for example, by using AWS Elastic Disaster Recovery).
+          - Establish disaster recovery assessment and recovery procedures (for example, by using AWS Resilience Hub, AWS Systems Manager runbooks).
+          - Implement multi-Region disaster recovery solutions that include features such as data replication and failover (for example, by using Amazon Route 53 health checks, AWS Global Accelerator, Amazon Application Recovery Controller).
+          - Establish disaster recovery testing and validation procedures (for example, by using AWS Resilience Hub).
+          - Implement multi-cluster container strategies to provide high availability and disaster recovery (for example, by using Amazon EKS, Amazon ECS).
+      - id: "4.3"
+        title: Design solutions to meet business continuity and resiliency requirements.
+        knowledge: []
+        skills:
+          - Configure centralized backup governance and cross-account backup policies (for example, by using AWS Backup).
+          - Design failover tests and measure recovery times (for example, by using AWS Fault Injection Service, Amazon Route 53 health checks).
+          - Design technically resilient architectures that have features such as redundancy, fault tolerance, and self-healing capabilities.
+          - Protect data against ransomware and accidental deletion (for example, by using Amazon S3 Object Lock, Amazon EBS snapshot lock, AWS Backup Vault Lock).
+          - Implement chaos engineering with controlled failure scenarios (for example, by using AWS Fault Injection Service experiment templates, steady-state hypotheses).
+  - id: operations
+    title: "Content Domain 5: Operational Excellence and Automation"
+    weight: 20
+    tasks:
+      - id: "5.1"
+        title: Design infrastructure as code.
+        knowledge: []
+        skills:
+          - Implement infrastructure as code by using declarative and imperative approaches (for example, AWS CloudFormation, AWS CDK).
+          - Design policy as code to perform proactive validation, enforcement, and drift remediation (for example, by using AWS CloudFormation Hooks, AWS CDK aspects, AWS Config rules, SCPs).
+          - Manage secrets in infrastructure code (for example, by using AWS Secrets Manager, AWS Systems Manager Parameter Store).
+          - Design multi-account and multi-Region infrastructure deployments (for example, by using CloudFormation StackSets).
+      - id: "5.2"
+        title: Design CI/CD and DevSecOps pipelines.
+        knowledge: []
+        skills:
+          - Design CI/CD solutions to orchestrate automated build and deployment pipelines (for example, by using AWS CodePipeline, AWS CodeBuild, AWS CodeDeploy, AWS CodeCommit).
+          - Implement security scanning in pipelines to assess vulnerabilities and sign artifacts (for example, by using Amazon Inspector, Amazon ECR image scanning).
+          - Configure multi-account and multi-Region deployment pipelines that include features such as role delegation and artifact promotion (for example, by using CodePipeline cross-account deployments).
+          - Evaluate AI/ML applications and validate outputs (for example, by using Amazon Bedrock Evaluations).
+          - Implement deployment strategies that provide rollback capabilities (for example, blue/green, canary, rolling deployments).
+      - id: "5.3"
+        title: Design observability and monitoring solutions.
+        knowledge: []
+        skills:
+          - Implement observability by collecting metrics, logs, and distributed tracing by using standardized instrumentation (for example, by using Amazon CloudWatch, AWS X-Ray, AWS Distro for OpenTelemetry).
+          - Implement monitoring for containerized applications (for example, by using Amazon ECS, Amazon EKS with Container Insights).
+          - Implement multi-account log aggregation with cross-account subscriptions and centralized archives (for example, by using Amazon CloudWatch Logs subscriptions, Amazon S3 archival storage tiers).
+          - Configure alerting solutions (for example, by using CloudWatch alarms, Amazon SNS, AWS Systems Manager).
+          - Monitor metrics for AI/ML workloads, including model performance, AI agent performance, inference latency, and model drift.
+          - Design monitoring solutions for the user experience by using strategies such as synthetic transactions and real user monitoring (for example, by using Amazon CloudWatch Synthetics, Amazon CloudWatch RUM).
+          - Design service-level objectives (SLOs) that have measurable indicators and alerts (for example, by using CloudWatch, CloudWatch Application Signals).
+      - id: "5.4"
+        title: Design operational automation and resilient systems.
+        knowledge: []
+        skills:
+          - Implement health monitoring, capacity planning, and operational responses (for example, by using CloudWatch alarms, Amazon EventBridge, AWS Systems Manager, Service Quotas).
+          - Configure controlled remediation solutions that have safety constraints (for example, circuit breakers, rate limits, bulkhead patterns, retry patterns with exponential backoff).
+          - Configure auto scaling policies that are based on metrics and scheduled scaling policies (for example, target tracking scaling, predictive scaling for Auto Scaling groups).
+          - Design automated failure recovery solutions that use health checks and replacement strategies (for example, by using Auto Scaling health checks, Amazon ECS task replacement, AWS Lambda retry policies).
+          - Configure automated runbooks and incident response procedures for operational tasks such as patching, remediation, and scaling.
+in_scope:
+  Analytics:
+    - Amazon AppFlow
+    - Amazon Athena
+    - Amazon EMR
+    - Amazon Kinesis Data Streams
+    - Amazon Managed Streaming for Apache Kafka (Amazon MSK)
+    - Amazon OpenSearch Service
+    - Amazon QuickSight
+    - Amazon Redshift
+    - AWS Clean Rooms
+    - AWS Glue
+    - AWS Lake Formation
+  Application Integration:
+    - Amazon EventBridge
+    - Amazon MQ
+    - Amazon SNS
+    - Amazon SQS
+    - AWS Step Functions
+  Cloud Financial Management:
+    - AWS Budgets
+    - AWS Cost and Usage Report
+    - AWS Cost Categories
+    - AWS Cost Explorer
+    - Reserved Instances
+    - Savings Plans
+  Compute:
+    - Amazon EC2
+    - AWS Application Auto Scaling
+    - AWS Elastic Beanstalk
+    - AWS Fargate
+    - AWS Lambda
+    - AWS Local Zones
+    - AWS Outposts
+  Containers:
+    - Amazon ECR
+    - Amazon ECS
+    - Amazon EKS
+  Database:
+    - Amazon Aurora
+    - Amazon DocumentDB
+    - Amazon DynamoDB
+    - Amazon ElastiCache
+    - Amazon Keyspaces
+    - Amazon MemoryDB
+    - Amazon Neptune
+    - Amazon RDS
+    - Amazon Timestream
+  Developer Tools:
+    - AWS CDK
+    - AWS CloudFormation
+    - AWS CodeBuild
+    - AWS CodeCommit
+    - AWS CodeDeploy
+    - AWS CodePipeline
+    - AWS Distro for OpenTelemetry
+    - AWS X-Ray
+  Machine Learning and Artificial Intelligence:
+    - Amazon Bedrock
+    - Amazon SageMaker AI
+  Management and Governance:
+    - Amazon CloudWatch
+    - AWS CloudTrail
+    - AWS Compute Optimizer
+    - AWS Config
+    - AWS Control Tower
+    - AWS Organizations
+    - AWS Resilience Hub
+    - AWS Resource Access Manager (AWS RAM)
+    - Service Quotas
+    - AWS Systems Manager
+  Migration and Transfer:
+    - AWS Transform MGN (previously known as AWS Application Migration Service)
+    - AWS Data Transfer Terminal
+    - AWS DMS
+    - AWS DataSync
+    - AWS SCT
+    - AWS Storage Gateway
+    - AWS Transfer Family
+    - AWS Transform
+  Networking and Content Delivery:
+    - Amazon API Gateway
+    - Amazon CloudFront
+    - Amazon Route 53
+    - Amazon VPC
+    - Amazon VPC Lattice
+    - AWS Cloud WAN
+    - AWS Direct Connect
+    - AWS Global Accelerator
+    - AWS Network Firewall
+    - AWS PrivateLink
+    - AWS Transit Gateway
+    - AWS VPN
+    - Elastic Load Balancing (ELB)
+  Security, Identity, and Compliance:
+    - Amazon Cognito
+    - Amazon GuardDuty
+    - Amazon Inspector
+    - Amazon Security Lake
+    - Amazon Verified Permissions
+    - AWS Certificate Manager (ACM)
+    - AWS CloudHSM
+    - AWS Directory Service
+    - IAM
+    - AWS KMS
+    - AWS Secrets Manager
+    - AWS Security Hub
+    - AWS Shield
+    - AWS Verified Access
+    - AWS WAF
+  Storage:
+    - Amazon Data Lifecycle Manager
+    - Amazon EBS
+    - Amazon EFS
+    - Amazon FSx
+    - Amazon S3
+    - AWS Backup
+    - AWS Elastic Disaster Recovery
+  Testing and Resilience:
+    - AWS Fault Injection Service
+out_of_scope:
+  Blockchain:
+    - Amazon Managed Blockchain (AMB)
+  Compute:
+    - Amazon Lightsail
+  Databases:
+    - Amazon RDS Custom for Oracle
+  Frontend Web and Mobile Services:
+    - AWS Device Farm
+  Game Tech:
+    - Amazon GameLift
+  Machine Learning (ML) and Artificial Intelligence (AI):
+    - Amazon Comprehend Medical
+    - Amazon Transcribe Medical
+    - AWS DeepComposer
+    - AWS DeepRacer
+  Media:
+    - Amazon Interactive Video Service (Amazon IVS)
+    - AWS Elemental MediaConvert
+    - AWS Elemental MediaLive
+  Quantum Technologies:
+    - Amazon Braket
+  Satellite:
+    - AWS Ground Station

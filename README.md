@@ -26,6 +26,10 @@ Mục lục đầy đủ, số dòng, số câu luyện và độ phủ skill c�
 | [tra-cuu/](tra-cuu/README.md) | Tra cứu nhanh từng dịch vụ: bảng A–Z, khi nào dùng, giới hạn, bẫy, link sang phần đọc sâu; kèm bảng kiến thức SAA cũ cần sửa | — |
 | [practice-exams/](practice-exams/) | Đề thi thử 75 câu, chia theo trọng số C03, tự viết, có giải thích tiếng Việt: [mock-01](practice-exams/mock-01-exam.md) · [mock-02](practice-exams/mock-02-exam.md) · [mock-03](practice-exams/mock-03-exam.md). Độ phủ theo skill: [do-phu-skill.md](practice-exams/do-phu-skill.md) | — |
 
+### App luyện thi
+
+`trainer/` là app chạy trên máy, nạp sẵn 225 câu của ba đề thi thử: `cd trainer && ./start.sh`, rồi mở http://localhost:3013 (cần Node ≥ 22.18). Sau khi sửa hoặc thêm đề, chạy `npm run import`. Chi tiết: [trainer/README.md](trainer/README.md).
+
 ### Khuôn mỗi file task
 
 ```

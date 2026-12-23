@@ -1,0 +1,32 @@
+node_modules/
+dist/
+.DS_Store
+
+# learning progress and personal data — never commit
+results/*
+!results/.gitkeep
+bank/issues.md
+bank/ratings.md
+bank/verify.md
+coach/runs/
+coach/plans/*
+!coach/plans/.gitkeep
+coach/patches/
+coach/reviews/
+coach/research/
+coach/notebook/
+coach/qa/
+coach/enrich/
+coach/learner-profile.md
+coach/snapshot.md
+coach/.lock
+inbox/*
+!inbox/README.md
+
+# rebuildable caches and per-machine secrets (LAN access token, certificates)
+.cache/
+.local/
+.env
+.env.*
+*.pem
+*.key

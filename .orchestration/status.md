@@ -179,3 +179,8 @@ M2a XONG · M1a, M1b, M2b đang chạy · gộp bằng: node .orchestration/merg
 - **Outposts server** (1.3 §5.1) vẫn được khuyên cho điểm nhỏ: AWS đã ngừng bán. https://docs.aws.amazon.com/outposts/latest/server-userguide/what-is-outposts.html
 - **S3 Express One Zone lưu tối thiểu 1 giờ** (3.4, X3 §19, X5, X7): bảng storage class hiện ghi "None"; trang giá không nêu. Chưa dứt điểm. https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
 - **Thiếu sắc thái:** SSE-C tắt mặc định với bucket mới (2.2); Memcached serverless có snapshot (X3 §16); WAF gắn được thêm AgentCore Gateway và Amplify (1.4, X3 §5).
+
+## 2026-12-23: đợt 4, app luyện thi
+- `trainer/`: clone từ trainer SAA, đổi sang SAP-C03 (5 domain, 21 task, 75 câu/180 phút), bỏ toàn bộ ngân hàng câu SAA. 225 câu nạp từ `practice-exams/mock-0N-*` bằng `npm run import`.
+- Kiểm tra: typecheck sạch, unit test 446 đạt / 0 lỗi / 1 bỏ qua; agent báo thêm e2e 216 đạt / 0 lỗi / 2 bỏ qua và 39/39 bước trên Chromium. Chưa thử Safari, Firefox hay điện thoại qua LAN.
+- **Phát hiện, chưa sửa:** ở câu một đáp án, phương án đúng là phương án dài nhất trong 49/55 câu của đề 01 và 39/56 câu của đề 02 (đề 03: 22/56), nên có thể đoán đáp án theo độ dài.
