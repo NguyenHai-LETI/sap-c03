@@ -50,7 +50,7 @@ npm run import      # practice-exams/mock-NN-{exam.md, answers.txt, giai-thich.m
 
 Web Service, Root Directory `trainer`, Build `npm ci && npm run build`, Start `npm start`. Biến môi trường:
 
-- `TRAINER_PASSWORD` (bắt buộc, từ 12 ký tự): mật khẩu vào app. Chưa đặt thì app khoá hoàn toàn. Đổi mật khẩu = đăng xuất mọi thiết bị.
+- `TRAINER_PASSWORD` (bắt buộc, từ 8 ký tự): mật khẩu vào app. Chưa đặt thì app khoá hoàn toàn. Đổi mật khẩu = đăng xuất mọi thiết bị.
 - `NODE_VERSION` = `24`. `PORT` và `RENDER` do Render tự đặt; nền tảng khác thì thêm `TRAINER_HOSTED=1`.
 
 Trên đó chỉ luyện tập được (không AI, đồng bộ, cài đặt). Gói Free không có ổ đĩa: `results/` mất mỗi lần app ngủ, khởi động lại

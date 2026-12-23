@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import type http from 'node:http';
 
 export const HOSTED = process.env.RENDER === 'true' || process.env.TRAINER_HOSTED === '1';
-export const MIN_PASSWORD = 12;
+export const MIN_PASSWORD = 8;
 const COOKIE = 'trainer_session';
 const SESSION_S = 30 * 86_400;
 const MAX_FAILURES = 10; // wrong passwords per window, all clients together (a proxy header could be forged)
