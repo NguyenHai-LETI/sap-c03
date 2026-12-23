@@ -1,0 +1,795 @@
+{
+  "exam": {
+    "code": "SAP-C02",
+    "name": "AWS Certified Solutions Architect - Professional",
+    "level": "Professional",
+    "questions_scored": 65,
+    "questions_unscored": 10,
+    "questions": 75,
+    "minutes": 180,
+    "minutes_source": "NOT stated in the C02 guide; 180 min is the historical figure on the AWS certification page (C02 page now retired/replaced by C03) - not re-verified from an official page today",
+    "passing_score": 750,
+    "score_scale": "100-1,000 (scaled)",
+    "scoring_model": "compensatory; pass/fail",
+    "question_types": [
+      "Multiple choice: one correct response and three distractors",
+      "Multiple response: two or more correct responses out of five or more options"
+    ],
+    "guessing_penalty": false,
+    "in_use_until": "2026-11-16",
+    "replaced_by": "SAP-C03",
+    "target_candidate": "2 or more years of experience using AWS services to design and implement cloud solutions; evaluate cloud application requirements; expert architectural guidance across multiple applications and projects within a complex organization.",
+    "validated_abilities": [
+      "Design for organizational complexity.",
+      "Design for new solutions.",
+      "Continuously improve existing solutions.",
+      "Accelerate workload migration and modernization."
+    ],
+    "guide_structure_note": "C02 guide lists Tasks, each with \"Knowledge of:\" and \"Skills in:\" bullets (unnumbered; skill ids here are generated as task.n in order). skills are stored as plain strings."
+  },
+  "domains": [
+    {
+      "id": 1,
+      "name": "Design Solutions for Organizational Complexity",
+      "weight": 26,
+      "weight_percent_of_scored_content": 26,
+      "source_page": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain1.html",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Architect network connectivity strategies.",
+          "knowledge": [
+            "AWS Global Infrastructure",
+            "AWS networking concepts (for example, Amazon Virtual Private Cloud [Amazon VPC], AWS Direct Connect, AWS VPN, transitive routing, AWS container services)",
+            "Hybrid DNS concepts (for example, Amazon Route 53 Resolver, on-premises DNS integration)",
+            "Network segmentation (for example, subnetting, IP addressing, connectivity among VPCs)",
+            "Network traffic monitoring"
+          ],
+          "skills": [
+            "Evaluating connectivity options for multiple VPCs",
+            "Evaluating connectivity options for on-premises, co-location, and cloud integration",
+            "Selecting AWS Regions and Availability Zones based on network and latency requirements",
+            "Troubleshooting traffic flows by using AWS tools",
+            "Using service endpoints for service integrations"
+          ],
+          "skills_ids": [
+            "1.1.s1",
+            "1.1.s2",
+            "1.1.s3",
+            "1.1.s4",
+            "1.1.s5"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Prescribe security controls.",
+          "knowledge": [
+            "AWS Identity and Access Management (IAM) and AWS IAM Identity Center",
+            "Route tables, security groups, and network ACLs",
+            "Encryption keys and certificate management (for example, AWS Key Management Service [AWS KMS], AWS Certificate Manager [ACM])",
+            "AWS security, identity, and compliance tools (for example, AWS CloudTrail, AWS Identity and Access Management Access Analyzer, AWS Security Hub, Amazon Inspector)"
+          ],
+          "skills": [
+            "Evaluating cross-account access management",
+            "Integrating with third-party identity providers",
+            "Deploying encryption strategies for data at rest and data in transit",
+            "Developing a strategy for centralized security event notifications and auditing"
+          ],
+          "skills_ids": [
+            "1.2.s1",
+            "1.2.s2",
+            "1.2.s3",
+            "1.2.s4"
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Design reliable and resilient architectures.",
+          "knowledge": [
+            "Recovery time objectives (RTOs) and recovery point objectives (RPOs)",
+            "Disaster recovery strategies (for example, using AWS Elastic Disaster Recovery, pilot light, warm standby, and multi-site)",
+            "Data backup and restoration"
+          ],
+          "skills": [
+            "Designing disaster recovery solutions based on RTO and RPO requirements",
+            "Implementing architectures to automatically recover from failure",
+            "Developing the optimal architecture by considering scale-up and scale-out options",
+            "Designing an effective backup and restoration strategy"
+          ],
+          "skills_ids": [
+            "1.3.s1",
+            "1.3.s2",
+            "1.3.s3",
+            "1.3.s4"
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Design a multi-account AWS environment.",
+          "knowledge": [
+            "AWS Organizations and AWS Control Tower",
+            "Multi-account event notifications",
+            "AWS resource sharing across environments"
+          ],
+          "skills": [
+            "Evaluating the most appropriate account structure for organizational requirements",
+            "Recommending a strategy for central logging and event notifications",
+            "Developing a multi-account governance model"
+          ],
+          "skills_ids": [
+            "1.4.s1",
+            "1.4.s2",
+            "1.4.s3"
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Determine cost optimization and visibility strategies.",
+          "knowledge": [
+            "AWS cost and usage monitoring tools (for example, AWS Trusted Advisor, AWS Pricing Calculator, AWS Cost Explorer, AWS Budgets)",
+            "AWS purchasing options (for example, Reserved Instances, Savings Plans, Spot Instances)",
+            "AWS rightsizing visibility tools (for example, AWS Compute Optimizer, Amazon Simple Storage Service [Amazon S3] Storage Lens)"
+          ],
+          "skills": [
+            "Monitoring cost and usage with AWS tools",
+            "Developing an effective tagging strategy that maps costs to business units",
+            "Understanding how purchasing options affect cost and performance"
+          ],
+          "skills_ids": [
+            "1.5.s1",
+            "1.5.s2",
+            "1.5.s3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Design for New Solutions",
+      "weight": 29,
+      "weight_percent_of_scored_content": 29,
+      "source_page": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain2.html",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Design a deployment strategy to meet business requirements",
+          "knowledge": [
+            "Infrastructure as code (IaC) (for example, AWS CloudFormation)",
+            "Continuous integration and continuous delivery (CI/CD)",
+            "Change management processes",
+            "Configuration management tools (for example, AWS Systems Manager)"
+          ],
+          "skills": [
+            "Determining an application or upgrade path for new services and features",
+            "Selecting services to develop deployment strategies and implement appropriate rollback mechanisms",
+            "Adopting managed services as needed to reduce infrastructure provisioning and patching overhead",
+            "Making advanced technologies accessible by delegating complex development and deployment tasks to AWS"
+          ],
+          "skills_ids": [
+            "2.1.s1",
+            "2.1.s2",
+            "2.1.s3",
+            "2.1.s4"
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Design a solution to ensure business continuity",
+          "knowledge": [
+            "AWS Global Infrastructure",
+            "AWS networking concepts (for example, Amazon Route 53, routing methods)",
+            "RTOs and RPOs",
+            "Disaster recovery scenarios (for example, backup and restore, pilot light, warm standby, multi-site)",
+            "Disaster recovery solutions on AWS"
+          ],
+          "skills": [
+            "Configuring disaster recovery solutions",
+            "Configuring data and database replication",
+            "Performing disaster recovery testing",
+            "Architecting a backup solution that is automated, is cost-effective, and supports business continuity across multiple Availability Zones or AWS Regions",
+            "Designing an architecture that provides application and infrastructure availability in the event of a disruption",
+            "Using processes and components for centralized monitoring to proactively recover from system failures"
+          ],
+          "skills_ids": [
+            "2.2.s1",
+            "2.2.s2",
+            "2.2.s3",
+            "2.2.s4",
+            "2.2.s5",
+            "2.2.s6"
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Determine security controls based on requirements",
+          "knowledge": [
+            "IAM",
+            "Route tables, security groups, and network ACLs",
+            "Encryption options for data at rest and data in transit",
+            "AWS service endpoints",
+            "Credential management services",
+            "AWS managed security services (for example, AWS Shield, AWS WAF, Amazon GuardDuty, AWS Security Hub)"
+          ],
+          "skills": [
+            "Specifying IAM users and IAM roles that adhere to the principle of least privilege access",
+            "Specifying inbound and outbound network flows by using security group rules and network ACL rules",
+            "Developing attack mitigation strategies for large-scale web applications",
+            "Developing encryption strategies for data at rest and data in transit",
+            "Specifying service endpoints for service integrations",
+            "Developing strategies for patch management to remain compliant with organizational standards"
+          ],
+          "skills_ids": [
+            "2.3.s1",
+            "2.3.s2",
+            "2.3.s3",
+            "2.3.s4",
+            "2.3.s5",
+            "2.3.s6"
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Design a strategy to meet reliability requirements",
+          "knowledge": [
+            "AWS Global Infrastructure",
+            "AWS storage services and replication strategies (for example Amazon S3, Amazon RDS, Amazon ElastiCache)",
+            "Multi-AZ and multi-Region architectures",
+            "Auto scaling policies and events",
+            "Application integration (for example, Amazon SNS, Amazon SQS, AWS Step Functions)",
+            "Service quotas and limits"
+          ],
+          "skills": [
+            "Designing highly available application environments based on business requirements",
+            "Using advanced techniques to design for failure and ensure seamless system recoverability",
+            "Implementing loosely coupled dependencies",
+            "Operating and maintaining high-availability architectures (for example, application failovers, database failovers)",
+            "Using AWS managed services for high availability",
+            "Implementing DNS routing policies (for example, Route 53 latency-based routing, geolocation routing, simple routing)"
+          ],
+          "skills_ids": [
+            "2.4.s1",
+            "2.4.s2",
+            "2.4.s3",
+            "2.4.s4",
+            "2.4.s5",
+            "2.4.s6"
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Design a solution to meet performance objectives",
+          "knowledge": [
+            "Performance monitoring technologies",
+            "Storage options on AWS",
+            "Instance families and use cases",
+            "Purpose-built databases"
+          ],
+          "skills": [
+            "Designing large-scale application architectures for a variety of access patterns",
+            "Designing an elastic architecture based on business objectives",
+            "Applying design patterns to meet performance objectives with caching, buffering, and replicas",
+            "Developing a process methodology for selecting purpose-built services for required tasks",
+            "Designing a rightsizing strategy"
+          ],
+          "skills_ids": [
+            "2.5.s1",
+            "2.5.s2",
+            "2.5.s3",
+            "2.5.s4",
+            "2.5.s5"
+          ]
+        },
+        {
+          "id": "2.6",
+          "title": "Determine a cost optimization strategy to meet solution goals and objectives",
+          "knowledge": [
+            "AWS cost and usage monitoring tools (for example, AWS Cost Explorer, AWS Trusted Advisor, AWS Pricing Calculator)",
+            "Pricing models (for example, Reserved Instances, AWS Savings Plans)",
+            "Storage tiering",
+            "Data transfer costs",
+            "AWS managed service offerings"
+          ],
+          "skills": [
+            "Identifying opportunities to select and rightsize infrastructure for cost-effective resources",
+            "Identifying appropriate pricing models",
+            "Performing data transfer modeling and selecting services to reduce data transfer costs",
+            "Developing a strategy and implementing controls for expenditure and usage awareness"
+          ],
+          "skills_ids": [
+            "2.6.s1",
+            "2.6.s2",
+            "2.6.s3",
+            "2.6.s4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Continuous Improvement for Existing Solutions",
+      "weight": 25,
+      "weight_percent_of_scored_content": 25,
+      "source_page": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Determine a strategy to improve overall operational excellence.",
+          "knowledge": [
+            "Alerting and automatic remediation strategies",
+            "Disaster recovery planning",
+            "Monitoring and logging solutions (for example, Amazon CloudWatch)",
+            "CI/CD pipelines and deployment strategies (for example, blue/green, all-at-once, rolling)",
+            "Configuration management tools (for example, AWS Systems Manager)"
+          ],
+          "skills": [
+            "Determining the most appropriate logging and monitoring strategy",
+            "Evaluating current deployment processes for improvement opportunities",
+            "Prioritizing opportunities for automation within a solution stack",
+            "Recommending the appropriate AWS solution to enable configuration management automation",
+            "Engineering failure scenario activities to support and exercise an understanding of recovery actions"
+          ],
+          "skills_ids": [
+            "3.1.s1",
+            "3.1.s2",
+            "3.1.s3",
+            "3.1.s4",
+            "3.1.s5"
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Determine a strategy to improve security.",
+          "knowledge": [
+            "Data retention, data sensitivity, and data regulatory requirements",
+            "Automated monitoring and remediation strategies (for example, AWS Config rules)",
+            "Secrets management (for example, Systems Manager, AWS Secrets Manager)",
+            "Principle of least privilege access",
+            "Security-specific AWS solutions",
+            "Patching practices",
+            "Backup practices and methods"
+          ],
+          "skills": [
+            "Evaluating a strategy for the secure management of secrets and credentials",
+            "Auditing an environment for least privilege access",
+            "Reviewing implemented solutions to ensure security at every layer",
+            "Reviewing comprehensive traceability of users and services",
+            "Prioritizing automated responses to the detection of vulnerabilities",
+            "Designing and implementing a patch and update process",
+            "Designing and implementing a backup process",
+            "Employing remediation techniques"
+          ],
+          "skills_ids": [
+            "3.2.s1",
+            "3.2.s2",
+            "3.2.s3",
+            "3.2.s4",
+            "3.2.s5",
+            "3.2.s6",
+            "3.2.s7",
+            "3.2.s8"
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Determine a strategy to improve performance.",
+          "knowledge": [
+            "High-performing systems architectures (for example, auto scaling, instance fleets, placement groups)",
+            "Global service offerings (for example, AWS Global Accelerator, Amazon CloudFront, edge computing services)",
+            "Monitoring tool sets and services (for example, CloudWatch)",
+            "Service level agreements (SLAs) and key performance indicators (KPIs)"
+          ],
+          "skills": [
+            "Translating business requirements to measurable metrics",
+            "Testing potential remediation solutions and making recommendations",
+            "Proposing opportunities for the adoption of new technologies and managed services",
+            "Assessing solutions and applying rightsizing based on requirements",
+            "Identifying and examining performance bottlenecks"
+          ],
+          "skills_ids": [
+            "3.3.s1",
+            "3.3.s2",
+            "3.3.s3",
+            "3.3.s4",
+            "3.3.s5"
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Determine a strategy to improve reliability.",
+          "knowledge": [
+            "AWS Global Infrastructure",
+            "Data replication methods",
+            "Scaling methodologies (for example, load balancing, auto scaling)",
+            "High availability and resiliency",
+            "Disaster recovery methods and tools",
+            "Service quotas and limits"
+          ],
+          "skills": [
+            "Understanding application growth and usage trends",
+            "Evaluating existing architecture to determine areas that are not sufficiently reliable",
+            "Remediating single points of failure",
+            "Enabling data replication, self-healing, and elastic features and services"
+          ],
+          "skills_ids": [
+            "3.4.s1",
+            "3.4.s2",
+            "3.4.s3",
+            "3.4.s4"
+          ]
+        },
+        {
+          "id": "3.5",
+          "title": "Identify opportunities for cost optimizations.",
+          "knowledge": [
+            "Cost-conscious architecture choices (for example, using Spot Instances, scaling policies, and rightsizing resources)",
+            "Price model adoptions (for example, Reserved Instances, AWS Savings Plans)",
+            "Networking and data transfer costs",
+            "Cost management, alerting, and reporting"
+          ],
+          "skills": [
+            "Analyzing usage reports to identify underutilized and overutilized resources",
+            "Using AWS solutions to identify unused resources",
+            "Designing billing alarms based on expected usage patterns",
+            "Investigating AWS Cost and Usage Reports at a granular level",
+            "Using tagging for cost allocation and reporting"
+          ],
+          "skills_ids": [
+            "3.5.s1",
+            "3.5.s2",
+            "3.5.s3",
+            "3.5.s4",
+            "3.5.s5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Accelerate Workload Migration and Modernization",
+      "weight": 20,
+      "weight_percent_of_scored_content": 20,
+      "source_page": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain4.html",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Select existing workloads and processes for potential migration.",
+          "knowledge": [
+            "Migration assessment and tracking tools (for example, AWS Migration Hub)",
+            "Portfolio assessment",
+            "Asset planning",
+            "Prioritization and migration of workloads (for example, wave planning)"
+          ],
+          "skills": [
+            "Completing an application migration assessment",
+            "Evaluating applications according to the seven common migration strategies (7Rs)",
+            "Evaluating total cost of ownership (TCO)"
+          ],
+          "skills_ids": [
+            "4.1.s1",
+            "4.1.s2",
+            "4.1.s3"
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Determine the optimal migration approach for existing workloads.",
+          "knowledge": [
+            "Data migration options and tools (for example, AWS DataSync, AWS Transfer Family, AWS Snow Family, Amazon S3 Transfer Acceleration)",
+            "Application migration tools (for example, AWS Application Discovery Service, AWS Application Migration Service)",
+            "AWS networking services and DNS (for example, AWS Direct Connect, AWS Site-to-Site VPN, Amazon Route 53)",
+            "Identity services (for example, AWS IAM Identity Center, AWS Directory Service)",
+            "Database migration tools (for example, AWS DMS, AWS SCT)",
+            "Governance tools (for example, AWS Control Tower, AWS Organizations)"
+          ],
+          "skills": [
+            "Selecting the appropriate database transfer mechanism",
+            "Selecting the appropriate application transfer mechanism",
+            "Selecting the appropriate data transfer service and migration strategy",
+            "Applying the appropriate security methods to migration tools",
+            "Selecting the appropriate governance model"
+          ],
+          "skills_ids": [
+            "4.2.s1",
+            "4.2.s2",
+            "4.2.s3",
+            "4.2.s4",
+            "4.2.s5"
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Determine a new architecture for existing workloads.",
+          "knowledge": [
+            "Compute services (for example, Amazon EC2, AWS Elastic Beanstalk)",
+            "Containers (for example, Amazon ECS, Amazon EKS, AWS Fargate, Amazon ECR)",
+            "AWS storage services (for example, Amazon EBS, Amazon EFS, Amazon FSx, Amazon S3, AWS Storage Gateway Volume Gateway)",
+            "Databases (for example, Amazon DynamoDB, Amazon OpenSearch Service, Amazon RDS, self-managed databases on Amazon EC2)"
+          ],
+          "skills": [
+            "Selecting the appropriate compute platform",
+            "Selecting the appropriate container hosting platform",
+            "Selecting the appropriate storage service",
+            "Selecting the appropriate database platform"
+          ],
+          "skills_ids": [
+            "4.3.s1",
+            "4.3.s2",
+            "4.3.s3",
+            "4.3.s4"
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "Determine opportunities for modernization and enhancements.",
+          "knowledge": [
+            "Serverless compute offerings (for example, AWS Lambda)",
+            "Containers (for example, Amazon ECS, Amazon EKS, Fargate)",
+            "AWS storage services (for example, Amazon S3, Amazon EFS)",
+            "Purpose-built databases (for example, DynamoDB, Amazon Aurora Serverless, Amazon ElastiCache)",
+            "Integration services (for example, Amazon SQS, Amazon SNS, Amazon EventBridge, AWS Step Functions)"
+          ],
+          "skills": [
+            "Identifying opportunities to decouple application components",
+            "Identifying opportunities for serverless solutions",
+            "Selecting the appropriate service for containers",
+            "Identifying opportunities for purpose-built databases",
+            "Selecting the appropriate application integration service"
+          ],
+          "skills_ids": [
+            "4.4.s1",
+            "4.4.s2",
+            "4.4.s3",
+            "4.4.s4",
+            "4.4.s5"
+          ]
+        }
+      ]
+    }
+  ],
+  "in_scope_services": {
+    "Analytics": [
+      "Amazon Athena",
+      "AWS Data Exchange",
+      "Amazon Data Firehose",
+      "Amazon EMR",
+      "AWS Glue",
+      "Amazon Kinesis Data Streams",
+      "AWS Lake Formation",
+      "Amazon Managed Service for Apache Flink",
+      "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
+      "Amazon OpenSearch Service",
+      "Amazon QuickSight"
+    ],
+    "Application Integration": [
+      "Amazon AppFlow",
+      "AWS AppSync",
+      "Amazon EventBridge",
+      "Amazon MQ",
+      "Amazon Simple Notification Service (Amazon SNS)",
+      "Amazon Simple Queue Service (Amazon SQS)",
+      "AWS Step Functions"
+    ],
+    "Blockchain": [
+      "Amazon Managed Blockchain"
+    ],
+    "Business Applications": [
+      "Amazon Simple Email Service (Amazon SES)"
+    ],
+    "Cloud Financial Management": [
+      "AWS Budgets",
+      "AWS Cost and Usage Report",
+      "AWS Cost Explorer",
+      "Savings Plans"
+    ],
+    "Compute": [
+      "AWS App Runner",
+      "AWS Auto Scaling",
+      "AWS Batch",
+      "AWS Elastic Beanstalk",
+      "Amazon Elastic Compute Cloud (Amazon EC2)",
+      "Amazon EC2 Auto Scaling",
+      "AWS Fargate",
+      "AWS Lambda",
+      "Amazon Lightsail",
+      "AWS Outposts",
+      "AWS Wavelength"
+    ],
+    "Containers": [
+      "Amazon Elastic Container Registry (Amazon ECR)",
+      "Amazon Elastic Container Service (Amazon ECS)",
+      "Amazon ECS Anywhere",
+      "Amazon Elastic Kubernetes Service (Amazon EKS)",
+      "Amazon EKS Anywhere",
+      "Amazon EKS Distro"
+    ],
+    "Database": [
+      "Amazon Aurora",
+      "Amazon Aurora Serverless",
+      "Amazon DocumentDB (with MongoDB compatibility)",
+      "Amazon DynamoDB",
+      "Amazon ElastiCache",
+      "Amazon Keyspaces (for Apache Cassandra)",
+      "Amazon Neptune",
+      "Amazon Relational Database Service (Amazon RDS)",
+      "Amazon Redshift",
+      "Amazon Timestream"
+    ],
+    "Developer Tools": [
+      "AWS CodeArtifact",
+      "AWS CodeBuild",
+      "AWS CodeDeploy",
+      "Amazon CodeGuru",
+      "AWS CodePipeline",
+      "AWS X-Ray"
+    ],
+    "End User Computing": [
+      "Amazon AppStream 2.0",
+      "Amazon WorkSpaces"
+    ],
+    "Frontend Web and Mobile": [
+      "AWS Amplify",
+      "Amazon API Gateway",
+      "AWS Device Farm",
+      "Amazon Pinpoint"
+    ],
+    "Internet of Things (IoT)": [
+      "AWS IoT Core",
+      "AWS IoT Device Defender",
+      "AWS IoT Device Management",
+      "AWS IoT Events",
+      "AWS IoT Greengrass",
+      "AWS IoT SiteWise",
+      "AWS IoT Things Graph",
+      "AWS IoT 1-Click"
+    ],
+    "Machine Learning": [
+      "Amazon Comprehend",
+      "Amazon Fraud Detector",
+      "Amazon Kendra",
+      "Amazon Lex",
+      "Amazon Personalize",
+      "Amazon Polly",
+      "Amazon Rekognition",
+      "Amazon SageMaker AI (previously known as Amazon SageMaker)",
+      "Amazon Textract",
+      "Amazon Transcribe",
+      "Amazon Translate"
+    ],
+    "Media Services": [
+      "Amazon Elastic Transcoder",
+      "Amazon Kinesis Video Streams"
+    ],
+    "Management and Governance": [
+      "AWS CloudFormation",
+      "AWS CloudTrail",
+      "Amazon CloudWatch",
+      "Amazon CloudWatch Logs",
+      "AWS Command Line Interface (AWS CLI)",
+      "AWS Compute Optimizer",
+      "AWS Config",
+      "AWS Control Tower",
+      "AWS Health Dashboard",
+      "AWS License Manager",
+      "Amazon Managed Grafana",
+      "Amazon Managed Service for Prometheus",
+      "AWS Management Console",
+      "AWS Organizations",
+      "AWS Proton",
+      "AWS Service Catalog",
+      "Service Quotas",
+      "AWS Systems Manager",
+      "AWS Trusted Advisor",
+      "AWS Well-Architected Tool"
+    ],
+    "Migration and Transfer": [
+      "AWS Application Discovery Service",
+      "AWS Application Migration Service",
+      "AWS Database Migration Service (AWS DMS)",
+      "AWS DataSync",
+      "AWS Migration Hub",
+      "AWS Schema Conversion Tool (AWS SCT)",
+      "AWS Snow Family",
+      "AWS Transfer Family"
+    ],
+    "Networking and Content Delivery": [
+      "Amazon CloudFront",
+      "AWS Direct Connect",
+      "Elastic Load Balancing (ELB)",
+      "AWS Global Accelerator",
+      "AWS PrivateLink",
+      "Amazon Route 53",
+      "AWS Transit Gateway",
+      "Amazon Virtual Private Cloud (Amazon VPC)",
+      "AWS VPN"
+    ],
+    "Security, Identity, and Compliance": [
+      "AWS Artifact",
+      "AWS Audit Manager",
+      "AWS Certificate Manager (ACM)",
+      "AWS CloudHSM",
+      "Amazon Cognito",
+      "Amazon Detective",
+      "AWS Directory Service",
+      "AWS Firewall Manager",
+      "Amazon GuardDuty",
+      "AWS IAM Identity Center",
+      "AWS Identity and Access Management (IAM)",
+      "Amazon Inspector",
+      "AWS Key Management Service (AWS KMS)",
+      "Amazon Macie",
+      "AWS Network Firewall",
+      "AWS Resource Access Manager (AWS RAM)",
+      "AWS Secrets Manager",
+      "AWS Security Hub",
+      "AWS Security Token Service (AWS STS)",
+      "AWS Shield",
+      "AWS WAF"
+    ],
+    "Storage": [
+      "AWS Backup",
+      "Amazon Elastic Block Store (Amazon EBS)",
+      "AWS Elastic Disaster Recovery",
+      "Amazon Elastic File System (Amazon EFS)",
+      "Amazon FSx (for all types)",
+      "Amazon Simple Storage Service (Amazon S3)",
+      "Amazon S3 Glacier",
+      "AWS Storage Gateway"
+    ]
+  },
+  "out_of_scope": [
+    "Amazon GameLift"
+  ],
+  "out_of_scope_by_category": {
+    "Game Tech": [
+      "Amazon GameLift"
+    ]
+  },
+  "out_of_scope_job_tasks_and_knowledge": [
+    "Frontend development for mobile apps",
+    "12-factor app methodology",
+    "In-depth knowledge of operating systems"
+  ],
+  "technologies_and_concepts": [
+    "Compute",
+    "Cost management",
+    "Database",
+    "Disaster recovery",
+    "High availability",
+    "Management and governance",
+    "Microservices and component decoupling",
+    "Migration and data transfer",
+    "Networking, connectivity, and content delivery",
+    "Security",
+    "Serverless design principles",
+    "Storage"
+  ],
+  "emerging_topics_pretest_only": {
+    "task": "Design security and responsible AI controls",
+    "skills": [
+      "Implementing content filtering and regulatory compliance controls for generative AI services (for example, by using Amazon Bedrock Guardrails).",
+      "Implementing access controls for generative and agentic AI applications (for example, by using AgentCore Identity).",
+      "Designing human oversight workflows that include approval mechanisms for AI operations (for example, by using AWS Step Functions)."
+    ],
+    "note": "Pretest (unscored) content per C02 guide; became Task 2.5 in C03"
+  },
+  "source_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.html",
+  "source_pages": [
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain1.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain2.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain4.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/sap-02-in-scope-services.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/sap-02-out-of-scope-services.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/sap-technologies-concepts.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/sap-service-mentions.html"
+  ],
+  "pdf_url": "https://docs.aws.amazon.com/pdfs/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.pdf",
+  "retrieved_at": "2026-12-22T19:12:25Z",
+  "counts": {
+    "domains": 4,
+    "tasks": 20,
+    "knowledge_bullets": 93,
+    "skills": 94
+  }
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Content Domain 3: Continuous Improvement for Existing Solutions - AWS Certified Solutions Architect - Professional</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="solutions-architect-professional-02-domain3" /><meta name="default_state" content="solutions-architect-professional-02-domain3" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.md" title="Markdown version" /><meta name="description" content="Tasks Knowledge of: Alerting and automatic remediation strategies Disaster recovery planning Monitoring and logging solutions (for example, Amazon CloudWatch) CI/CD pipelines and deployment strategies (for example, blue/green, all-at-once, rolling) Configuration management tools (for example, AWS Systems Manager)" /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Certified Solutions Architect - Professional" /><meta name="guide" content="Exam Guide (SAP-C02)" /><meta name="abstract" content="Exam guide for the AWS Certified Solutions Architect - Professional (SAP-C02) certification exam" /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" hreflang="x-default" /><meta name="feedback-item" content="Certification" /><meta name="this_doc_product" content="AWS Certified Solutions Architect - Professional" /><meta name="this_doc_guide" content="Exam Guide (SAP-C02)" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'aws-certification/latest/examguides'}"></script><meta id="panorama-serviceSubSection" value="Exam Guide (SAP-C02)" /><meta id="panorama-serviceConsolePage" value="Content Domain 3: Continuous Improvement for Existing Solutions" /><meta name="uiVersion" content="2024.10" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="solutions-architect-professional-02-domain3.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Content Domain 3: Continuous Improvement for Existing Solutions - AWS Certified Solutions Architect - Professional</title><meta name="pdf" content="/pdfs/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.pdf#solutions-architect-professional-02-domain3" /><meta name="forums" content="https://repost.aws/search/content?globalSearch=AWS Certification" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Certification&amp;topic_url=https://docs.aws.amazon.com/en_us/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html" /><meta name="keywords" content="AWS Certified Solutions Architect,SAP-C02,aws-certification,professional,solutions architect" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Certification",
+        "item" : "https://docs.aws.amazon.com/aws-certification/latest/examguides/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Exam Guide (SAP-C02)",
+        "item" : "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "AWS Certified Solutions Architect - Professional (SAP-C02)",
+        "item" : "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Content Domain 3: Continuous Improvement for Existing Solutions",
+        "item" : "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.pdf#solutions-architect-professional-02-domain3" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/aws-certification/latest/examguides/index.html">AWS Certification</a><a href="solutions-architect-professional-02.html">Exam Guide (SAP-C02)</a></div><div id="page-toc-src"><a href="#solutions-architect-professional-02-domain3-task1">Task 3.1: Determine a strategy to improve overall operational excellence.</a><a href="#solutions-architect-professional-02-domain3-task2">Task 3.2: Determine a strategy to improve security.</a><a href="#solutions-architect-professional-02-domain3-task3">Task 3.3: Determine a strategy to improve performance.</a><a href="#solutions-architect-professional-02-domain3-task4">Task 3.4: Determine a strategy to improve reliability.</a><a href="#solutions-architect-professional-02-domain3-task5">Task 3.5: Identify opportunities for cost optimizations.</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="solutions-architect-professional-02-domain3">Content Domain 3: Continuous Improvement for Existing Solutions</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Tasks</h2><ul><li><p><a href="#solutions-architect-professional-02-domain3-task1">Task 3.1: Determine a strategy to improve overall operational excellence.</a></p></li><li><p><a href="#solutions-architect-professional-02-domain3-task2">Task 3.2: Determine a strategy to improve security.</a></p></li><li><p><a href="#solutions-architect-professional-02-domain3-task3">Task 3.3: Determine a strategy to improve performance.</a></p></li><li><p><a href="#solutions-architect-professional-02-domain3-task4">Task 3.4: Determine a strategy to improve reliability.</a></p></li><li><p><a href="#solutions-architect-professional-02-domain3-task5">Task 3.5: Identify opportunities for cost optimizations.</a></p></li></ul></div>
+    <h2 id="solutions-architect-professional-02-domain3-task1">Task 3.1: Determine a strategy to improve overall operational excellence.</h2>
+    
+    <p>Knowledge of:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>Alerting and automatic remediation strategies</p></li><li class="listitem"><p>Disaster recovery planning</p></li><li class="listitem"><p>Monitoring and logging solutions (for example, Amazon CloudWatch)</p></li><li class="listitem"><p>CI/CD pipelines and deployment strategies (for example, blue/green, all-at-once, rolling)</p></li><li class="listitem"><p>Configuration management tools (for example, AWS Systems Manager)</p></li></ul></div>
+    
+    <p>Skills in:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>Determining the most appropriate logging and monitoring strategy</p></li><li class="listitem"><p>Evaluating current deployment processes for improvement opportunities</p></li><li class="listitem"><p>Prioritizing opportunities for automation within a solution stack</p></li><li class="listitem"><p>Recommending the appropriate AWS solution to enable configuration management automation</p></li><li class="listitem"><p>Engineering failure scenario activities to support and exercise an understanding of recovery actions</p></li></ul></div>
+   
+    <h2 id="solutions-architect-professional-02-domain3-task2">Task 3.2: Determine a strategy to improve security.</h2>
+    
+    <p>Knowledge of:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>Data retention, data sensitivity, and data regulatory requirements</p></li><li class="listitem"><p>Automated monitoring and remediation strategies (for example, AWS Config rules)</p></li><li class="listitem"><p>Secrets management (for example, Systems Manager, AWS Secrets Manager)</p></li><li class="listitem"><p>Principle of least privilege access</p></li><li class="listitem"><p>Security-specific AWS solutions</p></li><li class="listitem"><p>Patching practices</p></li><li class="listitem"><p>Backup practices and methods</p></li></ul></div>
+    
+    <p>Skills in:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>Evaluating a strategy for the secure management of secrets and credentials</p></li><li class="listitem"><p>Auditing an environment for least privilege access</p></li><li class="listitem"><p>Reviewing implemented solutions to ensure security at every layer</p></li><li class="listitem"><p>Reviewing comprehensive traceability of users and services</p></li><li class="listitem"><p>Prioritizing automated responses to the detection of vulnerabilities</p></li><li class="listitem"><p>Designing and implementing a patch and update process</p></li><li class="listitem"><p>Designing and implementing a backup process</p></li><li class="listitem"><p>Employing remediation techniques</p></li></ul></div>
+   
+    <h2 id="solutions-architect-professional-02-domain3-task3">Task 3.3: Determine a strategy to improve performance.</h2>
+    
+    <p>Knowledge of:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>High-performing systems architectures (for example, auto scaling, instance fleets, placement groups)</p></li><li class="listitem"><p>Global service offerings (for example, AWS Global Accelerator, Amazon CloudFront, edge computing services)</p></li><li class="listitem"><p>Monitoring tool sets and services (for example, CloudWatch)</p></li><li class="listitem"><p>Service level agreements (SLAs) and key performance indicators (KPIs)</p></li></ul></div>
+    
+    <p>Skills in:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>Translating business requirements to measurable metrics</p></li><li class="listitem"><p>Testing potential remediation solutions and making recommendations</p></li><li class="listitem"><p>Proposing opportunities for the adoption of new technologies and managed services</p></li><li class="listitem"><p>Assessing solutions and applying rightsizing based on requirements</p></li><li class="listitem"><p>Identifying and examining performance bottlenecks</p></li></ul></div>
+   
+    <h2 id="solutions-architect-professional-02-domain3-task4">Task 3.4: Determine a strategy to improve reliability.</h2>
+    
+    <p>Knowledge of:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>AWS Global Infrastructure</p></li><li class="listitem"><p>Data replication methods</p></li><li class="listitem"><p>Scaling methodologies (for example, load balancing, auto scaling)</p></li><li class="listitem"><p>High availability and resiliency</p></li><li class="listitem"><p>Disaster recovery methods and tools</p></li><li class="listitem"><p>Service quotas and limits</p></li></ul></div>
+    
+    <p>Skills in:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>Understanding application growth and usage trends</p></li><li class="listitem"><p>Evaluating existing architecture to determine areas that are not sufficiently reliable</p></li><li class="listitem"><p>Remediating single points of failure</p></li><li class="listitem"><p>Enabling data replication, self-healing, and elastic features and services</p></li></ul></div>
+   
+    <h2 id="solutions-architect-professional-02-domain3-task5">Task 3.5: Identify opportunities for cost optimizations.</h2>
+    
+    <p>Knowledge of:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>Cost-conscious architecture choices (for example, using Spot Instances, scaling policies, and rightsizing resources)</p></li><li class="listitem"><p>Price model adoptions (for example, Reserved Instances, AWS Savings Plans)</p></li><li class="listitem"><p>Networking and data transfer costs</p></li><li class="listitem"><p>Cost management, alerting, and reporting</p></li></ul></div>
+    
+    <p>Skills in:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p>Analyzing usage reports to identify underutilized and overutilized resources</p></li><li class="listitem"><p>Using AWS solutions to identify unused resources</p></li><li class="listitem"><p>Designing billing alarms based on expected usage patterns</p></li><li class="listitem"><p>Investigating AWS Cost and Usage Reports at a granular level</p></li><li class="listitem"><p>Using tagging for cost allocation and reporting</p></li></ul></div>
+  <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./solutions-architect-professional-02-domain2.html">Content Domain 2: Design for New Solutions</div><div id="next" class="next-link" accesskey="n" href="./solutions-architect-professional-02-domain4.html">Content Domain 4: Accelerate Workload Migration and Modernization</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Certification&amp;topic_url=https://docs.aws.amazon.com/en_us/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Certification&amp;topic_url=https://docs.aws.amazon.com/en_us/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02-domain3.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

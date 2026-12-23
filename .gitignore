@@ -1,0 +1,11 @@
+# Không đưa lên repo công khai:
+# - crawl/: script gọi API nội bộ NxSkillUp + profile trình duyệt có cookie đăng nhập
+# - raw/nxskillup, raw/aislop: ngân hàng câu có bản quyền / bản sao ExamTopics (chỉ giữ cục bộ)
+# - raw/github/*/: repo bên thứ ba đã clone (một số không có license); chỉ commit *.inventory.md
+node_modules/
+crawl/
+raw/nxskillup/
+raw/aislop/
+raw/examtopics/
+raw/github/*/
+.orchestration/audit.json

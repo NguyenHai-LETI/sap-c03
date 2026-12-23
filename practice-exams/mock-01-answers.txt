@@ -1,0 +1,75 @@
+1_C - FIFO with wallet-ID message groups gives per-wallet ordering and parallelism, and a DynamoDB conditional write covers retries that arrive after the 5-minute FIFO deduplication window.
+2_A - Firehose converts to Parquet and partitions without code or clusters, so Athena scans far less data.
+3_BE - A bus policy on aws:PrincipalOrgID plus a direct rule per account and Region targeting the central bus (hub-and-spoke) avoids account lists and multi-hop forwarding.
+4_D - VPC Lattice works across compute types and accounts with overlapping CIDRs, shares through RAM, and adds IAM auth policies without sidecars.
+5_B - Maximum concurrency on the SQS event source mapping caps parallel invocations while the extra messages stay in the queue.
+6_AC - A trusted tenant claim from a pre token generation trigger plus tenant-scoped temporary credentials (LeadingKeys with session tags) enforce isolation even when code is wrong.
+7_A - Geographic profiles need every destination Region allowed by the SCP, so allow all EU destinations and keep denying non-EU Regions.
+8_D - Asynchronous inference handles large payloads and long runs on GPU instances, scales to zero, and notifies through SNS.
+9_C - Bedrock batch inference on S3 is asynchronous and cheaper than on-demand for large non-interactive workloads.
+10_B - Two Direct Connect locations on separate devices with transit VIFs plus a same-prefix BGP VPN survive location loss and fall back automatically.
+11_A - Amazon MQ for ActiveMQ keeps OpenWire/AMQP clients unchanged, and a network of brokers lets both sides exchange messages during migration.
+12_C - Outposts rack keeps EBS data and compute on site with AWS-operated hardware and keeps running if the service link is lost.
+13_D - Separate Transit Gateway route tables with controlled association and propagation segment prod from non-prod while sharing services and on-premises.
+14_B - Network Firewall attached natively to the Transit Gateway provides managed stateful domain filtering and IPS with no inspection VPC or appliances.
+15_A - Global Accelerator provides two static anycast IPs and health-based failover that does not depend on DNS caching.
+16_D - Iceberg tables on S3 Tables support row-level MERGE and DELETE and run compaction and snapshot cleanup automatically.
+17_AD - DynamoDB on-demand absorbs 100x spikes with key-based access, and zero-ETL to Redshift isolates analytics from the operational table.
+18_C - FSx for Lustre scratch linked to S3 delivers sub-millisecond parallel throughput at the lowest cost for temporary data.
+19_CE - LF-Tag grants shared through RAM give column-level access by classification without copies, and local resource links let each business unit re-grant to its own principals.
+20_B - SCIM access tokens expire after one year, which stops provisioning while existing sign-in keeps working.
+21_C - A permissions boundary enforced through an iam:PermissionsBoundary condition (and protected from removal) caps every role developers create.
+22_BD - A Roles Anywhere trust anchor and profile with aws_signing_helper as credential_process turn existing certificates into short-lived credentials.
+23_A - ABAC through Identity Center attributes and a ResourceTag/PrincipalTag condition needs one permission set, and denying tag changes prevents self-escalation.
+24_D - Cross-account KMS use needs both the key policy in the key account and an IAM policy on the full key ARN in the calling account.
+25_B - CloudHSM is single-tenant FIPS-validated and supports JCE, and two or more HSMs in different AZs remove the single point of failure.
+26_C - A multi-Region key shares key ID and material across Regions, so replicas decrypt the same ciphertext locally.
+27_A - Control Tower with enrolled accounts provides the guardrails, and AFT turns account requests into Terraform files in Git.
+28_CE - Sharing with Organizations must be enabled from the management account, and the share must target the OU or organization ARNs to avoid invitations.
+29_D - A delegated administrator can deploy organization conformance packs with remediation, and an organization aggregator gives a read-only central view.
+30_BD - A proactive control (CloudFormation Hooks) blocks bad templates before provisioning, and a detective Config rule finds existing volumes.
+31_B - A delegated administrator, cross-Region aggregation, and a Security Hub CSPM policy in Organizations give centralized, automatic configuration.
+32_ACE - A customer managed key gives per-use audit and disable, an RCP enforces the organization identity perimeter, and data events record each read.
+33_C - Invocation logs cannot target another account, so log locally and use same-Region replication to an Object Lock bucket in Log Archive.
+34_AC - Artifact agreements and reports are accepted at the organization level from the management account, and conformance packs with Security Hub CSPM show own-side compliance.
+35_A - Object Lock compliance mode blocks deletion even by root, and SSE-KMS with a customer managed key plus a VPC endpoint condition covers the remaining requirements.
+36_D - A Bedrock policy in Organizations enforces a numbered guardrail version across accounts that members cannot weaken, with no application change.
+37_BE - Standard workflows with waitForTaskToken and a timeout catch pause durably and fail closed, and an authenticated approval API sends the task token result.
+38_C - Model invocation logs keep the original unmasked text, so the log group itself needs data protection, KMS, access control, and retention.
+39_C - A Compute Savings Plan covers EC2, Fargate and Graviton changes, and sizing it to the lowest sustained hourly spend avoids paying for unused commitment; an EC2 Instance SP is locked to a family and Region.
+40_BD - Scheduled actions raise the minimum before the predictable ramp while target tracking handles surprises, and interruption-tolerant Fargate tasks can use FARGATE_SPOT.
+41_A - Origin Shield collapses regional-cache misses into one origin request and should sit in the Region with the lowest latency to the origin; a tighter cache key also raises the hit ratio.
+42_AD - Replicate only curated/ to a cheap destination storage class, and use S3 Batch Replication because Cross-Region Replication does not copy objects that already exist.
+43_D - The EU geographic inference profile keeps processing in the EU with no routing surcharge, provided IAM and SCPs allow every destination Region.
+44_B - A Cost Category with account-based rules and a split charge rule allocates 100% of cost, including untaggable shared costs and credits, with no tagging work.
+45_CE - An SCP with a Null condition on aws:RequestTag blocks creation without the tag, and an enforced tag policy restricts key casing and allowed values.
+46_C - Cost Anomaly Detection finds unexpected spikes by tag with root cause, and a budget action that stops EC2 must be created in the account that owns the instances.
+47_B - Intelligent-Tiering with only the automatic tiers has no retrieval fees, no minimum duration, and millisecond access to every tier.
+48_A - I/O-Optimized removes I/O charges when they exceed about 25% of cost, and Serverless v2 with 0 ACUs pauses the idle test cluster without any commitment.
+49_D - Essentials has cheaper ingestion but lacks metric filters, and a log group class cannot be changed after creation, so verbose logs need new Essentials log groups.
+50_B - The Agentless Collector gathers inventory, utilization and TCP connections from VMware VMs without installing anything in them, while physical servers need the Discovery Agent; Migration Evaluator builds business cases, not dependency maps.
+51_BD - A heterogeneous Oracle-to-PostgreSQL move needs schema/code conversion first, then DMS full load plus CDC with supplemental logging so the cutover only waits for near-zero lag.
+52_A - An ALB facade with path-based rules is the strangler fig pattern: features move one path at a time and any step is rolled back by reverting a rule.
+53_D - DataSync provides bandwidth throttling, incremental runs and integrity verification over Direct Connect, and 400 Mbps finishes 150 TB in about six weeks.
+54_C - Warm standby keeps a running scaled-down stack that meets the 15-minute RTO, while pilot light needs about 25 minutes and active/active costs more than required.
+55_AD - Resilience Hub assesses a policy of RTO and RPO per disruption type and gives recommendations, and a Systems Manager Automation runbook supports an approval step before promotion.
+56_B - A DRS drill launches test instances from point-in-time snapshots without interrupting replication or production, and the drill instances are terminated afterwards.
+57_D - Each workload gets the cheapest strategy that meets its objectives: warm standby for 5-minute RTO, scheduled backup copies for 8-hour RTO, and IaC redeploy for 3-day RTO.
+58_BC - An Organizations backup policy with tag selection applies centrally to current and new accounts, and a copy action to a logically air-gapped vault shared by RAM allows restore from the central account.
+59_A - Static stability means pre-provisioned capacity for the loss of one AZ plus one NAT gateway per AZ, so no scaling or control-plane action is needed.
+60_C - A FIS experiment template with tag-based targets, a CloudWatch stop condition and a steady-state hypothesis gives a controlled, automated, repeatable AZ-loss experiment.
+61_D - The IaC generator scans existing resources and produces a template, and resource import brings them under a stack without recreation, with a DeletionPolicy protecting the databases.
+62_B - A Secrets Manager secret with GenerateSecretString and hosted rotation needs a customer managed KMS key to be readable cross-account, because the AWS managed key cannot be shared.
+63_AC - A service-managed StackSet with auto-deployment covers new accounts in the OUs, and sequential Regions with a pilot first and low failure tolerance make the rollout safe.
+64_B - CodePipeline V2 supports Git trigger filters on branch and file path, stage failure conditions with automatic rollback, and approvals, while CodeConnections avoids long-lived credentials.
+65_BE - Cross-account artifacts need a customer managed KMS key shared with the target account plus a cross-account role that the deploy action assumes; AWS managed keys cannot be shared.
+66_D - CodeDeploy blue/green for an Auto Scaling group keeps full capacity, supports validation hooks and alarm rollback, and keeps the original instances for the termination wait time.
+67_A - SAM DeploymentPreference creates a CodeDeploy Lambda canary with a pre-traffic hook and alarm-based rollback without custom shifting code.
+68_C - OpenTelemetry instrumentation with the ADOT collector is vendor-neutral and lets new exporters be added by configuration, while the X-Ray SDK and daemon are in maintenance mode.
+69_CD - A centralization rule copies logs organization-wide in near real time and a subscription filter to Firehose and S3 with Object Lock and Deep Archive gives cheap immutable retention.
+70_A - Bedrock publishes throttle and time-to-first-token metrics, but prompts and responses are logged only when model invocation logging is enabled, and S3 with Athena is the cheapest searchable store.
+71_B - Request-based SLOs suit highly variable traffic, and the burn rate threshold is 2% x 720 hours / 1 hour = 14.4.
+72_C - Cross-account observability links metrics, logs and traces without copying data, requires one sink per Region, and can be onboarded across the organization.
+73_CE - An EventBridge rule on aws.health works on Basic Support, and a SERVICE_QUOTA alarm on AWS/Usage metrics gives an 80% quota notification, whereas the Health API needs a paid support plan.
+74_D - Predictive scaling in forecast-and-scale mode launches capacity before the recurring ramp, and target tracking is kept for unplanned spikes and scale-in.
+75_A - Patch Manager with Quick Setup, baselines and maintenance windows provides rate control, error thresholds and compliance reporting with the least overhead.
