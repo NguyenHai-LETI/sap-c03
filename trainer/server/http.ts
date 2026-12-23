@@ -2,6 +2,7 @@
 // register themselves with `route()` (imported for side effects by server/index.ts).
 import http from 'node:http';
 import zlib from 'node:zlib';
+import { HOSTED } from './lib/hosted.ts';
 
 export class HttpError extends Error {
   status: number;
@@ -20,7 +21,7 @@ export function isLoopback(addr: string | undefined): boolean {
 
 /** The request comes from this machine (the trusted side of LAN mode: token, QR, LAN toggle). */
 export function isLocalRequest(req: http.IncomingMessage): boolean {
-  return isLoopback(req.socket.remoteAddress);
+  return !HOSTED && isLoopback(req.socket.remoteAddress); // hosted: the platform's proxy may connect from loopback
 }
 
 const GZIP_MIN = 16_384;

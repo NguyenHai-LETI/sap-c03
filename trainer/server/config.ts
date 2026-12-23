@@ -2,6 +2,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { HOSTED } from './lib/hosted.ts';
 
 /** trainer/ — where the code lives. */
 export const TRAINER_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,7 +29,8 @@ export const PROFILE_FILE = path.join(COACH_DIR, 'learner-profile.md');
 export const INBOX_DIR = path.join(DATA_DIR, 'inbox');
 export const CONFIG_FILE = path.join(DATA_DIR, 'config.yaml');
 
-export const HOST = '127.0.0.1';
+/** This machine only — except on a hosting platform, where every request needs TRAINER_PASSWORD (server/lib/hosted.ts). */
+export const HOST = HOSTED ? '0.0.0.0' : '127.0.0.1';
 export const PORT = Number(process.env.PORT ?? 3013);
 
 /** Path relative to the data root with forward slashes (stable ids for files). */

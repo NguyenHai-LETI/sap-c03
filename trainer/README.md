@@ -44,7 +44,17 @@ npm run import      # practice-exams/mock-NN-{exam.md, answers.txt, giai-thich.m
 
 - Kết quả: `results/**/*.md` (một file một bài). Bài đang làm dở: `localStorage` của trình duyệt. Xoá lịch sử = xoá file trong `results/`;
   sao lưu / chuyển máy = chép thư mục `results/` (trang 🧰 Công cụ còn có xuất Anki).
-- `results/`, hồ sơ và ghi chú của AI Coach, `.local/`, `.env` đều bị `.gitignore` chặn — không lên GitHub.
+- `results/` (trừ `goal.md`), hồ sơ và ghi chú của AI Coach, `.local/`, `.env` đều bị `.gitignore` chặn — không lên GitHub.
+
+## Chạy trên Render
+
+Web Service, Root Directory `trainer`, Build `npm ci && npm run build`, Start `npm start`. Biến môi trường:
+
+- `TRAINER_PASSWORD` (bắt buộc, từ 12 ký tự): mật khẩu vào app. Chưa đặt thì app khoá hoàn toàn. Đổi mật khẩu = đăng xuất mọi thiết bị.
+- `NODE_VERSION` = `24`. `PORT` và `RENDER` do Render tự đặt; nền tảng khác thì thêm `TRAINER_HOSTED=1`.
+
+Trên đó chỉ luyện tập được (không AI, đồng bộ, cài đặt). Gói Free không có ổ đĩa: `results/` mất mỗi lần app ngủ, khởi động lại
+hoặc deploy lại; riêng mục tiêu thi (`results/goal.md`) được commit nên luôn có sẵn — sửa ở máy, commit, push. Health check (tuỳ chọn): `/healthz`.
 
 ## Khác với trainer SAA
 

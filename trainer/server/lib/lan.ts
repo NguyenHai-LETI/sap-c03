@@ -18,6 +18,7 @@ import type tls from 'node:tls';
 import QRCode from 'qrcode';
 import { CONFIG_FILE, DATA_DIR, PORT, loadConfig, type AppConfig } from '../config.ts';
 import { isLocalRequest, json } from '../http.ts';
+import { HOSTED } from './hosted.ts';
 import { ensureLanUi, lanUiMode } from './lan-ui.ts';
 import { DEVICE_DAYS, DeviceLimitError, DeviceStore, type StoredDevice } from './lan-devices.ts';
 import { certFiles, fileSig, httpsModeOf, needsRenewal, readCert, sniff, tailscaleCert, tailscaleName, type CertInfo, type HttpsMode } from './lan-https.ts';
@@ -212,6 +213,7 @@ export function setLocalUiMode(m: 'dist' | 'dev'): void {
 
 /** Access level of a request: 'local' (this machine), else the LAN scope in effect. */
 export function clientScope(req: http.IncomingMessage): LanScope {
+  if (HOSTED) return 'practice';
   if (isLocalRequest(req)) return 'local';
   if (lanAdminState().enabled) return 'admin';
   return configured().lan_ai ? 'ai' : 'practice'; // [v7] server.lan_ai: the AI features without the rest of admin

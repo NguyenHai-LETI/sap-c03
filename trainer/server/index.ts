@@ -15,6 +15,7 @@ import { HOST, PORT, TRAINER_DIR, PACKS_DIR, RESULTS_DIR, PLANS_DIR, RUNS_DIR, I
 import { HttpError, RawResponse, broadcast, decodable, isLocalRequest, json, routes, sendRaw, sseClients } from './http.ts';
 import { clientScope, gateRequest, gateUpgrade, lanAdminState, lanBanner, lanEnabled, lanHostNames, setLanAdmin, setLanEnabled, setLocalUiMode, startLan, stopLan, upgradePath } from './lib/lan.ts';
 import { appUi, setUiFrozen } from './lib/lan-ui.ts';
+import { HOSTED, gateHosted } from './lib/hosted.ts';
 import { routeScope, scopeAllows, scopeRefusal } from './lib/lan-scope.ts';
 import { dataVersions } from './context.ts';
 import { loadBank } from './lib/bank.ts';
@@ -305,6 +306,7 @@ async function main() {
     // Node drops the server's socket error handler on upgrade: without this, a client resetting the connection while
     // we answer (EPIPE / ECONNRESET) would be an unhandled 'error' event — and take the whole server down.
     socket.on('error', () => socket.destroy());
+    if (HOSTED) return void socket.destroy(); // no websocket in the production build
     if (!gateUpgrade(req, socket)) return;
     const protocol = String(req.headers['sec-websocket-protocol'] ?? '');
     // Vite answers its HMR socket and liveness ping on "/" only — anything else would stay open forever. No dev server
@@ -319,7 +321,7 @@ async function main() {
     } catch {
       return json(res, 400, { error: 'Bad request' });
     }
-    if (!gateRequest(req, res, url)) return;
+    if (HOSTED ? !(await gateHosted(req, res, url)) : !gateRequest(req, res, url)) return;
     if (url.pathname.startsWith('/api/')) return handleApi(req, res, url);
     // pages and assets are read-only: anything but GET / HEAD never reaches a file server (the Vite dev server would
     // answer a POST with the raw file — config.yaml, results, sources)
@@ -358,7 +360,7 @@ async function main() {
     console.log(`     Bank: ${bank.questions.length} câu / ${bank.packs.length} pack${errors ? ` · ⚠️ ${errors} lỗi (npm run validate)` : ''} · Kết quả: ${loadAttempts().length} bài`);
     const autoOn = autoSync.active();
     const claude = refreshClaudeStatus().catch(() => undefined); // --version / auth status in the background (no spawnSync)
-    await startLan(app).catch((e) => console.error('LAN start failed', e)); // config server.lan · npm start -- --lan · LAN=1
+    if (!HOSTED) await startLan(app).catch((e) => console.error('LAN start failed', e)); // config server.lan · npm start -- --lan · LAN=1
     // restarted for a code update: LAN access switched on from 🧰 Công cụ stays on, phones keep working
     if (restarted?.lan && !lanEnabled()) await setLanEnabled(true).catch((e) => console.error('LAN restore failed', e));
     if (restarted?.lanAdmin !== undefined) setLanAdmin(restarted.lanAdmin);

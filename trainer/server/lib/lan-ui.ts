@@ -17,6 +17,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { DATA_DIR, TRAINER_DIR } from '../config.ts';
 import { acceptsGzip } from '../http.ts';
+import { HOSTED } from './hosted.ts';
 
 const STAMP_FILE = '.source-stamp';
 export const UI_SOURCES = ['index.html', 'vite.config.ts', 'package.json', 'package-lock.json', 'web', 'shared'];
@@ -130,6 +131,8 @@ export interface UiBuildOptions {
   build?: (outDir: string) => Promise<string | undefined>;
   /** True = keep serving the build already loaded even if the sources changed (code update waiting for a restart). */
   frozen?: () => boolean;
+  /** Serve this finished build as it is (hosted mode: `npm run build` ran at deploy time; building again needs too much memory). */
+  prebuilt?: string;
   /** Re-read the sources at most this often (ms). */
   stampTtlMs?: number;
 }
@@ -202,6 +205,11 @@ export function createUiBuild(o: UiBuildOptions): UiBuild {
 
   const ensure = (): Promise<boolean> => {
     if (lanUiDisabled()) return Promise.resolve(false);
+    if (o.prebuilt && ui) return Promise.resolve(true);
+    if (o.prebuilt && fs.existsSync(path.join(o.prebuilt, 'index.html'))) {
+      ui = { stamp: 'prebuilt', files: readTree(o.prebuilt) };
+      return Promise.resolve(true);
+    }
     if (building) return building;
     if (ui && o.frozen?.()) return Promise.resolve(true);
     const s = stamp();
@@ -286,7 +294,7 @@ export function setUiFrozen(fn: () => boolean): void {
 }
 
 /** The app's build (one per process). */
-export const appUi = createUiBuild({ root: TRAINER_DIR, outDir: path.join(DATA_DIR, '.cache', 'lan-ui'), frozen: () => !!frozenFn?.() });
+export const appUi = createUiBuild({ root: TRAINER_DIR, outDir: path.join(DATA_DIR, '.cache', 'lan-ui'), frozen: () => !!frozenFn?.(), prebuilt: HOSTED ? path.join(TRAINER_DIR, 'dist') : undefined });
 
 /** What LAN devices are served right now: the production build, or the dev server (disabled / build failed). */
 export function lanUiMode(): 'dist' | 'dev' {

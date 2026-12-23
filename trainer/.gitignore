@@ -5,6 +5,8 @@ dist/
 # learning progress and personal data — never commit
 results/*
 !results/.gitkeep
+# the exam goal travels with the repo (hosted copy); test results stay private
+!results/goal.md
 bank/issues.md
 bank/ratings.md
 bank/verify.md
